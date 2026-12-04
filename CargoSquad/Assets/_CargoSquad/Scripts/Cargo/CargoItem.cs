@@ -2,10 +2,15 @@ using UnityEngine;
 
 namespace CargoSquad.Cargo
 {
+    public enum CargoResourceCategory { Unassigned, Heal, Ammo, Armor }
+
     [DisallowMultipleComponent]
     [RequireComponent(typeof(BoxCollider))]
     public sealed class CargoItem : MonoBehaviour
     {
+        [SerializeField] private CargoResourceCategory resourceCategory;
+        public CargoResourceCategory ResourceCategory => resourceCategory;
+
         private BoxCollider cargoCollider;
         private Transform storageParent;
         private Quaternion groundRotation;
