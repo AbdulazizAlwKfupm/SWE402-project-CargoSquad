@@ -37,7 +37,7 @@ namespace CargoSquad.Tests
         [UnitySetUp]
         public IEnumerator Load()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null;
             MissionResultTestSupport.KeepSimulationRunning();
             foreach (var wolf in Object.FindObjectsByType<MutatedWolfAI>(FindObjectsSortMode.None)) wolf.enabled = false;
@@ -76,7 +76,7 @@ namespace CargoSquad.Tests
         public IEnumerator AllWeaponDefinitionsPlayDistinctFireReloadAndDryFireWithoutExtraAINoise()
         {
             var definitions = new[] { "HeavyShotgun", "MedicStun", "ScoutPistol", "NavyRifle" }
-                .Select(n => AssetDatabase.LoadAssetAtPath<WeaponDefinition>("Assets/_CargoSquad/Data/Weapons/" + n + ".asset")).ToArray();
+                .Select(n => AssetDatabase.LoadAssetAtPath<WeaponDefinition>($"Assets/_CargoSquad/Characters/Survivors/{(n.StartsWith("Heavy") ? "Heavy" : n.StartsWith("Medic") ? "Medic" : n.StartsWith("Navy") ? "NavySoldier" : "Scout")}/Weapons/{n}.asset")).ToArray();
             Assert.That(definitions.Select(d => d.fireClip).Distinct().Count(), Is.EqualTo(4));
             var source = Field<AudioSource>(weapon, "audioSource");
             foreach (var definition in definitions)

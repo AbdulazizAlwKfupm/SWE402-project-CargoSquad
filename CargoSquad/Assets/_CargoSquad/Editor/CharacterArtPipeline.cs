@@ -24,15 +24,20 @@ namespace CargoSquad.Editor
     internal static class CharacterArtPipeline
     {
         private const string Art = "Assets/_CargoSquad/Art";
-        private const string Survivors = Art + "/Characters/Survivors";
-        private const string Enemies = Art + "/Characters/Enemies";
-        private const string AnimFbx = Survivors + "/Navy/Navy.fbx";   // reference rig + all shared humanoid clips
-        private const string AnimFolder = Art + "/Animations/Humanoid";
-        private const string EnemyAnimFolder = Art + "/Animations/Enemies";
-        private const string PrefabFolder = "Assets/_CargoSquad/Prefabs/Characters";
-        private const string SourceScene = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
-        private const string ShowcaseScene = "Assets/_CargoSquad/Scenes/CharacterShowcase.unity";
-        private const string FrontCarryScene = "Assets/_CargoSquad/Scenes/CharacterShowcase_FrontCarry.unity";
+        private const string Survivors = "Assets/_CargoSquad/Characters/Survivors";
+        private const string Enemies = "Assets/_CargoSquad/Characters/Enemies";
+        private const string AnimFbx = Survivors + "/NavySoldier/Models/Navy.fbx";   // reference rig + all shared humanoid clips
+        private static string SurvivorFolder(string name) => Survivors + "/" + (name.StartsWith("Navy") ? "NavySoldier" : name.StartsWith("Medic") ? "Medic" : name.StartsWith("Heavy") ? "Heavy" : "Scout");
+        internal static string AnimationFolder(string name) => SurvivorFolder(name) + "/Animations";
+        internal static string CharacterPrefab(string name)
+        {
+            string enemy = EnemyList.FirstOrDefault(candidate => name == candidate + "_Visual");
+            string folder = enemy == null ? SurvivorFolder(name) : $"{Enemies}/{enemy}";
+            return $"{folder}/Prefabs/{name}.prefab";
+        }
+        private const string SourceScene = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
+        private const string ShowcaseScene = "Assets/_CargoSquad/Scenes/Preview/Survivors/CharacterShowcase.unity";
+        private const string FrontCarryScene = "Assets/_CargoSquad/Scenes/Preview/Survivors/CharacterShowcase_FrontCarry.unity";
         // Size given to the example cargo in the gameplay scene. Cargo size is per object; code reads it from the cargo.
         private static readonly Vector3 FrontCarryCrateSize = new Vector3(0.60f, 0.45f, 0.45f);
         // Cargo_Front marks the centre of that example crate; the carry socket sits on its body-side face.
@@ -208,7 +213,7 @@ namespace CargoSquad.Editor
             text.AppendLine(CharacterArtMaterials.Build());
             foreach (Survivor survivor in SurvivorList)
             {
-                string path = $"{Survivors}/{survivor.Name}/{survivor.Name}.fbx";
+                string path = $"{SurvivorFolder(survivor.Name)}/Models/{survivor.Name}.fbx";
                 if (!File.Exists(path))
                     continue;
                 ConfigureHumanoid(path, path == AnimFbx);
@@ -223,7 +228,7 @@ namespace CargoSquad.Editor
 
             foreach (string enemy in EnemyList)
             {
-                string path = $"{Enemies}/{enemy}/{enemy}.fbx";
+                string path = $"{Enemies}/{enemy}/Models/{enemy}.fbx";
                 if (!File.Exists(path))
                     continue;
                 var importer = (ModelImporter)AssetImporter.GetAtPath(path);
@@ -351,7 +356,7 @@ namespace CargoSquad.Editor
                 throw new InvalidOperationException($"Missing clip {clip}");
             }
 
-            string path = $"{AnimFolder}/{name}.controller";
+            string path = $"{AnimationFolder(name)}/{name}.controller";
             AssetDatabase.DeleteAsset(path);
             AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(path);
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
@@ -469,19 +474,19 @@ namespace CargoSquad.Editor
         private static string BuildPrefabs()
         {
             var text = new StringBuilder();
-            Directory.CreateDirectory(PrefabFolder);
+
             AssetDatabase.Refresh();
             Dictionary<string, AnimationClip> clips = LoadClips(AnimFbx);
             foreach (Survivor survivor in SurvivorList)
             {
-                string path = $"{Survivors}/{survivor.Name}/{survivor.Name}.fbx";
+                string path = $"{SurvivorFolder(survivor.Name)}/Models/{survivor.Name}.fbx";
                 var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (!model)
                     continue;
                 // Front carry is the game's carry style; the overhead set is kept as a reference controller.
                 AnimatorController controller = BuildSurvivorController(survivor.Name + "_Survivor", clips, survivor.Prefix, "Front");
                 BuildSurvivorController(survivor.Name + "_Survivor_Overhead", clips, survivor.Prefix);
-                AssetDatabase.DeleteAsset($"{AnimFolder}/{survivor.Name}_Survivor_FrontCarry.controller");
+                AssetDatabase.DeleteAsset($"{AnimationFolder(survivor.Name)}/{survivor.Name}_Survivor_FrontCarry.controller");
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(model);
                 try
                 {
@@ -516,7 +521,7 @@ namespace CargoSquad.Editor
                         settings.FindProperty("socket").objectReferenceValue = socket;
                         settings.ApplyModifiedPropertiesWithoutUndo();
                     }
-                    string prefabPath = $"{PrefabFolder}/{survivor.Prefab}.prefab";
+                    string prefabPath = CharacterPrefab(survivor.Prefab);
                     PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
                     text.AppendLine($"prefab {prefabPath} avatar={(animator.avatar ? animator.avatar.name : "none")} human={animator.isHuman}" +
                                     $" colliders={instance.GetComponentsInChildren<Collider>().Length} bodies={instance.GetComponentsInChildren<Rigidbody>().Length}");
@@ -529,7 +534,7 @@ namespace CargoSquad.Editor
 
             foreach (string enemy in EnemyList)
             {
-                string path = $"{Enemies}/{enemy}/{enemy}.fbx";
+                string path = $"{Enemies}/{enemy}/Models/{enemy}.fbx";
                 var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (!model)
                     continue;
@@ -540,8 +545,8 @@ namespace CargoSquad.Editor
                     instance.name = enemy + "_Visual";
                     if (enemyClips.Count > 0)
                     {
-                        Directory.CreateDirectory(EnemyAnimFolder);
-                        string controllerPath = $"{EnemyAnimFolder}/{enemy}.controller";
+                        Directory.CreateDirectory($"{Enemies}/{enemy}/Animations");
+                        string controllerPath = $"{Enemies}/{enemy}/Animations/{enemy}.controller";
                         AssetDatabase.DeleteAsset(controllerPath);
                         AnimatorController controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
                         AnimatorStateMachine machine = controller.layers[0].stateMachine;
@@ -561,7 +566,7 @@ namespace CargoSquad.Editor
                     }
                     foreach (SkinnedMeshRenderer skinned in instance.GetComponentsInChildren<SkinnedMeshRenderer>())
                         skinned.updateWhenOffscreen = true;
-                    string prefabPath = $"{PrefabFolder}/{enemy}_Visual.prefab";
+                    string prefabPath = $"{Enemies}/{enemy}/Prefabs/{enemy}_Visual.prefab";
                     PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
                     text.AppendLine($"prefab {prefabPath} clips={enemyClips.Count}");
                 }
@@ -613,7 +618,7 @@ namespace CargoSquad.Editor
             foreach (SurvivorVisual old in player.GetComponentsInChildren<SurvivorVisual>(true))
                 UnityEngine.Object.DestroyImmediate(old.gameObject);
             var capsule = player.GetComponent<CapsuleCollider>();
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/NavySoldier_Visual.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterPrefab("NavySoldier_Visual"));
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
             visual.transform.SetParent(player.transform, false);
             visual.transform.localPosition = new Vector3(0f, capsule.center.y - capsule.height * 0.5f, 0f);
@@ -645,7 +650,7 @@ namespace CargoSquad.Editor
         /// <summary>Scene-level override that keeps the overhead carry available for reference.</summary>
         private static void MakeOverheadReference(GameObject visual, string survivorName)
         {
-            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>($"{AnimFolder}/{survivorName}_Survivor_Overhead.controller");
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>($"{AnimationFolder(survivorName)}/{survivorName}_Survivor_Overhead.controller");
             if (!controller)
                 throw new InvalidOperationException($"Missing overhead controller for {survivorName}. Build prefabs first.");
             visual.GetComponent<Animator>().runtimeAnimatorController = controller;
@@ -686,7 +691,7 @@ namespace CargoSquad.Editor
             float x = -9f;
             foreach (string entry in SurvivorList.Select(s => s.Prefab).Concat(EnemyList.Select(e => e + "_Visual")))
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/{entry}.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterPrefab(entry));
                 if (!prefab)
                     continue;
                 var item = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
@@ -726,7 +731,7 @@ namespace CargoSquad.Editor
             float x = -4.5f;
             foreach (Survivor survivor in SurvivorList)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PrefabFolder}/{survivor.Prefab}.prefab");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterPrefab(survivor.Prefab));
                 var item = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
                 item.transform.SetParent(lineup.transform, false);
                 item.transform.SetPositionAndRotation(new Vector3(x, 0f, -9.5f), Quaternion.Euler(0f, 180f, 0f));

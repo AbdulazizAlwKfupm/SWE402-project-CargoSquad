@@ -1,5 +1,5 @@
 """Apply the Navy mesh fitting pass to the saved Navy review source in place.
-blender -b ArtSource/Characters/Survivors/NavySoldier_Review.blend -P ArtSource/Characters/Scripts/refine_navy_soldier_mesh.py
+blender -b ArtSource/Characters/Survivors/NavySoldier/Blender/NavySoldier_Review.blend -P ArtSource/Characters/Scripts/refine_navy_soldier_mesh.py
 """
 from pathlib import Path
 from math import cos, sin, pi
@@ -309,7 +309,7 @@ if __name__=='__main__':
     fit()
     rig=bpy.data.objects['ReconRig']
     gun=bpy.data.objects['NavyServiceRifle']
-    fbx=Path(__file__).resolve().parents[3]/'CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Navy/NavySoldier_Review.fbx'
+    fbx=Path(__file__).resolve().parents[3]/'CargoSquad/Assets/_CargoSquad/Characters/Survivors/NavySoldier/Models/NavySoldier_Review.fbx'
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(src),compress=True)
     bpy.ops.object.select_all(action='DESELECT')

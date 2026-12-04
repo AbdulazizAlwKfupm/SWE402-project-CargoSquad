@@ -213,12 +213,12 @@ if __name__=='__main__':
     gun=bpy.data.objects['HeavyTacticalShotgun']
     gun.parent=None
     gun.matrix_world=Matrix.Identity(4)
-    art=Path(__file__).resolve().parents[3]/'CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Heavy'
+    art=Path(__file__).resolve().parents[3]/'CargoSquad/Assets/_CargoSquad/Characters/Survivors/Heavy'
     for name,objects,anim in [('HeavyTacticalShotgun',[gun,*gun.children],False),('HeavySoldier_Review',[rig,*rig.children],True)]:
         bpy.ops.object.select_all(action='DESELECT')
         for obj in objects:obj.select_set(True)
         bpy.context.view_layer.objects.active=objects[0]
-        bpy.ops.export_scene.fbx(filepath=str(art/(name+'.fbx')),use_selection=True,axis_forward='Z',axis_up='Y',
+        bpy.ops.export_scene.fbx(filepath=str(art/('Models' if anim else 'Weapons')/(name+'.fbx')),use_selection=True,axis_forward='Z',axis_up='Y',
             apply_scale_options='FBX_SCALE_ALL',add_leaf_bones=False,use_triangles=True,bake_anim=anim,
             bake_anim_use_all_bones=True,bake_anim_use_nla_strips=False,bake_anim_use_all_actions=anim,
             bake_anim_simplify_factor=.05,path_mode='STRIP')

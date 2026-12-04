@@ -18,7 +18,7 @@ namespace CargoSquad.Tests
 {
     public sealed class AcidSpitterTests
     {
-        const string ScenePath = "Assets/_CargoSquad/Art/PixelAcidSpitter_CC0/SpitterReview.unity";
+        const string ScenePath = "Assets/_CargoSquad/Scenes/Preview/Enemies/SpitterReview.unity";
         private AcidSpitterAI creature;
         private Health health;
         private PlayerWeapon weapon;

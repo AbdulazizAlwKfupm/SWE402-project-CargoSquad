@@ -15,7 +15,7 @@ namespace CargoSquad.Editor
 {
     public static class IndustrialExpansionPolish
     {
-        public const string ArtPath = "Assets/_CargoSquad/Art/IndustrialExpansion";
+        public const string ArtPath = "Assets/_CargoSquad/Environment/IndustrialExpansion";
         private static Material concrete, floor, asphalt, steel, trim, yellow, dark, red, blue, olive, glass;
         private static Material carton, cartonLight, tape, warm, cyan, rubber, stain, wood;
         private static Mesh bevel, wire, disc;
@@ -54,7 +54,7 @@ namespace CargoSquad.Editor
                 ground.GetComponent<Renderer>().sharedMaterial = asphalt;
                 Validate(scene, root);
                 if (!EditorSceneManager.SaveScene(scene, path)) throw new IOException("Could not save the sample scene.");
-                Debug.Log("IndustrialExpansion warehouse, yard and extraction scenery polished. Only this scene and Art/IndustrialExpansion were written.");
+                Debug.Log("IndustrialExpansion warehouse, yard and extraction scenery polished. Only this scene and Environment/IndustrialExpansion were written.");
             }
             finally
             {
@@ -92,7 +92,7 @@ namespace CargoSquad.Editor
             cyan.EnableKeyword("_EMISSION"); cyan.SetColor("_EmissionColor", new Color(.05f, .7f, .65f) * 2);
             EditorUtility.SetDirty(warm); EditorUtility.SetDirty(cyan);
             AssetDatabase.SaveAssetIfDirty(warm); AssetDatabase.SaveAssetIfDirty(cyan);
-            wood = AssetDatabase.LoadAssetAtPath<Material>("Assets/_CargoSquad/Art/Materials/CargoWeatheredBrown.mat");
+            wood = AssetDatabase.LoadAssetAtPath<Material>("Assets/_CargoSquad/Cargo/Materials/CargoWeatheredBrown.mat");
             bevel = SaveMesh("Chamfered Box", BeveledBox());
             wire = SaveMesh("Chain Link 360x170", ChainLink());
             disc = SaveMesh("Oil Patch", PatchMesh());

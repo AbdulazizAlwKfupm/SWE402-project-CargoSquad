@@ -44,7 +44,7 @@ namespace CargoSquad.Tests
         {
             if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);
             if (mouse != null && mouse.added) InputSystem.RemoveDevice(mouse);
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null; yield return null;
             foreach (var wolf in Object.FindObjectsByType<MutatedWolfAI>(FindObjectsSortMode.None)) wolf.enabled = false;
             selection = Object.FindFirstObjectByType<CharacterSelection>(); selection.StartSelectedCharacter();
@@ -190,7 +190,7 @@ namespace CargoSquad.Tests
         {
             foreach (string name in new[] { "MedicStun", "ScoutPistol", "NavyRifle" })
             {
-                var definition = AssetDatabase.LoadAssetAtPath<WeaponDefinition>("Assets/_CargoSquad/Data/Weapons/" + name + ".asset");
+                var definition = AssetDatabase.LoadAssetAtPath<WeaponDefinition>($"Assets/_CargoSquad/Characters/Survivors/{(name.StartsWith("Heavy") ? "Heavy" : name.StartsWith("Medic") ? "Medic" : name.StartsWith("Navy") ? "NavySoldier" : "Scout")}/Weapons/{name}.asset");
                 var serialized = new SerializedObject(weapon); serialized.FindProperty("heavyWeapon").objectReferenceValue = definition;
                 serialized.ApplyModifiedPropertiesWithoutUndo(); weapon.Equip(SurvivorKind.Heavy, selection.ActiveVisual);
                 Ammo(0, 2); var cues = new List<AudioClip>(); System.Action<AudioClip> record = c => cues.Add(c);

@@ -14,7 +14,7 @@ namespace CargoSquad.Editor
 {
     internal static class IndustrialDistrictSetup
     {
-        private const string ScenePath = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+        private const string ScenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
 
         [MenuItem("Cargo Squad/Set Up Industrial District Cargo Loop")]
         private static void SetUpCargoLoop()

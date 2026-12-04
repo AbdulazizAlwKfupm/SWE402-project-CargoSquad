@@ -13,8 +13,8 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT=Path(__file__).resolve().parents[3]
-SOURCE=ROOT/'ArtSource/Characters/Survivors'
-ART=ROOT/'CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Medic'
+SOURCE=ROOT/'ArtSource/Characters/Survivors/Medic/Blender'
+ART=ROOT/'CargoSquad/Assets/_CargoSquad/Characters/Survivors/Medic'
 V=Vector
 palette=dict(ink='24262e', fatigues='424452', fold='303643', leather='70573f',
              harness='ad885b', brass='c4a575', steel='818086', casing='525463',
@@ -54,7 +54,7 @@ for _ in range(32-len(tiles)):tiles.append(tiles[0])
 def chunk(k,d):
     return struct.pack('>I',len(d))+k+d+struct.pack('>I',zlib.crc32(k+d))
 data=b''.join(b'\0'+b''.join(tiles[y//32*8+x//32][y%32][x%32] for x in range(256)) for y in reversed(range(128)))
-atlas=ART/'FieldMedic_Atlas.png'
+atlas=ART/'Materials/FieldMedic_Atlas.png'
 atlas.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',256,128,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(data))+chunk(b'IEND',b''))
 
 # Collect only usable game geometry from the earlier unrigged design. Joint-local source
@@ -76,7 +76,7 @@ for obj in list(bpy.context.scene.objects):
                 [obj.matrix_basis@v.co for v in mesh.vertices],
                 [(tuple(f.vertices),mesh.materials[f.material_index].name.removeprefix('MR1_')) for f in mesh.polygons])
 
-bpy.ops.wm.open_mainfile(filepath=str(SOURCE/'Scout_Recon.blend'))
+bpy.ops.wm.open_mainfile(filepath=str(SOURCE.parents[1]/'Scout/Blender/Scout_Recon.blend'))
 rig=bpy.data.objects['ReconRig']
 rig.data.name='Field Medic skeleton'
 for key in ('scout_refinements','scout_final_motion'):
@@ -318,6 +318,6 @@ def export(path,objects,animated=False):
         bake_anim_use_all_actions=animated,bake_anim_simplify_factor=.05,path_mode='STRIP')
 gun.parent=None
 gun.matrix_world=Matrix.Identity(4)
-export(ART/'FieldMedic_Stun.fbx',[gun,*gun.children])
-export(ART/'FieldMedic_Review.fbx',[rig,*rig.children],True)
+export(ART/'Weapons/FieldMedic_Stun.fbx',[gun,*gun.children])
+export(ART/'Models/FieldMedic_Review.fbx',[rig,*rig.children],True)
 print('MEDIC',len(parts),'sections,',len(bpy.data.actions),'actions,',sum(len(f)-2 for _,fs,_,_ in parts.values() for f in fs),'triangles')

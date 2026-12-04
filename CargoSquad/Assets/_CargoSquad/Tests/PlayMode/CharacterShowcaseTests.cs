@@ -22,7 +22,7 @@ namespace CargoSquad.Tests
     /// </summary>
     public sealed class CharacterShowcaseTests
     {
-        private const string Scene = "Assets/_CargoSquad/Scenes/CharacterShowcase.unity";
+        private const string Scene = "Assets/_CargoSquad/Scenes/Preview/Survivors/CharacterShowcase.unity";
 
         private static string OutputFolder =>
             Path.GetFullPath(Path.Combine(Application.dataPath, "../../docs/phase2/character_art/validation/unity"));

@@ -11,23 +11,23 @@ namespace CargoSquad.Tests
         [Test]
         public void EveryMedicSlotRemapsToItsOwnNamedMaterial()
         {
-            var importer = (ModelImporter)AssetImporter.GetAtPath("Assets/_CargoSquad/Characters/Medic_Redesign_v1.fbx");
+            var importer = (ModelImporter)AssetImporter.GetAtPath("Assets/_CargoSquad/Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx");
             var map = importer.GetExternalObjectMap().Where(p => p.Key.type == typeof(Material) && p.Key.name.StartsWith("MR1_")).ToArray();
             Assert.That(map.Length, Is.EqualTo(22));
             foreach (var pair in map)
             {
                 Assert.That(pair.Value.name, Is.EqualTo(pair.Key.name));
-                Assert.That(AssetDatabase.GetAssetPath(pair.Value), Does.StartWith("Assets/_CargoSquad/Characters/MedicMaterials/"));
+                Assert.That(AssetDatabase.GetAssetPath(pair.Value), Does.StartWith("Assets/_CargoSquad/Characters/Survivors/Medic/Materials/"));
             }
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Prefabs/Characters/Medic_redisgned.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Characters/Survivors/Medic/Prefabs/Medic_redisgned.prefab");
             foreach (var renderer in prefab.GetComponentsInChildren<Renderer>(true))
                 foreach (var material in renderer.sharedMaterials)
-                    Assert.That(AssetDatabase.GetAssetPath(material), Does.StartWith("Assets/_CargoSquad/Characters/MedicMaterials/"));
+                    Assert.That(AssetDatabase.GetAssetPath(material), Does.StartWith("Assets/_CargoSquad/Characters/Survivors/Medic/Materials/"));
         }
         [Test]
         public void HeavyMaterialsRemainValidAfterMedicReimport()
         {
-            var heavy = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Prefabs/Characters/Heavy_new.prefab");
+            var heavy = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Characters/Survivors/Heavy/Prefabs/Heavy_new.prefab");
             foreach (var renderer in heavy.GetComponentsInChildren<Renderer>(true))
                 foreach (var material in renderer.sharedMaterials)
                 {

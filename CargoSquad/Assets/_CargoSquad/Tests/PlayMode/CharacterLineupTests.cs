@@ -18,7 +18,7 @@ namespace CargoSquad.Tests
     /// </summary>
     public sealed class CharacterLineupTests
     {
-        private const string Scene = "Assets/_CargoSquad/Scenes/CharacterShowcase.unity";
+        private const string Scene = "Assets/_CargoSquad/Scenes/Preview/Survivors/CharacterShowcase.unity";
         private static readonly string[] Survivors = { "NavySoldier_Visual", "Heavy_Visual", "Scout_Visual", "Medic_Visual" };
         private static readonly string[] Creatures = { "MutatedWolf_Visual", "ArmoredCreature_Visual", "AcidSpitter_Visual" };
 

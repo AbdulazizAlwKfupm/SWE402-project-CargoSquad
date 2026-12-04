@@ -56,11 +56,15 @@ namespace CargoSquad.Editor
         }
         static void BeforeReload()
         {
+            // Entering Play Mode can reload the domain. Leave docked views alone so
+            // Unity's Play Focused setting can choose the Game view.
+            if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode) return;
+
             var windows = AnimatorWindows();
             if (windows.Length == 0) return;
             var selected = CurrentController(windows) ?? Selection.activeObject as AnimatorController;
             SessionState.SetString(ControllerKey, selected ? AssetDatabase.GetAssetPath(selected) :
-                "Assets/_CargoSquad/Art/Animations/Humanoid/Heavy_Player.controller");
+                "Assets/_CargoSquad/Characters/Survivors/Heavy/Animations/Heavy_Player.controller");
             SessionState.SetBool(ReopenKey, true);
             foreach (var window in windows) window.Close();
             int discarded = DiscardViewGraphs();
@@ -68,12 +72,18 @@ namespace CargoSquad.Editor
         }
         static void RestoreAfterReload()
         {
+            if (EditorApplication.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                SessionState.SetBool(ReopenKey, false);
+                return;
+            }
+
             if (EditorApplication.isCompiling || EditorApplication.isUpdating)
             {
                 EditorApplication.delayCall += RestoreAfterReload; return;
             }
             SessionState.SetBool(ReopenKey, false);
-            string path = SessionState.GetString(ControllerKey, "Assets/_CargoSquad/Art/Animations/Humanoid/Heavy_Player.controller");
+            string path = SessionState.GetString(ControllerKey, "Assets/_CargoSquad/Characters/Survivors/Heavy/Animations/Heavy_Player.controller");
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
             if (controller) { Selection.activeObject = controller; AssetDatabase.OpenAsset(controller); }
             File.AppendAllText(Report, "After script reload: restored Animator view on " + path + ".\n");
@@ -94,7 +104,7 @@ namespace CargoSquad.Editor
                 if (windows.Length > 0)
                 {
                     var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(
-                        "Assets/_CargoSquad/Art/Animations/Humanoid/Heavy_Player.controller");
+                        "Assets/_CargoSquad/Characters/Survivors/Heavy/Animations/Heavy_Player.controller");
                     Selection.activeObject = controller; AssetDatabase.OpenAsset(controller);
                 }
                 File.WriteAllText(Report, "Heavy, Medic and Navy controller transitions valid.\nClosed Animator windows: " + windows.Length +
@@ -109,7 +119,7 @@ namespace CargoSquad.Editor
             foreach (string name in new[] { "Heavy_Player", "Medic_Player", "Navy_Survivor" })
             {
                 var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(
-                    "Assets/_CargoSquad/Art/Animations/Humanoid/" + name + ".controller");
+                    CharacterArtPipeline.AnimationFolder(name) + "/" + name + ".controller");
                 if (!controller) throw new InvalidOperationException("Missing controller: " + name);
                 Validate(controller);
             }

@@ -13,10 +13,10 @@ namespace CargoSquad.Editor
     // Humanoid retargeting can animate these transforms without adding an armature or skinning.
     public static class HeavyVisualSetup
     {
-        const string ModelPath = "Assets/_CargoSquad/Characters/Heavy_v4.fbx";
-        const string PrefabPath = "Assets/_CargoSquad/Prefabs/Characters/Heavy_new.prefab";
-        const string AvatarPath = "Assets/_CargoSquad/Characters/Heavy_v4Avatar.asset";
-        const string ScenePath = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+        const string ModelPath = "Assets/_CargoSquad/Characters/Survivors/Heavy/Models/Heavy_v4.fbx";
+        const string PrefabPath = "Assets/_CargoSquad/Characters/Survivors/Heavy/Prefabs/Heavy_new.prefab";
+        const string AvatarPath = "Assets/_CargoSquad/Characters/Survivors/Heavy/Models/Heavy_v4Avatar.asset";
+        const string ScenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
         static readonly (string human, string joint)[] Mapping = {
             ("Hips", "PELVIS"), ("Spine", "CHEST"), ("Head", "HEAD"),
             ("LeftUpperArm", "UARM_L"), ("LeftLowerArm", "FARM_L"), ("LeftHand", "HAND_L"),
@@ -45,14 +45,14 @@ namespace CargoSquad.Editor
         [MenuItem("Cargo Squad/Heavy v4/Rebuild animated visual prefab")]
         public static void RebuildPrefab()
         {
-            string controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/_CargoSquad/Art/Animations/Humanoid/Heavy_Player.controller")
-                ? "Assets/_CargoSquad/Art/Animations/Humanoid/Heavy_Player.controller"
-                : "Assets/_CargoSquad/Art/Animations/Humanoid/Navy_Survivor.controller";
+            string controller = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>("Assets/_CargoSquad/Characters/Survivors/Heavy/Animations/Heavy_Player.controller")
+                ? "Assets/_CargoSquad/Characters/Survivors/Heavy/Animations/Heavy_Player.controller"
+                : "Assets/_CargoSquad/Characters/Survivors/NavySoldier/Animations/Navy_Survivor.controller";
             RebuildVisual(ModelPath, PrefabPath, AvatarPath, "Heavy_new", "HV4_J_", controller);
         }
 
         public static void RebuildVisual(string modelPath, string prefabPath, string avatarPath, string rootName,
-            string prefix, string controllerPath = "Assets/_CargoSquad/Art/Animations/Humanoid/Navy_Survivor.controller")
+            string prefix, string controllerPath = "Assets/_CargoSquad/Characters/Survivors/NavySoldier/Animations/Navy_Survivor.controller")
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Use Edit mode.");
             var root = new GameObject(rootName);
@@ -109,7 +109,7 @@ namespace CargoSquad.Editor
                 var visual = root.AddComponent<SurvivorVisual>();
                 if (prefix == "HV4_J_" || prefix == "MR1_J_")
                     Reference(visual, "definition", AssetDatabase.LoadAssetAtPath<CargoSquad.Player.CharacterDefinition>(
-                        "Assets/_CargoSquad/ScriptableObjects/Characters/" + (prefix == "HV4_J_" ? "Heavy" : "Medic Soldier") + ".asset"));
+                        "Assets/_CargoSquad/Characters/Survivors/" + (prefix == "HV4_J_" ? "Heavy/ScriptableObjects/Heavy" : "Medic/ScriptableObjects/Medic Soldier") + ".asset"));
                 Reference(visual, "animator", animator); Reference(visual, "weapon", gun);
                 Reference(visual, "handSocket", handSocket); Reference(visual, "stowSocket", back);
                 // Preserve the visual timing/tuning from the existing Heavy scene instance.

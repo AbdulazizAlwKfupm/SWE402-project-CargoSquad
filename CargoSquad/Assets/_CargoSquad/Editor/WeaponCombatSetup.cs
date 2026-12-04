@@ -9,14 +9,14 @@ namespace CargoSquad.Editor
 {
     public static class WeaponCombatSetup
     {
-        private const string Data = "Assets/_CargoSquad/Data/Weapons";
-        private const string Prefabs = "Assets/_CargoSquad/Prefabs/Combat";
+        private static string WeaponPath(string name) => $"Assets/_CargoSquad/Characters/Survivors/{(name == "HeavyShotgun" ? "Heavy" : "Medic")}/Weapons/{name}.asset";
+        private const string Prefabs = "Assets/_CargoSquad/Combat/Prefabs";
         [MenuItem("Cargo Squad/Combat/Install Weapons in IndustrialDistrict")]
         public static void Install()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Exit Play Mode first.");
-            Directory.CreateDirectory(Data); Directory.CreateDirectory(Prefabs); AssetDatabase.Refresh();
-            const string materialPath = "Assets/_CargoSquad/Art/Materials/CombatIndicator.mat";
+            Directory.CreateDirectory(Prefabs); AssetDatabase.Refresh();
+            const string materialPath = "Assets/_CargoSquad/Combat/Materials/CombatIndicator.mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
             if (!material)
             {
@@ -37,14 +37,14 @@ namespace CargoSquad.Editor
             var medic = Create("MedicStun", WeaponType.Stun, 6, 6, 20, 1, 4, 12, 1.5f, 1.3f, 9, 1.2f, false);
             Create("ScoutPistol", WeaponType.Pistol, 22, 8, 18, 1, 8, 32, 3, 1.3f, 14, 0, false);
             Create("NavyRifle", WeaponType.Rifle, 14, 10, 12, 1, 24, 96, 7, 1.8f, 22, 0, true);
-            const string scenePath = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+            const string scenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
             AssetDatabase.SaveAssets();
             var scene = EditorSceneManager.OpenScene(scenePath);
             var player = Object.FindFirstObjectByType<PlayerController>();
             var weapon = player.GetComponent<PlayerWeapon>(); if (!weapon) weapon = player.gameObject.AddComponent<PlayerWeapon>();
             var serialized = new SerializedObject(weapon);
-            serialized.FindProperty("heavyWeapon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(Data + "/HeavyShotgun.asset");
-            serialized.FindProperty("medicWeapon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(Data + "/MedicStun.asset");
+            serialized.FindProperty("heavyWeapon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(WeaponPath("HeavyShotgun"));
+            serialized.FindProperty("medicWeapon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(WeaponPath("MedicStun"));
             serialized.FindProperty("conePrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AimingConeIndicator>(prefabPath);
             serialized.FindProperty("feedbackMaterial").objectReferenceValue = material;
             serialized.FindProperty("aimCamera").objectReferenceValue = Camera.main;
@@ -55,7 +55,7 @@ namespace CargoSquad.Editor
         private static WeaponDefinition Create(string name, WeaponType type, float damage, float range, float angle,
             int pellets, int magazine, int reserve, float rate, float reload, float noise, float stun, bool automatic)
         {
-            string path = Data + "/" + name + ".asset";
+            string path = WeaponPath(name);
             var data = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(path);
             if (data) return data; // Preserve Inspector tuning on subsequent installs.
             data = ScriptableObject.CreateInstance<WeaponDefinition>(); data.type = type;

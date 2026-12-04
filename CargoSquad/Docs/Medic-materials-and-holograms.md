@@ -27,9 +27,9 @@ Selection labels, role descriptions, controls, the ability cooldown timer and th
 
 ## Changed assets and code
 
-- `Characters/Medic_Redesign_v1.fbx.meta`, `Characters/MedicMaterials/*.mat`: correct explicit material remaps.
-- `Characters/Heavy_v4.fbx.meta`, `Characters/Heavy_ImportedWhite.mat`: independent white material reference.
-- `Prefabs/Characters/Heavy_new.prefab`, `Medic_redisgned.prefab`, `Scenes/IndustrialDistrict.unity`: repaired materials and selection references.
+- `Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx.meta`, `Characters/MedicMaterials/*.mat`: correct explicit material remaps.
+- `Characters/Survivors/Heavy/Models/Heavy_v4.fbx.meta`, `Characters/Survivors/Heavy/Materials/Heavy_ImportedWhite.mat`: independent white material reference.
+- `Characters/Survivors/Heavy/Prefabs/Heavy_new.prefab`, `Medic_redisgned.prefab`, `Scenes/Main/IndustrialDistrict.unity`: repaired materials and selection references.
 - `Scripts/UI/CharacterSelection.cs`, `CargoMissionOverlay.cs`: SDF selection and HUD text.
 - `Scripts/UI/HologramHeadPreview.cs`, `HologramOrbit.cs`, `UiTypography.cs`: live head rendering, vector orbit and shared typography.
 - `Editor/MedicMaterialSetup.cs`, `CharacterDeploymentSetup.cs`: repeatable remapping and setup. Existing facing/IK tuning is preserved.

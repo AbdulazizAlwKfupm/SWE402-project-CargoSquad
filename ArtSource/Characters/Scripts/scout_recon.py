@@ -14,8 +14,8 @@ import math
 
 V = Vector
 repo = Path(__file__).resolve().parents[3]
-art = repo / "CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Scout"
-source = repo / "ArtSource/Characters/Survivors/Scout_Recon.blend"
+art = repo / "CargoSquad/Assets/_CargoSquad/Characters/Survivors/Scout"
+source = repo / "ArtSource/Characters/Survivors/Scout/Blender/Scout_Recon.blend"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.fps = 24
@@ -46,7 +46,7 @@ for idx, name in enumerate(names):
                 dab(x+dx,y+1,v)
 def chunk(kind, data):
     return struct.pack(">I", len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
-atlas = art/"Recon_FieldAtlas.png"
+atlas = art/"Materials/Recon_FieldAtlas.png"
 atlas.write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b'IHDR', struct.pack(">IIBBBBB",128,128,8,2,0,0,0))
                   +chunk(b'IDAT',zlib.compress(b''.join(b'\0'+bytes(sum(row,[])) for row in pixels)))
                   +chunk(b'IEND',b''))
@@ -384,7 +384,7 @@ def export(path,objects,animated=False):
         apply_scale_options='FBX_SCALE_ALL',add_leaf_bones=False,use_triangles=True,
         bake_anim=animated,bake_anim_use_all_bones=True,bake_anim_use_nla_strips=False,
         bake_anim_use_all_actions=animated,bake_anim_simplify_factor=.1,path_mode='STRIP')
-export(art/"Scout_Recon_SMG.fbx",[gun]+markers)
+export(art/"Weapons/Scout_Recon_SMG.fbx",[gun]+markers)
 # Socket axes are authored as points to survive FBX bone-axis conversion.
 def on_driver(obj,p):
     obj.parent=rig
@@ -510,7 +510,7 @@ for area in bpy.context.screen.areas:
         area.spaces.active.shading.color_type='TEXTURE'
         area.spaces.active.overlay.show_overlays=False
 bpy.ops.wm.save_as_mainfile(filepath=str(source),compress=True)
-export(art/"Scout_Recon.fbx",[rig]+body+mounts,True)
+export(art/"Models/Scout_Recon.fbx",[rig]+body+mounts,True)
 print("Scout triangles",sum(len(f)-2 for p in pieces.values() for f in p[1]))
 
 

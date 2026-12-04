@@ -12,7 +12,7 @@ namespace CargoSquad.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Exit Play Mode first.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity");
+            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity");
             var ground = GameObject.Find("Ground").GetComponent<BoxCollider>().bounds;
             var root = GameObject.Find("Play Area Bounds") ?? new GameObject("Play Area Bounds");
             const float thickness = .5f, height = 4f;
@@ -39,7 +39,7 @@ namespace CargoSquad.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Exit Play Mode first.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            const string folder = "Assets/_CargoSquad/Prefabs/UI";
+            const string folder = "Assets/_CargoSquad/UI/Prefabs";
             if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/_CargoSquad/Prefabs", "UI");
             const string path = folder + "/SurvivorHud.prefab";
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -50,7 +50,7 @@ namespace CargoSquad.Editor
                 prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
                 Object.DestroyImmediate(root);
             }
-            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity");
+            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity");
             var overlay = Object.FindFirstObjectByType<CargoMissionOverlay>(FindObjectsInactive.Include);
             var settings = new SerializedObject(overlay);
             settings.FindProperty("survivorHudPrefab").objectReferenceValue = prefab.GetComponent<SurvivorHud>();

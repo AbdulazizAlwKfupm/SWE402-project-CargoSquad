@@ -34,7 +34,7 @@ namespace CargoSquad.Tests
         [UnitySetUp]
         public IEnumerator Load()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null; yield return null;
             selection = Object.FindFirstObjectByType<CharacterSelection>();
@@ -250,7 +250,7 @@ namespace CargoSquad.Tests
         public IEnumerator FutureRifleSingleReleaseAndReequipReset()
         {
             yield return Deploy(0);
-            var rifle = Object.Instantiate(AssetDatabase.LoadAssetAtPath<WeaponDefinition>("Assets/_CargoSquad/Data/Weapons/NavyRifle.asset"));
+            var rifle = Object.Instantiate(AssetDatabase.LoadAssetAtPath<WeaponDefinition>("Assets/_CargoSquad/Characters/Survivors/NavySoldier/Weapons/NavyRifle.asset"));
             created.Add(rifle); var settings = new SerializedObject(weapon);
             settings.FindProperty("heavyWeapon").objectReferenceValue = rifle; settings.ApplyModifiedPropertiesWithoutUndo();
             weapon.Equip(SurvivorKind.Heavy, selection.ActiveVisual); yield return null; yield return null; yield return null;

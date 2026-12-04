@@ -38,7 +38,7 @@ namespace CargoSquad.Tests
         public IEnumerator Load()
         {
             successes = escapes = 0;
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null; yield return null;
             marker = Object.FindFirstObjectByType<ExtractionMarker>(); mission = Object.FindFirstObjectByType<CargoExtraction>();
@@ -48,7 +48,7 @@ namespace CargoSquad.Tests
             carrier = Object.FindFirstObjectByType<CargoInteractor>(); cargo = Object.FindFirstObjectByType<CargoItem>(); body = carrier.GetComponent<Rigidbody>();
             keyboard = InputSystem.AddDevice<Keyboard>(); mouse = InputSystem.AddDevice<Mouse>();
             InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(4, 4) });
-            brown = AssetDatabase.LoadAssetAtPath<Material>("Assets/_CargoSquad/Art/Materials/CargoWeatheredBrown.mat");
+            brown = AssetDatabase.LoadAssetAtPath<Material>("Assets/_CargoSquad/Cargo/Materials/CargoWeatheredBrown.mat");
             yield return null; yield return null;
         }
         [UnityTearDown]
@@ -139,7 +139,7 @@ namespace CargoSquad.Tests
             yield return Move(mission.transform.position);
             Assert.That(mission.SurvivorLost, Is.True); Assert.That(successes, Is.Zero); Assert.That(escapes, Is.Zero);
             Assert.That(marker.MissingCargoPrompt, Is.False);
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null; yield return null;
             Assert.That(Object.FindObjectsByType<ExtractionMarker>(FindObjectsSortMode.None).Length, Is.EqualTo(1));

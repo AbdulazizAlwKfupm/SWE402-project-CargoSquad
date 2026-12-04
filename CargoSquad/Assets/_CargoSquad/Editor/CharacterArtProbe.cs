@@ -11,13 +11,13 @@ namespace CargoSquad.Editor
         public static string Clips(string prefabName)
         {
             var text = new StringBuilder();
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/_CargoSquad/Prefabs/Characters/{prefabName}.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterArtPipeline.CharacterPrefab(prefabName));
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             try
             {
                 var animator = instance.GetComponent<Animator>();
                 Transform muzzle = instance.GetComponentsInChildren<Transform>().First(t => t.name == "Muzzle");
-                var clips = AssetDatabase.LoadAllAssetsAtPath("Assets/_CargoSquad/Art/Characters/Survivors/Navy/Navy.fbx")
+                var clips = AssetDatabase.LoadAllAssetsAtPath("Assets/_CargoSquad/Characters/Survivors/NavySoldier/Models/Navy.fbx")
                     .OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__")).OrderBy(c => c.name);
                 foreach (AnimationClip clip in clips)
                 {

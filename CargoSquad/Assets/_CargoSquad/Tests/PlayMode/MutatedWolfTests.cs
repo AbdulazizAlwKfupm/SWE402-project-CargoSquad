@@ -28,7 +28,7 @@ namespace CargoSquad.Tests
         [UnityTest]
         public IEnumerator MissionSpawnsConfiguredCC0Wolf([ValueSource(nameof(Missions))] string mission)
         {
-            EditorSceneManager.LoadSceneInPlayMode($"Assets/_CargoSquad/Scenes/{mission}.unity",
+            EditorSceneManager.LoadSceneInPlayMode($"Assets/_CargoSquad/Scenes/Main/{mission}.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             yield return null;
@@ -50,7 +50,7 @@ namespace CargoSquad.Tests
         [UnitySetUp]
         public IEnumerator Load()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null;

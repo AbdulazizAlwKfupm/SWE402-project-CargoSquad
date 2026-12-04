@@ -38,7 +38,7 @@ namespace CargoSquad.Tests
         [UnitySetUp]
         public IEnumerator Load()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null;
@@ -267,7 +267,7 @@ namespace CargoSquad.Tests
             Assert.That(Label("Objective").text, Is.EqualTo("MISSION FAILED"));
             Capture("survivor-death");
 
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null;

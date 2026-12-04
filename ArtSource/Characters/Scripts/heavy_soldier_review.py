@@ -9,8 +9,8 @@ from mathutils.bvhtree import BVHTree
 from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[3]
-sources = root / 'ArtSource/Characters/Survivors'
-art = root / 'CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Heavy'
+sources = root / 'ArtSource/Characters/Survivors/Heavy/Blender'
+art = root / 'CargoSquad/Assets/_CargoSquad/Characters/Survivors/Heavy'
 palette = dict(ArmorOlive='86774e', PackShell='574e40', DarkSteel='484547', BareSteel='92908a',
                ClothCharcoal='39363a', ClothOlive='5e5845', WebbingTan='ac8a57', LeatherBrown='805d3c',
                BootLeather='51473b', Glove='615943', Rubber='29272a', HazardPaint='d67d23',
@@ -48,7 +48,7 @@ pixels += [pixels[0]]*(32-len(pixels))
 def chunk(key,data):
     return struct.pack('>I',len(data))+key+data+struct.pack('>I',zlib.crc32(key+data))
 rows = b''.join(b'\0'+b''.join(pixels[y//32*8+x//32][y%32][x%32] for x in range(256)) for y in reversed(range(128)))
-atlas = art/'Heavy_ReviewAtlas.png'
+atlas = art/'Materials/Heavy_ReviewAtlas.png'
 atlas.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',256,128,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(rows))+chunk(b'IEND',b''))
 
 bpy.ops.wm.open_mainfile(filepath=str(sources/'Heavy_v4.blend'))
@@ -66,7 +66,7 @@ for obj in bpy.data.objects:
     kit.append((label,obj['joint'],Vector(obj.parent['rest']),[obj.matrix_basis@v.co for v in mesh.vertices],
                 [(tuple(f.vertices),mesh.materials[f.material_index].name.removeprefix('HV4_')) for f in mesh.polygons]))
 
-bpy.ops.wm.open_mainfile(filepath=str(sources/'Scout_Recon.blend'))
+bpy.ops.wm.open_mainfile(filepath=str(sources.parents[1]/'Scout/Blender/Scout_Recon.blend'))
 scene = bpy.context.scene
 rig = bpy.data.objects['ReconRig']
 rig.data.name = 'Heavy industrial skeleton'
@@ -232,7 +232,7 @@ def export(filename,objects,animate=False):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects: obj.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
-    bpy.ops.export_scene.fbx(filepath=str(art/filename),use_selection=True,axis_forward='Z',axis_up='Y',
+    bpy.ops.export_scene.fbx(filepath=str(art/('Models' if animate else 'Weapons')/filename),use_selection=True,axis_forward='Z',axis_up='Y',
         apply_scale_options='FBX_SCALE_ALL',add_leaf_bones=False,use_triangles=True,bake_anim=animate,
         bake_anim_use_all_bones=True,bake_anim_use_nla_strips=False,bake_anim_use_all_actions=animate,
         bake_anim_simplify_factor=.05,path_mode='STRIP')

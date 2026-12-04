@@ -23,6 +23,6 @@ Navigation supplies world-space movement. The AI samples the current Animator st
 
 ## Review in Unity
 
-Open `Assets/_CargoSquad/Art/PixelArmoredCreature_CC0/ArmoredCreatureReview.unity` and enter Play Mode. Select Heavy or Medic, then start. Hold and release the left mouse button to shoot. Heavy can bash with Q. As Medic, release a stun shot during the raised-arm wind-up to interrupt the attack. To see both attacks, stay within reach. To reset the encounter or change survivor, exit and re-enter Play Mode.
+Open `Assets/_CargoSquad/Scenes/Preview/Enemies/ArmoredCreatureReview.unity` and enter Play Mode. Select Heavy or Medic, then start. Hold and release the left mouse button to shoot. Heavy can bash with Q. As Medic, release a stun shot during the raised-arm wind-up to interrupt the attack. To see both attacks, stay within reach. To reset the encounter or change survivor, exit and re-enter Play Mode.
 
 The standalone prefab is `PixelArmoredCreature.prefab` beside the review scene. Its URP/Lit material uses point sampling for the hide and separate eye emission atlas. The review scene uses the project’s deployment controls, gameplay camera, and navigation system. Blender views, the animation contact sheet, and Unity gameplay captures are in [Previews](Previews/).

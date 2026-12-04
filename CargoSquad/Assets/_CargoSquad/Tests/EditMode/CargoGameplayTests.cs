@@ -8,13 +8,13 @@ namespace CargoSquad.Tests
 {
     public sealed class CargoGameplayTests
     {
-        private const string Assets = "Assets/_CargoSquad/ScriptableObjects/";
+        private const string Assets = "Assets/_CargoSquad/Characters/Survivors/";
 
         [Test]
         public void CharacterAssetsDifferentiateMovementAndStamina()
         {
-            var heavy = AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Assets + "Characters/Heavy.asset");
-            var scout = AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Assets + "Characters/Scout.asset");
+            var heavy = AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Assets + "Heavy/ScriptableObjects/Heavy.asset");
+            var scout = AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Assets + "Scout/ScriptableObjects/Scout.asset");
             Assert.That(scout.WalkSpeed, Is.GreaterThan(heavy.WalkSpeed));
             Assert.That(scout.RunSpeed, Is.GreaterThan(heavy.RunSpeed));
             Assert.That(scout.MaxStamina, Is.GreaterThan(heavy.MaxStamina));

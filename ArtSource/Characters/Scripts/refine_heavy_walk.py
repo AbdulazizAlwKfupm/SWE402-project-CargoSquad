@@ -160,7 +160,7 @@ if __name__=='__main__':
     bpy.ops.object.select_all(action='DESELECT')
     for obj in [rig,*rig.children]:obj.select_set(True)
     bpy.context.view_layer.objects.active=rig
-    out=Path(__file__).resolve().parents[3]/'CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Heavy/HeavySoldier_Review.fbx'
+    out=Path(__file__).resolve().parents[3]/'CargoSquad/Assets/_CargoSquad/Characters/Survivors/Heavy/Models/HeavySoldier_Review.fbx'
     bpy.ops.export_scene.fbx(filepath=str(out),use_selection=True,axis_forward='Z',axis_up='Y',
         apply_scale_options='FBX_SCALE_ALL',add_leaf_bones=False,use_triangles=True,bake_anim=True,
         bake_anim_use_all_bones=True,bake_anim_use_nla_strips=False,bake_anim_use_all_actions=True,

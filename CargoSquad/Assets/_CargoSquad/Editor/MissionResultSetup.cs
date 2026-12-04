@@ -16,20 +16,20 @@ namespace CargoSquad.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Exit Play Mode first.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            const string markerPath = "Assets/_CargoSquad/Prefabs/Environment/ExtractionMarker.prefab";
+            const string markerPath = "Assets/_CargoSquad/Missions/Prefabs/ExtractionMarker.prefab";
             var contents = PrefabUtility.LoadPrefabContents(markerPath);
             var tuning = new SerializedObject(contents.GetComponent<ExtractionMarker>());
             tuning.FindProperty("markerRadius").floatValue = 1.625f;
             tuning.FindProperty("footprintAspect").vector2Value = Vector2.one;
             tuning.ApplyModifiedPropertiesWithoutUndo(); PrefabUtility.SaveAsPrefabAsset(contents, markerPath); PrefabUtility.UnloadPrefabContents(contents);
-            const string panelPath = "Assets/_CargoSquad/Prefabs/Environment/MissionResultPanel.prefab";
+            const string panelPath = "Assets/_CargoSquad/Missions/Prefabs/MissionResultPanel.prefab";
             if (!AssetDatabase.LoadAssetAtPath<GameObject>(panelPath))
             {
                 var obj = new GameObject("Mission Result UI"); obj.AddComponent<MissionResultPanel>();
                 PrefabUtility.SaveAsPrefabAsset(obj, panelPath); Object.DestroyImmediate(obj);
             }
             AssetDatabase.SaveAssets();
-            const string scenePath = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+            const string scenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
             var scene = EditorSceneManager.OpenScene(scenePath);
             var mission = Object.FindFirstObjectByType<CargoExtraction>(); var zone = mission.GetComponent<BoxCollider>();
             Vector3 scale = zone.transform.lossyScale;

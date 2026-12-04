@@ -12,9 +12,9 @@ import bpy
 from mathutils import Vector, Matrix, Euler
 
 root = Path(__file__).resolve().parents[3]
-source = root / 'ArtSource/Characters/Survivors'
-art = root / 'CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Navy'
-bpy.ops.wm.open_mainfile(filepath=str(source/'Scout_Recon.blend'))
+source = root / 'ArtSource/Characters/Survivors/NavySoldier/Blender'
+art = root / 'CargoSquad/Assets/_CargoSquad/Characters/Survivors/NavySoldier'
+bpy.ops.wm.open_mainfile(filepath=str(source.parents[1]/'Scout/Blender/Scout_Recon.blend'))
 scene = bpy.context.scene
 rig = bpy.data.objects['ReconRig']
 rig.data.name = 'Navy field skeleton'
@@ -60,7 +60,7 @@ for row,line in enumerate(pattern):
 rows = [b'\0'+bytes(v for x in range(128) for v in tiles[(y//32)*4+x//32][y%32][x%32]) for y in reversed(range(128))]
 def chunk(key,data):
     return struct.pack('>I',len(data))+key+data+struct.pack('>I',zlib.crc32(key+data))
-atlas=art/'Navy_DockAtlas.png'
+atlas=art/'Materials/Navy_DockAtlas.png'
 atlas.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',128,128,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b''))
 mat=bpy.data.materials.new('Navy_DockAtlas')
 mat.use_nodes=True
@@ -323,7 +323,7 @@ def export(name,objects,animate=False):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects: obj.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
-    bpy.ops.export_scene.fbx(filepath=str(art/name),use_selection=True,axis_forward='Z',axis_up='Y',
+    bpy.ops.export_scene.fbx(filepath=str(art/('Models' if animate else 'Weapons')/name),use_selection=True,axis_forward='Z',axis_up='Y',
         apply_scale_options='FBX_SCALE_ALL',add_leaf_bones=False,use_triangles=True,bake_anim=animate,
         bake_anim_use_all_bones=True,bake_anim_use_nla_strips=False,bake_anim_use_all_actions=animate,
         bake_anim_simplify_factor=.05,path_mode='STRIP')

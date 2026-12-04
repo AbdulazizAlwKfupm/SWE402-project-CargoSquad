@@ -23,7 +23,7 @@ The bundled licence and source notes are in
    This rebuilds the local prefab and adds the spawn and navigation objects to
    IndustrialDistrict if they are absent. It keeps the existing original wolf
    prefab available.
-4. Open `Assets/_CargoSquad/Scenes/IndustrialDistrict.unity`, enter Play Mode and
+4. Open `Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity`, enter Play Mode and
    deploy Heavy or Medic. The wolf starts at (8, 0, -7) and patrols the three
    **Wolf Patrol** transforms under **Mutated Wolf V2 Spawn**.
 

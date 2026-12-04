@@ -44,7 +44,7 @@ namespace CargoSquad.Tests
         [UnityTest]
         public IEnumerator DamageStunRecoveryAndGroundedDeathUseTheNewClips()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             MissionResultTestSupport.KeepSimulationRunning();

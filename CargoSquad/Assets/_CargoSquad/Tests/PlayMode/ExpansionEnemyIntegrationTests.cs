@@ -15,7 +15,7 @@ namespace CargoSquad.Tests
 {
     public sealed class ExpansionEnemyIntegrationTests
     {
-        const string ScenePath = "Assets/_CargoSquad/Scenes/IndustrialExpansion.unity";
+        const string ScenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity";
 
         [UnityTest]
         public IEnumerator ApprovedEnemiesDeployAndReloadExactlyOnce()

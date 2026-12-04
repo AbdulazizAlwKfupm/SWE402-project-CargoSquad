@@ -14,7 +14,7 @@ namespace CargoSquad.Tests
         [Test]
         public void ExpansionArmorHasIndependentDeathAndGroundSmashPrefabs()
         {
-            const string path = "Assets/_CargoSquad/Scenes/IndustrialExpansion.unity";
+            const string path = "Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity";
             var scene = SceneManager.GetSceneByPath(path);
             bool opened = !scene.isLoaded;
             if (opened) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);

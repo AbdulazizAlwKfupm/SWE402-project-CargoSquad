@@ -2,7 +2,7 @@
 
 ## Scene
 
-`Assets/_CargoSquad/Scenes/IndustrialExpansion.unity` — open the `CargoSquad/`
+`Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity` — open the `CargoSquad/`
 project with Unity **6000.3.22f1**. The saved scene is ready to play; no setup
 command is required.
 

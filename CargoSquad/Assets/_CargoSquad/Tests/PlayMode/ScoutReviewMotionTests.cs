@@ -48,7 +48,7 @@ namespace CargoSquad.Tests
                 input.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 input.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 Time.captureFramerate = 60;
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Scout_Recon_Review.unity", new LoadSceneParameters());
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Preview/Survivors/Scout_Recon_Review.unity", new LoadSceneParameters());
                 EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView")).Focus();
                 yield return null;
                 var preview = Object.FindFirstObjectByType<ScoutReconPreview>();
@@ -165,7 +165,7 @@ namespace CargoSquad.Tests
                 mouse = InputSystem.AddDevice<Mouse>();
                 keys = default;
                 InputSystem.onAfterUpdate += DriveInput;
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Scout_Recon_Review.unity", new LoadSceneParameters());
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Preview/Survivors/Scout_Recon_Review.unity", new LoadSceneParameters());
                 yield return null;
                 var preview = Object.FindFirstObjectByType<ScoutReconPreview>();
                 preview.View.orthographicSize = 6;
@@ -263,15 +263,15 @@ namespace CargoSquad.Tests
         {
             const string assets = "Assets/_CargoSquad/";
             var production = AssetDatabase.LoadAssetAtPath<CargoSquad.Player.CharacterDefinition>(
-                assets + "ScriptableObjects/Characters/Scout.asset");
+                assets + "Characters/Survivors/Scout/ScriptableObjects/Scout.asset");
             var review = AssetDatabase.LoadAssetAtPath<CargoSquad.Player.CharacterDefinition>(
-                assets + "ScriptableObjects/Characters/ScoutReview.asset");
+                assets + "Characters/Survivors/Scout/ScriptableObjects/ScoutReview.asset");
             Assert.That(production.WalkSpeed, Is.EqualTo(4.5f));
             Assert.That(review.WalkSpeed, Is.EqualTo(4f));
             Assert.That(review.RunSpeed, Is.EqualTo(8f));
             foreach (string name in new[] {"Scout_Recon", "NavySoldier", "FieldMedic", "HeavySoldier"})
             {
-                string path = $"{assets}Prefabs/Characters/{name}_Review.prefab";
+                string path = $"{assets}Characters/Survivors/{(name == "Scout_Recon" ? "Scout" : name == "FieldMedic" ? "Medic" : name == "HeavySoldier" ? "Heavy" : "NavySoldier")}/Prefabs/{name}_Review.prefab";
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 Assert.IsNotNull(prefab, path);
                 var visual = prefab.GetComponentInChildren<ScoutReconVisual>(true);
@@ -299,7 +299,7 @@ namespace CargoSquad.Tests
                 keys = default;
                 pointer = default;
                 InputSystem.onAfterUpdate += DriveInput;
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Scout_Recon_Review.unity", new LoadSceneParameters());
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Preview/Survivors/Scout_Recon_Review.unity", new LoadSceneParameters());
                 yield return null;
                 var preview = Object.FindFirstObjectByType<ScoutReconPreview>();
                 var gun = preview.GetComponent<ScoutReviewBurstWeapon>();

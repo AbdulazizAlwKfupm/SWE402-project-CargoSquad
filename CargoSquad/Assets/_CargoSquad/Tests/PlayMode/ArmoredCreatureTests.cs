@@ -18,7 +18,7 @@ namespace CargoSquad.Tests
 {
     public sealed class ArmoredCreatureTests
     {
-        const string ScenePath = "Assets/_CargoSquad/Art/PixelArmoredCreature_CC0/ArmoredCreatureReview.unity";
+        const string ScenePath = "Assets/_CargoSquad/Scenes/Preview/Enemies/ArmoredCreatureReview.unity";
         private ArmoredCreatureAI creature;
         private Health health;
         private PlayerWeapon weapon;

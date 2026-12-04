@@ -33,7 +33,7 @@ namespace CargoSquad.Tests
 
         IEnumerator Check<T>(string label) where T : MonoBehaviour
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialExpansion.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             yield return null;

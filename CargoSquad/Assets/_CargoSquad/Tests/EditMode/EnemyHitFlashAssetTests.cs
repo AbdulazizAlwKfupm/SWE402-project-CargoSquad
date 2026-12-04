@@ -13,7 +13,7 @@ namespace CargoSquad.Tests
         public void ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(string enemy)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<EnemyDamageBurst>(
-                $"Assets/_CargoSquad/VFX/Combat/EnemyDamage/{enemy}DamageImpact.prefab");
+                $"Assets/_CargoSquad/Characters/Enemies/{(enemy == "Wolf" ? "MutatedWolf" : enemy == "Armored" ? "ArmoredCreature" : "AcidSpitter")}/VFX/{enemy}DamageImpact.prefab");
             Assert.That(prefab, Is.Not.Null);
             Assert.That(prefab.HitFlash.shader, Is.Not.Null);
             Assert.That(prefab.HitFlash.shader.isSupported);

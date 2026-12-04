@@ -17,10 +17,10 @@ namespace CargoSquad.Editor
 {
     public static class IndustrialExpansionSetup
     {
-        public const string ScenePath = "Assets/_CargoSquad/Scenes/IndustrialExpansion.unity";
-        private const string SourcePath = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+        public const string ScenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity";
+        private const string SourcePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
         private const string MenuPath = "Cargo Squad/Maps/Create Industrial Expansion Sample";
-        private const string SharedMaterials = "Assets/_CargoSquad/Art/Shared/Materials/";
+        private const string SharedMaterials = "Assets/_CargoSquad/Characters/Shared/Materials/";
 
         [MenuItem(MenuPath)]
         public static void CreateSample()
@@ -53,7 +53,7 @@ namespace CargoSquad.Editor
                 Material rust = Material("Armored_PlateRust");
                 Material paint = Material("Heavy_Accent");
                 Material wood = AssetDatabase.LoadAssetAtPath<Material>(
-                    "Assets/_CargoSquad/Art/Materials/CargoWeatheredBrown.mat");
+                    "Assets/_CargoSquad/Cargo/Materials/CargoWeatheredBrown.mat");
                 if (!wood) throw new InvalidOperationException("The existing brown cargo material is missing.");
 
                 Object.DestroyImmediate(Root(sample, "Exploration Graybox"));

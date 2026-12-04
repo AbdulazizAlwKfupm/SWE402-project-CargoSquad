@@ -8,10 +8,10 @@ escape-only completion, duplicate prevention and survivor-loss priority.
 
 ## Assets and Inspector
 
-- `Assets/_CargoSquad/Prefabs/Environment/ExtractionMarker.prefab`
-- `Assets/_CargoSquad/Prefabs/Environment/CargoCrateVisual.prefab`
-- `Assets/_CargoSquad/Art/Materials/CargoWeatheredBrown.mat`
-- `Assets/_CargoSquad/Art/Materials/CargoWeatheredBrown.png`
+- `Assets/_CargoSquad/Missions/Prefabs/ExtractionMarker.prefab`
+- `Assets/_CargoSquad/Cargo/Prefabs/CargoCrateVisual.prefab`
+- `Assets/_CargoSquad/Cargo/Materials/CargoWeatheredBrown.mat`
+- `Assets/_CargoSquad/Cargo/Materials/CargoWeatheredBrown.png`
 
 The marker uses the existing original URP CombatIndicator shader/material.
 ExtractionMarker exposes height (2.8m), radius (1m on the reusable prefab),

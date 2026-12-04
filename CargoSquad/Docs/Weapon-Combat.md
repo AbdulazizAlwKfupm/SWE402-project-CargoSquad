@@ -19,7 +19,7 @@ completion suppress weapons. Reload cancels when weapon use becomes unavailable.
 
 ## Data and Inspector
 
-Weapon assets are under `Assets/_CargoSquad/Data/Weapons/`:
+Weapon assets are under `Assets/_CargoSquad/Characters/Survivors/<Character>/Weapons/`:
 
 | Definition | Cone | Range | Damage | Pellets | Magazine / reserve | Rate | Reload | Noise |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -45,7 +45,7 @@ its small per-shot allocations are limited to firing, never the aiming loop.
 
 ## Visuals, cargo, and noise
 
-The reusable `Prefabs/Combat/AimingConeIndicator.prefab` creates a 40-segment
+The reusable `Combat/Prefabs/AimingConeIndicator.prefab` creates a 40-segment
 sector and outline, with a vertex-alpha teal fill and original URP unlit shader.
 Segment count, outline, material, and color are configurable. It sits 0.035m above
 the ground and has no collider. Depth testing preserves solid-world occlusion.
@@ -98,8 +98,8 @@ IndustrialDistrict Heavy/Medic cone and electrical-shot frames were inspected at
 1280x800. No audio playback was claimed: no weapon audio clips are installed.
 
 New files: Scripts/Combat/{WeaponDefinition,PlayerWeapon,AimingConeIndicator,
-WeaponFeedback}.cs; Editor/WeaponCombatSetup.cs; Art/Materials/CombatIndicator.shader
-and .mat; Prefabs/Combat/AimingConeIndicator.prefab; four Data/Weapons definitions;
+WeaponFeedback}.cs; Editor/WeaponCombatSetup.cs; Combat/Materials/CombatIndicator.shader
+and .mat; Combat/Prefabs/AimingConeIndicator.prefab; four Data/Weapons definitions;
 Tests/EditMode/WeaponSpreadTests.cs; Tests/PlayMode/WeaponCombatTests.cs; this document;
 and accompanying Unity metadata. Existing CharacterAbility, CharacterSelection,
 SurvivorVisual, CargoInteractor, CargoMissionOverlay, MutatedWolfAI,

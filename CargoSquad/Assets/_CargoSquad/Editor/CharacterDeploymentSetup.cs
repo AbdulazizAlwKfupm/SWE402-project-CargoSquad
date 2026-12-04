@@ -17,9 +17,9 @@ namespace CargoSquad.Editor
     public static class CharacterDeploymentSetup
     {
         const string Root = "Assets/_CargoSquad/";
-        const string ControllerPath = Root + "Art/Animations/Humanoid/Heavy_Player.controller";
-        const string BashPath = Root + "Art/Animations/Humanoid/Heavy_ShoulderBash.anim";
-        const string MedicPrefab = Root + "Prefabs/Characters/Medic_redisgned.prefab";
+        const string ControllerPath = Root + "Characters/Survivors/Heavy/Animations/Heavy_Player.controller";
+        const string BashPath = Root + "Characters/Survivors/Heavy/Animations/Heavy_ShoulderBash.anim";
+        const string MedicPrefab = Root + "Characters/Survivors/Medic/Prefabs/Medic_redisgned.prefab";
 
         [MenuItem("Cargo Squad/Deployment/Rebuild characters, portraits and selection")]
         public static void Rebuild()
@@ -29,11 +29,11 @@ namespace CargoSquad.Editor
             MedicMaterialSetup.Configure();
             BuildBash();
             HeavyVisualSetup.RebuildPrefab();
-            string medicController = Root + "Art/Animations/Humanoid/Medic_Player.controller";
-            TuneLocomotion(medicController, Root + "ScriptableObjects/Characters/Medic Soldier.asset");
-            HeavyVisualSetup.RebuildVisual(Root + "Characters/Medic_Redesign_v1.fbx", MedicPrefab,
-                Root + "Characters/Medic_Redesign_v1Avatar.asset", "Medic_redisgned", "MR1_J_", medicController);
-            BuildPortrait(Root + "Prefabs/Characters/Heavy_new.prefab", "Heavy", "HV4_J_HEAD");
+            string medicController = Root + "Characters/Survivors/Medic/Animations/Medic_Player.controller";
+            TuneLocomotion(medicController, Root + "Characters/Survivors/Medic/ScriptableObjects/Medic Soldier.asset");
+            HeavyVisualSetup.RebuildVisual(Root + "Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx", MedicPrefab,
+                Root + "Characters/Survivors/Medic/Models/Medic_Redesign_v1Avatar.asset", "Medic_redisgned", "MR1_J_", medicController);
+            BuildPortrait(Root + "Characters/Survivors/Heavy/Prefabs/Heavy_new.prefab", "Heavy", "HV4_J_HEAD");
             BuildPortrait(MedicPrefab, "Medic", "MR1_J_HEAD");
             ConfigureOpenScene();
             AssetDatabase.SaveAssets();
@@ -54,7 +54,7 @@ namespace CargoSquad.Editor
         [MenuItem("Cargo Squad/Deployment/Configure open Industrial District")]
         public static void ConfigureOpenScene()
         {
-            var scene = SceneManager.GetSceneByPath(Root + "Scenes/IndustrialDistrict.unity");
+            var scene = SceneManager.GetSceneByPath(Root + "Scenes/Main/IndustrialDistrict.unity");
             if (!scene.IsValid() || !scene.isLoaded || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Open IndustrialDistrict in Edit mode.");
             var player = scene.GetRootGameObjects().Single(g => g.name == "PlayerPlaceholder");
@@ -68,7 +68,7 @@ namespace CargoSquad.Editor
                     child.name == "Medic_redisgned" || child.name == "Medic_Redesign_v1") UnityEngine.Object.DestroyImmediate(child.gameObject);
                 else if (child.name == "NavySoldier_Visual" || child.name == "Medic_Visual") child.gameObject.SetActive(false);
             }
-            var heavy = Visual(Root + "Prefabs/Characters/Heavy_new.prefab", player.transform);
+            var heavy = Visual(Root + "Characters/Survivors/Heavy/Prefabs/Heavy_new.prefab", player.transform);
             var medic = Visual(MedicPrefab, player.transform);
             Restore(heavySettings, heavy); Restore(medicSettings, medic);
             MedicMaterialSetup.ApplyToVisual(medic.gameObject);
@@ -77,8 +77,8 @@ namespace CargoSquad.Editor
             var selection = Ensure<CharacterSelection>(selectionObject);
             Set(selection, "player", player.GetComponent<PlayerController>());
             Set(selection, "heavy", heavy); Set(selection, "medic", medic);
-            Set(selection, "heavyDefinition", AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Root + "ScriptableObjects/Characters/Heavy.asset"));
-            Set(selection, "medicDefinition", AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Root + "ScriptableObjects/Characters/Medic Soldier.asset"));
+            Set(selection, "heavyDefinition", AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Root + "Characters/Survivors/Heavy/ScriptableObjects/Heavy.asset"));
+            Set(selection, "medicDefinition", AssetDatabase.LoadAssetAtPath<CharacterDefinition>(Root + "Characters/Survivors/Medic/ScriptableObjects/Medic Soldier.asset"));
             Set(selection, "gameplayOverlay", UnityEngine.Object.FindFirstObjectByType<CargoMissionOverlay>());
             Set(player.GetComponent<CargoInteractor>(), "carrySocket", heavy.GetComponentInChildren<CargoCarrySocket>());
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
@@ -168,7 +168,7 @@ namespace CargoSquad.Editor
                     new Keyframe(.42f, brace), new Keyframe(.65f, brace * .2f));
                 AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), muscle), curve);
             }
-            var sourceController = AssetDatabase.LoadAssetAtPath<AnimatorController>(Root + "Art/Animations/Humanoid/Navy_Survivor.controller");
+            var sourceController = AssetDatabase.LoadAssetAtPath<AnimatorController>(Root + "Characters/Survivors/NavySoldier/Animations/Navy_Survivor.controller");
             var locomotion = (BlendTree)sourceController.layers[0].stateMachine.states.Single(s => s.state.name == "Locomotion").state.motion;
             var idle = (AnimationClip)locomotion.children[0].motion;
             // Humanoid muscle curves need the body's reference translation as well as limb rotations.
@@ -184,7 +184,7 @@ namespace CargoSquad.Editor
             settings.loopTime = false; settings.startTime = 0f; settings.stopTime = .65f;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
             if (!AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath))
-                AssetDatabase.CopyAsset(Root + "Art/Animations/Humanoid/Navy_Survivor.controller", ControllerPath);
+                AssetDatabase.CopyAsset(Root + "Characters/Survivors/NavySoldier/Animations/Navy_Survivor.controller", ControllerPath);
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
             if (!controller.parameters.Any(p => p.name == "Bash")) controller.AddParameter("Bash", AnimatorControllerParameterType.Trigger);
             if (!controller.parameters.Any(p => p.name == "BashSpeed")) controller.AddParameter("BashSpeed", AnimatorControllerParameterType.Float);
@@ -201,13 +201,13 @@ namespace CargoSquad.Editor
                 var exit = state.AddTransition(machine.states.Single(s => s.state.name == "Locomotion").state);
                 exit.hasExitTime = true; exit.exitTime = 1; exit.duration = .08f;
             }
-            TuneLocomotion(ControllerPath, Root + "ScriptableObjects/Characters/Heavy.asset");
+            TuneLocomotion(ControllerPath, Root + "Characters/Survivors/Heavy/ScriptableObjects/Heavy.asset");
             EditorUtility.SetDirty(controller); EditorUtility.SetDirty(clip); AssetDatabase.SaveAssets();
         }
         static void TuneLocomotion(string path, string definitionPath)
         {
             if (!AssetDatabase.LoadAssetAtPath<AnimatorController>(path))
-                AssetDatabase.CopyAsset(Root + "Art/Animations/Humanoid/Navy_Survivor.controller", path);
+                AssetDatabase.CopyAsset(Root + "Characters/Survivors/NavySoldier/Animations/Navy_Survivor.controller", path);
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
             var definition = AssetDatabase.LoadAssetAtPath<CharacterDefinition>(definitionPath);
             foreach (var state in controller.layers[0].stateMachine.states)
@@ -227,7 +227,7 @@ namespace CargoSquad.Editor
         }
         static void BuildPortrait(string prefabPath, string name, string jointName)
         {
-            string folder = Root + "Art/UI"; Directory.CreateDirectory(folder); AssetDatabase.Refresh();
+            string folder = Root + "Characters/Survivors/" + name + "/UI"; Directory.CreateDirectory(folder); AssetDatabase.Refresh();
             bool async = ShaderUtil.allowAsyncCompilation; ShaderUtil.allowAsyncCompilation = false;
             var preview = new PreviewRenderUtility();
             try

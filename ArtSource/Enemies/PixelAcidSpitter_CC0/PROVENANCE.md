@@ -12,6 +12,6 @@ The prefab has 95 HP. The preferred firing distance is 4–7 m. Default spit dam
 
 ## Review
 
-Open `Assets/_CargoSquad/Art/PixelAcidSpitter_CC0/SpitterReview.unity`, enter Play Mode and deploy Heavy or Medic. Stand at medium distance for spit, approach for the claw, or move away to see pursuit. Hold and release left mouse to fire. Heavy’s Q bash works at close range. Medic’s stun shot interrupts the windup. Exit and re-enter Play Mode to reset the encounter.
+Open `Assets/_CargoSquad/Scenes/Preview/Enemies/SpitterReview.unity`, enter Play Mode and deploy Heavy or Medic. Stand at medium distance for spit, approach for the claw, or move away to see pursuit. Hold and release left mouse to fire. Heavy’s Q bash works at close range. Medic’s stun shot interrupts the windup. Exit and re-enter Play Mode to reset the encounter.
 
 The standalone enemy is `PixelAcidSpitter.prefab`. Its projectile is `AcidGlob.prefab`. A gameplay instance needs a baked navigation surface and the project’s survivor. The review scene supplies both. Blender renders, the animation contact sheet and Unity camera captures are in [Previews](Previews/).

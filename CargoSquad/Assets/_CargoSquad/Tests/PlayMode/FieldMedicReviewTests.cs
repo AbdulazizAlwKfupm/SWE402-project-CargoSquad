@@ -40,7 +40,7 @@ namespace CargoSquad.Tests
                 Time.captureFramerate=60;
                 settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
                 settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/FieldMedic_Review.unity",new LoadSceneParameters());
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Preview/Survivors/FieldMedic_Review.unity",new LoadSceneParameters());
                 yield return null;
                 var preview=Object.FindFirstObjectByType<ScoutReconPreview>();
                 var visual=preview.Scout;

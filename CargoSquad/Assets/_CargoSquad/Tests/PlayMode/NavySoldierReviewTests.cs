@@ -50,7 +50,7 @@ namespace CargoSquad.Tests
                 settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 Time.captureFramerate = 60;
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/NavySoldier_Review.unity", new LoadSceneParameters());
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Preview/Survivors/NavySoldier_Review.unity", new LoadSceneParameters());
                 yield return null;
                 var preview = Object.FindFirstObjectByType<ScoutReconPreview>();
                 var visual = preview.Scout;

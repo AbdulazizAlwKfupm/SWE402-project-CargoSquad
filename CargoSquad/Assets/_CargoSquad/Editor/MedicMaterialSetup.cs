@@ -7,7 +7,7 @@ namespace CargoSquad.Editor
 {
     public static class MedicMaterialSetup
     {
-        const string Folder = "Assets/_CargoSquad/Characters/MedicMaterials";
+        const string Folder = "Assets/_CargoSquad/Characters/Survivors/Medic/Materials";
         static readonly string[] Slots = {
             "ArmorOffWhite", "BareSteel", "BootLeather", "Brow", "CanvasOffWhite", "CanvasSage", "ClothCharcoal",
             "ContainerYellow", "DarkSteel", "EnergyCyan", "EyeWhite", "Glove", "Iris", "LampWarm", "PaintTeal",
@@ -18,7 +18,7 @@ namespace CargoSquad.Editor
         {
             PreserveHeavyMaterialDependencies();
             Directory.CreateDirectory(Folder); AssetDatabase.Refresh();
-            var importer = (ModelImporter)AssetImporter.GetAtPath("Assets/_CargoSquad/Characters/Medic_Redesign_v1.fbx");
+            var importer = (ModelImporter)AssetImporter.GetAtPath("Assets/_CargoSquad/Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx");
             foreach (var slot in Slots)
             {
                 string path = Folder + "/MR1_" + slot + ".mat";
@@ -31,7 +31,7 @@ namespace CargoSquad.Editor
                         "WebbingTeal" => "Medic_Accent", "DarkSteel" => "Medic_device", "BareSteel" => "CS_Gunmetal",
                         "Glove" => "CS_Glove", "Skin" => "CS_Skin_A", _ => null
                     };
-                    var source = template == null ? null : AssetDatabase.LoadAssetAtPath<Material>("Assets/_CargoSquad/Art/Shared/Materials/" + template + ".mat");
+                    var source = template == null ? null : AssetDatabase.LoadAssetAtPath<Material>(CharacterArtMaterials.MaterialPath(template));
                     material = source ? new Material(source) : new Material(Shader.Find("Universal Render Pipeline/Lit"));
                     material.name = "MR1_" + slot;
                     if (!source)
@@ -62,15 +62,15 @@ namespace CargoSquad.Editor
         {
             // The old Heavy remap referenced a material subasset inside Medic's FBX. Reimporting Medic
             // removes that subasset. Give these existing white slots a stable, independent URP material.
-            const string path = "Assets/_CargoSquad/Characters/Heavy_ImportedWhite.mat";
-            var heavy = (ModelImporter)AssetImporter.GetAtPath("Assets/_CargoSquad/Characters/Heavy_v4.fbx");
+            const string path = "Assets/_CargoSquad/Characters/Survivors/Heavy/Materials/Heavy_ImportedWhite.mat";
+            var heavy = (ModelImporter)AssetImporter.GetAtPath("Assets/_CargoSquad/Characters/Survivors/Heavy/Models/Heavy_v4.fbx");
             var map = heavy.GetExternalObjectMap();
             bool changed = false;
             foreach (string slot in new[] { "HV4_EyeWhite", "ammo_box" })
             {
                 var id = new AssetImporter.SourceAssetIdentifier(typeof(Material), slot);
                 if (map.TryGetValue(id, out var current) && current &&
-                    AssetDatabase.GetAssetPath(current) != "Assets/_CargoSquad/Characters/Medic_Redesign_v1.fbx") continue;
+                    AssetDatabase.GetAssetPath(current) != "Assets/_CargoSquad/Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx") continue;
                 var material = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (!material)
                 {
@@ -86,7 +86,7 @@ namespace CargoSquad.Editor
         public static void ApplyToVisual(GameObject root)
         {
             // Rigid prefabs contain explicit renderer materials, so importer remaps alone cannot update old instances.
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Characters/Medic_Redesign_v1.fbx");
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx");
             var sources = model.GetComponentsInChildren<Renderer>(true).ToDictionary(r => r.name);
             foreach (var renderer in root.GetComponentsInChildren<Renderer>(true))
             {

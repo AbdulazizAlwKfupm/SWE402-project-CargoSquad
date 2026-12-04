@@ -13,7 +13,19 @@ namespace CargoSquad.Editor
     /// </summary>
     internal static class CharacterArtMaterials
     {
-        private const string Folder = "Assets/_CargoSquad/Art/Shared/Materials";
+        internal static string MaterialPath(string name)
+        {
+            if (name.StartsWith("Heavy_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Survivors/Heavy/Materials/{name}.mat";
+            if (name.StartsWith("Medic_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Survivors/Medic/Materials/{name}.mat";
+            if (name.StartsWith("Navy_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Survivors/NavySoldier/Materials/{name}.mat";
+            if (name.StartsWith("Scout_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Survivors/Scout/Materials/{name}.mat";
+            if (name.StartsWith("Armored_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Enemies/ArmoredCreature/Materials/{name}.mat";
+            if (name.StartsWith("Spitter_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Enemies/AcidSpitter/Materials/{name}.mat";
+            if (name.StartsWith("Wolf_", StringComparison.Ordinal)) return $"Assets/_CargoSquad/Characters/Enemies/MutatedWolf/Materials/{name}.mat";
+            return $"{Folder}/{name}.mat";
+        }
+
+        private const string Folder = "Assets/_CargoSquad/Characters/Shared/Materials";
         private const string Manifest = Folder + "/cs_materials.json";
 
         [Serializable]
@@ -42,7 +54,7 @@ namespace CargoSquad.Editor
             Library library = JsonUtility.FromJson<Library>(File.ReadAllText(Manifest));
             foreach (Entry entry in library.materials)
             {
-                string path = $"{Folder}/{entry.name}.mat";
+                string path = MaterialPath(entry.name);
                 var material = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (!material)
                 {
@@ -77,7 +89,7 @@ namespace CargoSquad.Editor
             var missing = new List<string>();
             foreach (string name in names)
             {
-                var material = AssetDatabase.LoadAssetAtPath<Material>($"{Folder}/{name}.mat");
+                var material = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath(name));
                 if (!material)
                 {
                     missing.Add(name);

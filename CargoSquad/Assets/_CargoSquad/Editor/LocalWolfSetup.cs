@@ -14,7 +14,7 @@ namespace CargoSquad.Editor
     public static class LocalWolfSetup
     {
         public const string Folder = "Assets/_CargoSquad/Art/LocalMutatedWolfV2";
-        public const string ScenePath = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+        public const string ScenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
         public const string PrefabPath = Folder + "/Resources/MutatedWolfV2.prefab";
 
         [MenuItem("Cargo Squad/Enemies/Install Local Wolf V2")]

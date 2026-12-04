@@ -34,7 +34,7 @@ namespace CargoSquad.Tests
         [UnitySetUp]
         public IEnumerator Load()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null; yield return null;
             mission = Object.FindFirstObjectByType<CargoExtraction>(); panel = Object.FindFirstObjectByType<MissionResultPanel>();
             carrier = GameObject.Find("PlayerPlaceholder").GetComponent<CargoInteractor>(); body = carrier.GetComponent<Rigidbody>();

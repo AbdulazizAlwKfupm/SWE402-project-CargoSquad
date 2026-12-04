@@ -8,7 +8,7 @@ import bpy
 import cs_core as C, cs_survivors as SV, cs_anim as AN
 
 SRC = os.path.join(C.REPO, 'ArtSource', 'Characters')
-ART = os.path.join(C.REPO, 'CargoSquad', 'Assets', '_CargoSquad', 'Art')
+ART = os.path.join(C.REPO, 'CargoSquad', 'Assets', '_CargoSquad', 'Characters')
 SPECS = {}
 
 
@@ -33,7 +33,7 @@ def save_sources(names):
     for n in names:
         sc = bpy.data.scenes['CS_' + n]
         extra = [a for a in bpy.data.actions if not a.name.startswith(('Wolf_', 'Armored_', 'Spitter_'))] if n == 'Navy' else []
-        p = os.path.join(SRC, 'Survivors', n + '.blend')
+        p = os.path.join(SRC, 'Survivors', 'NavySoldier' if n == 'Navy' else n, 'Blender', n + '.blend')
         out[n] = (p, C.save_blend(p, [sc], extra))
     return out
 
@@ -54,7 +54,7 @@ def build_survivor_assets(name, export=True, anim=False):
         out['clips'] = [(a.name, int(a.frame_end), bool(a.get('cs_loop'))) for a in acts]
     if export:
         AN.rest(res['arm'])
-        fbx = os.path.join(ART, 'Characters', 'Survivors', name, name + '.fbx')
+        fbx = os.path.join(ART, 'Survivors', 'NavySoldier' if name == 'Navy' else name, 'Models', name + '.fbx')
         group = export_group(res)
         with C.clean_names(group):
             C.export_fbx(res['scene'], fbx, group, anim=anim)
@@ -89,11 +89,11 @@ def build_creature_assets(name, export=True):
     out = dict(report=[C.mesh_report(o, res['arm']) for o in res['objs']], materials=C.write_material_lib(MATERIAL_JSON),
                clips=[(a.name, int(a.frame_end), bool(a.get('cs_loop'))) for a in acts], bones=len(res['arm'].data.bones))
     if export:
-        fbx = os.path.join(ART, 'Characters', 'Enemies', name, name + '.fbx')
+        fbx = os.path.join(ART, 'Enemies', name, 'Models', name + '.fbx')
         group = [res['arm']] + res['objs'] + res['sockets']
         with C.clean_names(group):
             C.export_fbx(res['scene'], fbx, group, anim=True)
         out['fbx'] = (fbx, os.path.getsize(fbx))
-        p = os.path.join(SRC, 'Creatures', name + '.blend')
+        p = os.path.join(SRC, 'Enemies', name, 'Blender', name + '.blend')
         out['blend'] = (p, C.save_blend(p, [res['scene']], acts))
     return res, out

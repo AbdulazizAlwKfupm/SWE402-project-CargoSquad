@@ -14,14 +14,14 @@ namespace CargoSquad.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Exit Play Mode first.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            const string path = "Assets/_CargoSquad/Prefabs/UI/HealthHologram.prefab";
+            const string path = "Assets/_CargoSquad/UI/Prefabs/HealthHologram.prefab";
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!prefab)
             {
                 var obj = new GameObject("Health Hologram", typeof(HealthHologram));
                 prefab = PrefabUtility.SaveAsPrefabAsset(obj, path); Object.DestroyImmediate(obj);
             }
-            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity");
+            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity");
             var selection = Object.FindFirstObjectByType<CharacterSelection>();
             var health = GameObject.Find("PlayerPlaceholder").GetComponent<Health>();
             var camera = Camera.main;

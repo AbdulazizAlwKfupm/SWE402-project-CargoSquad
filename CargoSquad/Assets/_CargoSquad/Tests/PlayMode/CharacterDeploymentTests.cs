@@ -36,7 +36,7 @@ namespace CargoSquad.Tests
             previousBackground = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity", new LoadSceneParameters());
             yield return null; MissionResultTestSupport.KeepSimulationRunning();
             yield return null; yield return null;
             selection = Object.FindFirstObjectByType<CharacterSelection>();
@@ -124,9 +124,9 @@ namespace CargoSquad.Tests
             Assert.That(heavyHead.Texture, Is.Not.SameAs(medicHead.Texture));
             Assert.That(heads.All(h => h.Texture.width >= 1024 && h.Texture.IsCreated()), Is.True);
             foreach (var filter in medicHead.Pivot.GetComponentsInChildren<MeshFilter>())
-                Assert.That(AssetDatabase.GetAssetPath(filter.sharedMesh), Is.EqualTo("Assets/_CargoSquad/Characters/Medic_Redesign_v1.fbx"));
+                Assert.That(AssetDatabase.GetAssetPath(filter.sharedMesh), Is.EqualTo("Assets/_CargoSquad/Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx"));
             foreach (var filter in heavyHead.Pivot.GetComponentsInChildren<MeshFilter>())
-                Assert.That(AssetDatabase.GetAssetPath(filter.sharedMesh), Is.EqualTo("Assets/_CargoSquad/Characters/Heavy_v4.fbx"));
+                Assert.That(AssetDatabase.GetAssetPath(filter.sharedMesh), Is.EqualTo("Assets/_CargoSquad/Characters/Survivors/Heavy/Models/Heavy_v4.fbx"));
             Assert.That(medicHead.Pivot.GetComponentsInChildren<Transform>().Any(t => t.name.Contains("CHEST")), Is.False);
             var angle = medicHead.Pivot.rotation;
             Assert.That(Time.timeScale, Is.Zero); yield return new WaitForSecondsRealtime(.4f);

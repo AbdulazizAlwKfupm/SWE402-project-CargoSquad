@@ -46,7 +46,7 @@ namespace CargoSquad.Tests
                 Time.captureFramerate = 60;
                 keyboard = InputSystem.AddDevice<Keyboard>();
                 mouse = InputSystem.AddDevice<Mouse>();
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/HeavySoldier_Review.unity", new LoadSceneParameters());
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Preview/Survivors/HeavySoldier_Review.unity", new LoadSceneParameters());
                 yield return null;
                 var preview = Object.FindFirstObjectByType<ScoutReconPreview>();
                 var visual = preview.Scout;

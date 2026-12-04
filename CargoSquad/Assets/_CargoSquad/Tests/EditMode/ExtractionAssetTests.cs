@@ -12,7 +12,7 @@ namespace CargoSquad.Tests
         [Test]
         public void BeaconPrefabIsDecorativeAndUsesAssignedUrpMaterial()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Prefabs/Environment/ExtractionMarker.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Missions/Prefabs/ExtractionMarker.prefab");
             Assert.That(prefab, Is.Not.Null); Assert.That(prefab.GetComponentsInChildren<Collider>(true), Is.Empty);
             Assert.That(prefab.GetComponentsInChildren<Rigidbody>(true), Is.Empty);
             Assert.That(prefab.GetComponentsInChildren<CargoExtraction>(true), Is.Empty);
@@ -27,7 +27,7 @@ namespace CargoSquad.Tests
         [Test]
         public void ReusableBrownCrateContainsNoGameplayAndHasItsOwnMatteTexture()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Prefabs/Environment/CargoCrateVisual.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Cargo/Prefabs/CargoCrateVisual.prefab");
             Assert.That(prefab, Is.Not.Null); Assert.That(prefab.GetComponentsInChildren<Collider>(true), Is.Empty);
             Assert.That(prefab.GetComponentsInChildren<CargoItem>(true), Is.Empty);
             Assert.That(prefab.transform.localScale, Is.EqualTo(Vector3.one));
@@ -40,7 +40,7 @@ namespace CargoSquad.Tests
         [Test]
         public void ResultPrefabHasOnlyPresentationAndNoDuplicateMissionController()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Prefabs/Environment/MissionResultPanel.prefab");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Missions/Prefabs/MissionResultPanel.prefab");
             Assert.That(prefab, Is.Not.Null); Assert.That(prefab.GetComponent<CargoSquad.UI.MissionResultPanel>(), Is.Not.Null);
             Assert.That(prefab.GetComponentsInChildren<CargoExtraction>(true), Is.Empty);
             Assert.That(prefab.GetComponentsInChildren<Collider>(true), Is.Empty);

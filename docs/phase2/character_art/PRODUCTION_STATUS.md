@@ -12,7 +12,7 @@ Last updated: 2026-11-15. Nothing is committed or pushed.
 
 ## Front carry in the real game (integrated 2026-11-15)
 
-Front carry is the game's carry style and is live in `Scenes/IndustrialDistrict.unity`.
+Front carry is the game's carry style and is live in `Scenes/Main/IndustrialDistrict.unity`.
 
 **What changed in gameplay code**
 
@@ -132,8 +132,8 @@ Carried cargo no longer passes through walls, buildings or obstacles.
 
 **Editable sources (repo root)**
 
-- `ArtSource/Characters/Survivors/{Navy,Heavy,Scout,Medic}.blend` — Navy.blend also holds the 33 humanoid actions.
-- `ArtSource/Characters/Creatures/{MutatedWolf,ArmoredCreature,AcidSpitter}.blend`
+- `ArtSource/Characters/Survivors/<Character>/Blender/<Name>.blend` — Navy.blend also holds the 33 humanoid actions.
+- `ArtSource/Characters/Enemies/<Character>/Blender/`
 - `ArtSource/Characters/Scripts/` — the repeatable build:
   `cs_core.py` (mesh/rig/export helpers), `cs_survivors.py`, `cs_anim.py`, `cs_creatures.py`, `cs_build.py`,
   plus `unity_cmd.sh` / `run_tests.sh` (drive the open Unity editor).
@@ -141,13 +141,13 @@ Carried cargo no longer passes through walls, buildings or obstacles.
 
 **Unity (`CargoSquad/Assets/_CargoSquad/`)**
 
-- `Art/Characters/Survivors/<Name>/<Name>.fbx` — Navy.fbx is the reference rig and carries all humanoid clips.
-- `Art/Characters/Enemies/<Name>/<Name>.fbx` — Generic rigs with their own 8 clips.
-- `Art/Shared/Materials/` — `cs_materials.json` palette manifest and the URP/Lit materials generated from it.
-- `Art/Animations/Humanoid/<Name>_Survivor.controller`, `Art/Animations/Enemies/<Name>.controller`
-- `Prefabs/Characters/` — `NavySoldier_Visual`, `Heavy_Visual`, `Scout_Visual`, `Medic_Visual`,
+- `Characters/Survivors/<Character>/Models/<Name>.fbx` — Navy.fbx is the reference rig and carries all humanoid clips.
+- `Characters/Enemies/<Name>/Models/<Name>.fbx` — Generic rigs with their own 8 clips.
+- `Characters/Shared/Materials/` — `cs_materials.json` palette manifest and the URP/Lit materials generated from it.
+- `Characters/Survivors/<Character>/Animations/<Name>_Survivor.controller`, `Characters/Enemies/<Name>/Animations/<Name>.controller`
+- `Characters/<Group>/<Character>/Prefabs/` — `NavySoldier_Visual`, `Heavy_Visual`, `Scout_Visual`, `Medic_Visual`,
   `MutatedWolf_Visual`, `ArmoredCreature_Visual`, `AcidSpitter_Visual` (all visual-only).
-- `Scenes/CharacterShowcase.unity` — copy of IndustrialDistrict with the Navy visual under `PlayerPlaceholder`
+- `Scenes/Preview/Survivors/CharacterShowcase.unity` — copy of IndustrialDistrict with the Navy visual under `PlayerPlaceholder`
   (capsule renderer hidden in this scene only) and a seven-character lineup. `IndustrialDistrict.unity` is untouched.
 - `Scripts/Visuals/SurvivorVisual.cs` — new, visual-only: reads Rigidbody velocity and `CargoInteractor.CarriedCargo`,
   turns the model, sets Animator `Speed`/`Carrying`, moves the weapon between hand and stow sockets.
@@ -203,7 +203,7 @@ Give the crate a readable material, then decide whether carried cargo should col
 
 ## Heavy redesign (look-development track)
 
-- **Approved 2026-11-15:** Heavy V4 appearance (`ArtSource/Characters/Survivors/Heavy_v4.blend`, renders in
+- **Approved 2026-11-15:** Heavy V4 appearance (`ArtSource/Characters/Survivors/Heavy/Blender/Heavy_v4.blend`, renders in
   `ArtSource/Characters/Reviews/Heavy/V4/`). V2 and V3 are kept as earlier iterations.
 - V4 is a look-development model (about 220k triangles, procedural Cycles materials plus Poly Haven CC0 maps and props;
   see `Reviews/Heavy/V4/ASSET_SOURCES.md`). It is **not** in Unity: the game still uses the original Heavy prefab.
@@ -213,7 +213,7 @@ Give the crate a readable material, then decide whether carried cargo should col
 
 ## Medic redesign (look-development track)
 
-- **Approved 2026-11-15:** Medic redesign v1 appearance (`ArtSource/Characters/Survivors/Medic_Redesign_v1.blend`, renders in
+- **Approved 2026-11-15:** Medic redesign v1 appearance (`ArtSource/Characters/Survivors/Medic/Blender/Medic_Redesign_v1.blend`, renders in
   `ArtSource/Characters/Reviews/Medic/RedesignV1/`). Built new from `ArtSource/References/Medic_Approved_Concept.png`; the old
   `Medic.blend` was not used and is unchanged.
 - Look-development model (about 183k triangles, procedural Cycles materials plus Poly Haven CC0 texture maps). It is **not** in

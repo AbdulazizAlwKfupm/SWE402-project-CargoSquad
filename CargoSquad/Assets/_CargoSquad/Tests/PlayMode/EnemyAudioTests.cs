@@ -21,7 +21,7 @@ namespace CargoSquad.Tests
         [UnityTest]
         public IEnumerator EnemySoundsFollowMovementAttacksDamageAndDeath()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialExpansion.unity", new LoadSceneParameters());
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity", new LoadSceneParameters());
             yield return null;
             yield return null;
             Object.FindFirstObjectByType<CharacterSelection>().StartSelectedCharacter();

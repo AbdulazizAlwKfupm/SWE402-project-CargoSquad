@@ -20,8 +20,8 @@ namespace CargoSquad.Tests
     /// </summary>
     public sealed class CargoObstructionTests
     {
-        private const string GameScene = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
-        private const string PrefabFolder = "Assets/_CargoSquad/Prefabs/Characters/";
+        private const string GameScene = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
+
         private const float Transient = 0.05f;   // deepest momentary overlap tolerated while physics resolves a contact
         private const float Settled = 0.01f;
 
@@ -359,7 +359,7 @@ namespace CargoSquad.Tests
                 {
                     Object.Destroy(rig.Visual.gameObject);
                     yield return null;
-                    GameObject model = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabFolder + prefab + ".prefab"), rig.Player.transform);
+                    GameObject model = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Characters/Survivors/" + (prefab.StartsWith("Navy") ? "NavySoldier" : prefab.Split('_')[0]) + "/Prefabs/" + prefab + ".prefab"), rig.Player.transform);
                     model.transform.localPosition = visualLocal;
                     rig.Visual = model.GetComponent<SurvivorVisual>();
                     rig.Cargo.transform.localScale = new Vector3(size.x / cargoBox.size.x, size.y / cargoBox.size.y, size.z / cargoBox.size.z);

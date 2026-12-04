@@ -30,7 +30,7 @@ namespace CargoSquad.Tests
         [UnityTest]
         public IEnumerator ShotgunKillPlaysBothDeathPhasesExactlyOnce()
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialExpansion.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             yield return null;

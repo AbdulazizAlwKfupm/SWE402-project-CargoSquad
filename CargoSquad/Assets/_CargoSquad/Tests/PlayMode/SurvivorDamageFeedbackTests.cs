@@ -31,7 +31,7 @@ namespace CargoSquad.Tests
         {
             for (int character = 0; character < 2; character++)
             {
-                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialExpansion.unity",
+                EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity",
                     new LoadSceneParameters(LoadSceneMode.Single));
                 yield return null;
                 yield return null;
@@ -86,7 +86,7 @@ namespace CargoSquad.Tests
             {
                 for (int character = 0; character < 2; character++)
                 {
-                    EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialExpansion.unity",
+                    EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity",
                         new LoadSceneParameters(LoadSceneMode.Single));
                     yield return null;
                     yield return null;
@@ -153,7 +153,7 @@ namespace CargoSquad.Tests
 
         static IEnumerator Verify<T>(int character, string label, bool powerful, float range) where T : MonoBehaviour
         {
-            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/IndustrialExpansion.unity",
+            EditorSceneManager.LoadSceneInPlayMode("Assets/_CargoSquad/Scenes/Main/IndustrialExpansion.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             yield return null;

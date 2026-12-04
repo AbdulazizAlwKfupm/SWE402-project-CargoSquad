@@ -1,5 +1,5 @@
 """Refine the approved Scout .blend in place. Open the source before running this pass.
-Example: blender -b ArtSource/Characters/Survivors/Scout_Recon.blend -P ArtSource/Characters/Scripts/refine_scout_recon.py
+Example: blender -b ArtSource/Characters/Survivors/Scout/Blender/Scout_Recon.blend -P ArtSource/Characters/Scripts/refine_scout_recon.py
 """
 from pathlib import Path
 from math import pi, cos, sin, sqrt, radians
@@ -13,7 +13,7 @@ gun = bpy.data.objects["ScoutWeapon"]
 legs = bpy.data.objects["Field trousers and boots"]
 scene = bpy.context.scene
 source = Path(bpy.data.filepath)
-art = Path(__file__).resolve().parents[3] / "CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/Scout"
+art = Path(__file__).resolve().parents[3] / "CargoSquad/Assets/_CargoSquad/Characters/Survivors/Scout"
 rest = {b.name: b.matrix_local.copy() for b in rig.data.bones}
 heads = {b.name: b.head_local.copy() for b in rig.data.bones}
 tips = {b.name: b.tail_local.copy() for b in rig.data.bones}
@@ -226,7 +226,7 @@ def export(path, objects, animate=False):
         bake_anim=animate,bake_anim_use_all_bones=True,bake_anim_use_nla_strips=False,
         bake_anim_use_all_actions=animate,bake_anim_simplify_factor=.05,path_mode='STRIP')
 
-export_weapon = not rig.get("scout_refinements") or not (art/"Scout_Recon_SMG.fbx").exists()
+export_weapon = not rig.get("scout_refinements") or not (art/"Weapons/Scout_Recon_SMG.fbx").exists()
 if not rig.get("scout_refinements"):
     refine_meshes()
     refine_actions()
@@ -253,6 +253,6 @@ bpy.ops.wm.save_as_mainfile(filepath=str(source),compress=True)
 gun.parent=None
 gun.matrix_world=Matrix.Identity(4)
 if export_weapon:
-    export(art/'Scout_Recon_SMG.fbx',[gun]+list(gun.children))
-export(art/'Scout_Recon.fbx',[rig]+[o for o in rig.children if o!=gun],True)
+    export(art/'Weapons/Scout_Recon_SMG.fbx',[gun]+list(gun.children))
+export(art/'Models/Scout_Recon.fbx',[rig]+[o for o in rig.children if o!=gun],True)
 

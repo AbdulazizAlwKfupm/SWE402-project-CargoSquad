@@ -67,9 +67,9 @@ Role silhouettes and colors from the supplied art direction (proposal palette; m
 
 Adapt to the actual repository conventions; do not replace established directories. Suggested targets:
 - Blender source: `ArtSource/Characters/Survivors/`, `ArtSource/Characters/Creatures/` at repository root (or equivalent documented editable-source directory).
-- Unity exports: `CargoSquad/Assets/_CargoSquad/Art/Characters/Survivors/`, `.../Enemies/`, `.../Animations/Humanoid/`, `.../Shared/`.
-- Prefabs: `CargoSquad/Assets/_CargoSquad/Prefabs/Characters/`.
-- Showcase scene: `CargoSquad/Assets/_CargoSquad/Scenes/CharacterShowcase.unity`.
+- Unity exports: `CargoSquad/Assets/_CargoSquad/Characters/Survivors/`, `.../Enemies/`, `.../Animations/Humanoid/`, `.../Shared/`.
+- Prefabs: `CargoSquad/Assets/_CargoSquad/Characters/<Group>/<Character>/Prefabs/`.
+- Showcase scene: `CargoSquad/Assets/_CargoSquad/Scenes/Preview/Survivors/CharacterShowcase.unity`.
 - Technical documentation: `docs/phase2/character_art/PRODUCTION_STATUS.md`.
 
 Preserve `.blend`, `.fbx`, material/texture sources, clips, prefab assets, and Unity `.meta` references. Standardize naming and avoid overwriting old models during revisions. Keep original versions where revisions would otherwise lose substantial work.

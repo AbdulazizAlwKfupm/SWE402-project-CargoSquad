@@ -12,8 +12,8 @@ namespace CargoSquad.Editor
 {
     public static class ExtractionVisualSetup
     {
-        private const string Materials = "Assets/_CargoSquad/Art/Materials";
-        private const string Prefabs = "Assets/_CargoSquad/Prefabs/Environment";
+        private const string Materials = "Assets/_CargoSquad/Cargo/Materials";
+        private const string Prefabs = "Assets/_CargoSquad/Cargo/Prefabs";
         [MenuItem("Cargo Squad/Visuals/Install Extraction Beacon and Brown Cargo")]
         public static void Install()
         {
@@ -55,7 +55,7 @@ namespace CargoSquad.Editor
                 Object.DestroyImmediate(crate.GetComponent<Collider>()); crate.GetComponent<Renderer>().sharedMaterial = brown;
                 PrefabUtility.SaveAsPrefabAsset(crate, cargoPrefab); Object.DestroyImmediate(crate);
             }
-            string markerPrefab = Prefabs + "/ExtractionMarker.prefab";
+            string markerPrefab = "Assets/_CargoSquad/Missions/Prefabs/ExtractionMarker.prefab";
             if (!File.Exists(markerPrefab))
             {
                 var marker = new GameObject("ExtractionMarker"); var component = marker.AddComponent<ExtractionMarker>();
@@ -70,12 +70,12 @@ namespace CargoSquad.Editor
                 var tmp = UiTypography.Apply(text, "EXTRACT", 23, new Color(.35f, 1, .94f)); tmp.fontStyle = TMPro.FontStyles.Bold;
                 tmp.rectTransform.sizeDelta = new Vector2(200, 32);
                 var settings = new SerializedObject(component);
-                settings.FindProperty("hologramMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>(Materials + "/CombatIndicator.mat");
+                settings.FindProperty("hologramMaterial").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Material>("Assets/_CargoSquad/Combat/Materials/CombatIndicator.mat");
                 settings.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(marker, markerPrefab); Object.DestroyImmediate(marker);
             }
             AssetDatabase.SaveAssets();
-            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/IndustrialDistrict.unity");
+            var scene = EditorSceneManager.OpenScene("Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity");
             var extraction = Object.FindFirstObjectByType<CargoExtraction>();
             extraction.GetComponent<MeshRenderer>().enabled = false; // Keep original trigger and mesh data.
             var existing = Object.FindFirstObjectByType<ExtractionMarker>();

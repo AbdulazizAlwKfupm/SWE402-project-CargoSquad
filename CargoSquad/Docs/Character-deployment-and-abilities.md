@@ -14,7 +14,7 @@ PlayerPlaceholder retains the only gameplay Rigidbody, capsule, movement control
 
 ## Medic rig
 
-The actual source is `Assets/_CargoSquad/Characters/Medic_Redesign_v1.fbx`, with the Blender source `ArtSource/Characters/Survivors/Medic_Redesign_v1.blend`. Its `MR1_J_*` transforms are articulated empties with mesh pieces parented beneath them, matching Heavy's `HV4_J_*` structure. The shared builder now takes model paths, prefab names and joint prefixes.
+The actual source is `Assets/_CargoSquad/Characters/Survivors/Medic/Models/Medic_Redesign_v1.fbx`, with the Blender source `ArtSource/Characters/Survivors/Medic/Blender/Medic_Redesign_v1.blend`. Its `MR1_J_*` transforms are articulated empties with mesh pieces parented beneath them, matching Heavy's `HV4_J_*` structure. The shared builder now takes model paths, prefab names and joint prefixes.
 
 `Medic_redisgned.prefab` uses an explicitly generated `Medic_Redesign_v1Avatar.asset`, mapping its own pelvis, chest/spine, head, upper/lower arms, hands, thighs, shins and feet. Its T reference pose and separate -90-degree X / 100-scale child correction follow the working Heavy solution. It reuses the existing Navy Humanoid locomotion and front-carry clips through its own `Medic_Player.controller`.
 
@@ -78,12 +78,12 @@ All 15 Play-mode cases passed across the final main run, corridor rerun and sele
 
 ## Changed files and assets
 
-- `Scenes/IndustrialDistrict.unity`: deployment references and shared player ability/health components.
-- `Prefabs/Characters/Heavy_new.prefab`, `Medic_redisgned.prefab`: corrected visual rigs, animation controllers and sockets.
-- `Characters/Heavy_v4Avatar.asset`, `Medic_Redesign_v1Avatar.asset`: own-hierarchy Avatars.
-- `Art/Animations/Humanoid/Heavy_Player.controller`, `Medic_Player.controller`, `Heavy_ShoulderBash.anim`: role speed thresholds and bash motion.
-- `Art/UI/Heavy_Head.png`, `Medic_Head.png`: model-rendered head portraits.
-- `ScriptableObjects/Characters/Heavy.asset`: walk/run speed changes; Medic's existing definition is retained.
+- `Scenes/Main/IndustrialDistrict.unity`: deployment references and shared player ability/health components.
+- `Characters/Survivors/Heavy/Prefabs/Heavy_new.prefab`, `Medic_redisgned.prefab`: corrected visual rigs, animation controllers and sockets.
+- `Characters/Survivors/Heavy/Models/Heavy_v4Avatar.asset`, `Medic_Redesign_v1Avatar.asset`: own-hierarchy Avatars.
+- `Characters/Survivors/Heavy/Animations/Heavy_Player.controller`, `Medic_Player.controller`, `Heavy_ShoulderBash.anim`: role speed thresholds and bash motion.
+- `Characters/Survivors/Heavy/UI/Heavy_Head.png`, `Medic_Head.png`: model-rendered head portraits.
+- `Characters/Survivors/Heavy/ScriptableObjects/Heavy.asset`: walk/run speed changes; Medic's existing definition is retained.
 - `Scripts/Player/CharacterAbility.cs`, `Scripts/Combat/Health.cs`, `Scripts/UI/CharacterSelection.cs`: abilities, damage/death state and deployment UI.
 - `PlayerController.cs`, `PlayerStamina.cs`, `CargoInteractor.cs`, `CargoCarrySocket.cs`, `SurvivorVisual.cs`, `CargoMissionOverlay.cs`: narrow integration points for charge velocity, selected stats, restoration, cargo sockets/turn safety and UI input blocking.
 - `Editor/HeavyVisualSetup.cs`, `Editor/CharacterDeploymentSetup.cs`: shared rig building and repeatable deployment setup with local tuning/material preservation.

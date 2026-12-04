@@ -8,7 +8,7 @@ Implemented and checked on 2026-11-17 with Unity 6000.3.22f1.
 
 The scene's Heavy Animator used the **old Heavy FBX Avatar** (GUID `a6f087c4105bb4342bdb9d0036f2a322`). That Avatar expects the old skeleton's transform names. In a fresh import comparison, assigning it to Heavy v4 returned null for every Humanoid bone; sampling the run animation changed **zero** `HV4_J_*` rotations. A valid Avatar asset is not sufficient: it must bind to this model's hierarchy. Navy works because its own Avatar resolves its Hips/Spine/LeftUpperLeg/etc. transforms.
 
-`ArtSource/Characters/Survivors/Heavy_v4.blend` was inspected directly with Blender 5.3. Its joints are EMPTY objects, with no armature modifiers or vertex groups on the character mesh parts. Unity imports 47 ordinary MeshRenderers, not SkinnedMeshRenderers. Each part follows a joint through transform parenting. This is a usable rigid articulated character, not an unriggable static mesh. A fresh import of the original FBX settings actually auto-generates a valid own Avatar and can animate those joints; the empty serialized mapping alone was **not** evidence of invalidity.
+`ArtSource/Characters/Survivors/Heavy/Blender/Heavy_v4.blend` was inspected directly with Blender 5.3. Its joints are EMPTY objects, with no armature modifiers or vertex groups on the character mesh parts. Unity imports 47 ordinary MeshRenderers, not SkinnedMeshRenderers. Each part follows a joint through transform parenting. This is a usable rigid articulated character, not an unriggable static mesh. A fresh import of the original FBX settings actually auto-generates a valid own Avatar and can animate those joints; the empty serialized mapping alone was **not** evidence of invalidity.
 
 The separate orientation problem was also present on disk: SurvivorVisual and Animator were on the corrected, scaled model root. SurvivorVisual writes a world-facing quaternion, which overwrites the import correction. The open editor additionally contained an unsaved `HeavyVisualRoot.` wrapper; the saved scene differed from that hierarchy.
 
@@ -42,7 +42,7 @@ Evidence: [baseline bindings](Validation/Heavy-v4/baseline-bindings.txt), [clip 
 
 ## Using the open editor and rebuilding
 
-The assets and scene are already saved. Refresh the project and reopen `Assets/_CargoSquad/Scenes/IndustrialDistrict.unity` to load the disk changes. If the open scene has unsaved edits you want to keep, instead run **Cargo Squad > Heavy v4 > Configure open Industrial District**, which replaces only the known Heavy visual branch, reconnects cargo, and saves that open scene with its other edits intact.
+The assets and scene are already saved. Refresh the project and reopen `Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity` to load the disk changes. If the open scene has unsaved edits you want to keep, instead run **Cargo Squad > Heavy v4 > Configure open Industrial District**, which replaces only the known Heavy visual branch, reconnects cargo, and saves that open scene with its other edits intact.
 
 After a future FBX update, run **Cargo Squad > Heavy v4 > Rebuild animated visual prefab**, then **Configure open Industrial District**. The editor helper regenerates the Avatar and prefab in place while retaining their GUIDs. Keep geometry/material changes in the source FBX/material remaps; rebuilding intentionally regenerates this visual prefab's components and sockets.
 

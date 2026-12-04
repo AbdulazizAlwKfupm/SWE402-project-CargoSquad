@@ -15,7 +15,7 @@ namespace CargoSquad.Tests
     public sealed class CargoSceneTests
     {
 
-        private const string Scene = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
+        private const string Scene = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
 
         [UnityTest]
         public IEnumerator StaminaAndSceneCargoLoop()

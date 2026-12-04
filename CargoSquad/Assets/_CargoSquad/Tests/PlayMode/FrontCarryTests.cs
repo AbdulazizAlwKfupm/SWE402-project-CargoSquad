@@ -23,9 +23,9 @@ namespace CargoSquad.Tests
     /// </summary>
     public sealed class FrontCarryTests
     {
-        private const string GameScene = "Assets/_CargoSquad/Scenes/IndustrialDistrict.unity";
-        private const string LineupScene = "Assets/_CargoSquad/Scenes/CharacterShowcase_FrontCarry.unity";
-        private const string PrefabFolder = "Assets/_CargoSquad/Prefabs/Characters/";
+        private const string GameScene = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";
+        private const string LineupScene = "Assets/_CargoSquad/Scenes/Preview/Survivors/CharacterShowcase_FrontCarry.unity";
+
 
         [UnityTest]
         public IEnumerator IndustrialDistrict_PickupFrontCarryDropSlipAndExtraction()
@@ -222,7 +222,7 @@ namespace CargoSquad.Tests
                     // swap the model only; the gameplay root and its components stay as they are
                     Object.Destroy(player.GetComponentInChildren<SurvivorVisual>().gameObject);
                     yield return null;
-                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabFolder + name + ".prefab");
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_CargoSquad/Characters/Survivors/" + (name.StartsWith("Navy") ? "NavySoldier" : name.Split('_')[0]) + "/Prefabs/" + name + ".prefab");
                     GameObject model = Object.Instantiate(prefab, player.transform);
                     model.name = name;
                     model.transform.localPosition = visualLocal;
