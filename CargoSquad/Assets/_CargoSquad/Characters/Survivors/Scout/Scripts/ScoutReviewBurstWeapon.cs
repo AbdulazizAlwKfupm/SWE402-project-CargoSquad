@@ -31,7 +31,10 @@ namespace CargoSquad.Visuals
         public Vector3 LastOrigin { get; private set; }
         public Vector3 LastDirection { get; private set; }
         public AimingConeIndicator Cone => cone;
-        public string Status => reloadUntil > 0 ? "Reloading" : $"SMG {Magazine}/{Reserve}";
+        public int FireCuesPlayed { get; private set; }
+        public AudioSource Voice => audioSource;
+        public WeaponDefinition Ammunition => ammunition;
+        public string Status => reloadUntil > 0 ? "Reloading" : $"{ammunition.displayName} {Magazine}/{Reserve}";
         public bool InBurst => remaining > 0 || pending;
 
         void Awake()
@@ -44,6 +47,9 @@ namespace CargoSquad.Visuals
             feedback.transform.SetParent(transform, false);
             feedback.Initialize(feedbackMaterial);
             audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+            ReviewSurvivorAudio.Ensure(gameObject);
             Magazine = ammunition.magazineCapacity;
             Reserve = ammunition.reserveAmmunition;
         }
@@ -103,6 +109,8 @@ namespace CargoSquad.Visuals
             nextShot = Time.time + (remaining > 0 ? bulletDelay : burstDelay);
             pending = true;
             preview.Scout.Shoot();
+            // Every committed round plays the definition's fire clip in the same frame its ammo is spent.
+            if (Play(ammunition.fireClip)) FireCuesPlayed++;
         }
 
         void LateUpdate()
@@ -135,9 +143,11 @@ namespace CargoSquad.Visuals
             feedback.Spark(LastOrigin + LastDirection * .023f, ammunition.effectColor, .027f);
         }
 
-        void Play(AudioClip clip)
+        bool Play(AudioClip clip)
         {
-            if (clip) audioSource.PlayOneShot(clip, ammunition.volume);
+            if (!clip) return false;
+            audioSource.PlayOneShot(clip, ammunition.volume);
+            return true;
         }
     }
 }

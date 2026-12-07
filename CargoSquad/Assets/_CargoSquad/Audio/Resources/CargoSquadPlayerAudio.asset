@@ -25,3 +25,14 @@ MonoBehaviour:
   metresPerStep: 1.65
   missionSuccess: {fileID: 8300000, guid: f347632d531641ee9d9ce4d093cc47ab, type: 3}
   missionSuccessVolume: 0.25
+  hurt: {fileID: 8300000, guid: 3b9df0bce9124495803e2921f4ec6907, type: 3}
+  death: {fileID: 8300000, guid: f17a23c2b1a24dfda25158e69de7d85b, type: 3}
+  hurtVolume: 0.3
+  deathVolume: 0.34
+  hurtInterval: 0.35
+  heavyBash: {fileID: 8300000, guid: ddc91ffa668f481cbc8afc936a226972, type: 3}
+  heavyBashImpact: {fileID: 8300000, guid: 5175021bb0d045ed82985a20b414e5f4, type: 3}
+  medicSecondWind: {fileID: 8300000, guid: 391f7e43a5b348fb896adc2782abda6e, type: 3}
+  scoutReconScan: {fileID: 8300000, guid: 71381aa9f704475081a312fe9c8bc5c1, type: 3}
+  navyOverdrive: {fileID: 8300000, guid: 1d85a5f7d3e548439708b700ceef9013, type: 3}
+  abilityVolume: 0.3

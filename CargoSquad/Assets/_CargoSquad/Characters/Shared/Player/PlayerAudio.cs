@@ -15,10 +15,17 @@ namespace CargoSquad.Player
         private CargoInteractor carrier;
         private Rigidbody body;
         private CapsuleCollider capsule;
-        private AudioSource steps, cargo;
+        private AudioSource steps, cargo, feedback, abilityVoice;
         private Vector3 previousPosition;
         private float distanceSinceStep;
         private int stepIndex;
+        private float nextHurt, previousCooldown, chargeTravel;
+        private bool deathPlayed, wasCharging;
+
+        public int HurtsPlayed { get; private set; }
+        public int DeathsPlayed { get; private set; }
+        public int AbilityCuesPlayed { get; private set; }
+        public int AbilityImpactsPlayed { get; private set; }
 
         private void Awake()
         {
@@ -31,6 +38,8 @@ namespace CargoSquad.Player
             capsule = GetComponent<CapsuleCollider>();
             steps = CreateSource();
             cargo = CreateSource();
+            feedback = CreateSource();
+            abilityVoice = CreateSource();
             if (!GetComponent<CargoSquad.Missions.MissionSuccessAudio>())
                 gameObject.AddComponent<CargoSquad.Missions.MissionSuccessAudio>();
         }
@@ -48,6 +57,14 @@ namespace CargoSquad.Player
         {
             previousPosition = body ? body.position : transform.position;
             distanceSinceStep = 0f;
+            previousCooldown = ability ? ability.CooldownRemaining : 0f;
+            wasCharging = false;
+            if (health)
+            {
+                // HitReceived (not Damaged) keeps Health.HasDamageFeedback unchanged for every caller.
+                health.HitReceived += OnHitReceived;
+                health.Died += OnDied;
+            }
             if (!carrier) return;
             carrier.CarriedCargoChanged += OnCarriedCargoChanged;
             carrier.CargoDropped += OnCargoDropped;
@@ -55,6 +72,13 @@ namespace CargoSquad.Player
 
         private void OnDisable()
         {
+            if (health)
+            {
+                health.HitReceived -= OnHitReceived;
+                health.Died -= OnDied;
+            }
+            if (feedback) feedback.Stop();
+            if (abilityVoice) abilityVoice.Stop();
             if (carrier)
             {
                 carrier.CarriedCargoChanged -= OnCarriedCargoChanged;
@@ -68,6 +92,39 @@ namespace CargoSquad.Player
         {
             if (steps) Destroy(steps);
             if (cargo) Destroy(cargo);
+            if (feedback) Destroy(feedback);
+            if (abilityVoice) Destroy(abilityVoice);
+        }
+
+        private void OnHitReceived(Vector3? towardSource, bool powerful)
+        {
+            // The killing blow plays the death cue instead; bursts of hits in one window share one voice.
+            if (!settings || health.IsDead || Time.unscaledTime < nextHurt || deathPlayed) return;
+            nextHurt = Time.unscaledTime + settings.hurtInterval;
+            if (Play(feedback, settings.hurt, settings.hurtVolume)) HurtsPlayed++;
+        }
+
+        private void OnDied()
+        {
+            if (deathPlayed || !settings) return;
+            deathPlayed = true;
+            steps.Stop();
+            abilityVoice.Stop();
+            if (Play(feedback, settings.death, settings.deathVolume)) DeathsPlayed++;
+        }
+
+        private void Update()
+        {
+            if (deathPlayed && health && !health.IsDead) deathPlayed = false; // Explicit revival only.
+            if (!ability || !settings) return;
+            // Existing abilities expose state, not events: a fresh cooldown is the activation moment.
+            float cooldown = ability.CooldownRemaining;
+            if (cooldown > previousCooldown + .5f && Time.timeScale > 0f)
+            {
+                var clip = ability.Kind == SurvivorKind.Heavy ? settings.heavyBash : settings.medicSecondWind;
+                if (Play(abilityVoice, clip, settings.abilityVolume)) AbilityCuesPlayed++;
+            }
+            previousCooldown = cooldown;
         }
 
         private void OnCarriedCargoChanged(CargoItem item)
@@ -85,12 +142,29 @@ namespace CargoSquad.Player
             Play(cargo, slipped ? settings.slip : settings.drop, settings.cargoVolume);
         }
 
-        private static void Play(AudioSource source, AudioClip clip, float volume)
+        private static bool Play(AudioSource source, AudioClip clip, float volume)
         {
-            if (!clip) return;
+            if (!clip || !source) return false;
             source.clip = clip;
             source.volume = volume;
             source.Play(); // One voice per channel; rapid interactions cannot stack cargo impacts.
+            return true;
+        }
+
+        private void TrackBash(float travelled)
+        {
+            bool charging = ability && ability.IsCharging;
+            if (charging) chargeTravel += travelled;
+            else if (wasCharging)
+            {
+                // A bash that stops clearly short of its full distance met a wall or target (the ability
+                // zeroes its remaining distance on contact). Death, cargo and disable cancellations stay silent.
+                bool cancelled = (health && health.IsDead) || (carrier && carrier.CarriedCargo) || !ability.isActiveAndEnabled;
+                if (!cancelled && settings && chargeTravel < ability.ChargeDistance - .35f &&
+                    Play(abilityVoice, settings.heavyBashImpact, settings.abilityVolume)) AbilityImpactsPlayed++;
+                chargeTravel = 0f;
+            }
+            wasCharging = charging;
         }
 
         private void FixedUpdate()
@@ -98,6 +172,7 @@ namespace CargoSquad.Player
             Vector3 position = body.position;
             float travelled = Vector3.ProjectOnPlane(position - previousPosition, Vector3.up).magnitude;
             previousPosition = position;
+            TrackBash(travelled);
             bool active = settings && movement && movement.enabled && Time.timeScale > 0f &&
                 (!health || !health.IsDead) && (!ability || !ability.IsCharging);
             // Measure resolved physics displacement, not requested velocity (e.g. walking into walls).

@@ -45,7 +45,7 @@ MonoBehaviour:
   - 13.76
   - 14.07
   maxStepLength: 0.4
-  footstepVolume: 0.32
+  footstepVolume: 0.052
   footstepPitch: {x: 0.92, y: 1.08}
   metresPerStep: 0.95
   minimumSpeed: 0.25
@@ -53,26 +53,26 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 0488546cc9b382af8f72cfb2468ca32f, type: 3}
     startAt: 1.05
     maxLength: 0
-    volume: 0.65
+    volume: 0.105
     pitch: {x: 0.96, y: 1.04}
   secondaryAttack:
     clip: {fileID: 8300000, guid: c583f1f0968bfb7d86f654c9ad59ffe4, type: 3}
     startAt: 0.12
     maxLength: 0
-    volume: 0.6
+    volume: 0.097
     pitch: {x: 0.95, y: 1.05}
   hurt:
     clip: {fileID: 8300000, guid: 933881b97708cb982dd7349e4586280c, type: 3}
     startAt: 0.03
     maxLength: 1.4
-    volume: 0.55
+    volume: 0.089
     pitch: {x: 0.92, y: 1.08}
   hurtInterval: 0.3
   death:
     clip: {fileID: 8300000, guid: aedc29322b1d986fc930f2fb4f9d9e6c, type: 3}
     startAt: 0.03
     maxLength: 0
-    volume: 0.75
+    volume: 0.122
     pitch: {x: 1, y: 1}
   minDistance: 31
   maxDistance: 52

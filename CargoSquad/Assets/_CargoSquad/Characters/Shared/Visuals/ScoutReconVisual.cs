@@ -176,9 +176,14 @@ namespace CargoSquad.Visuals
         }
         void HitReceived(Vector3? direction, bool powerful) => Hit();
 
+        // Presentation hooks for review audio only; they fire exactly when the reaction is shown.
+        public event System.Action HitPresented, DeathPresented;
+
         public void Hit()
         {
-            if (!dead && !InTransfer) OneShot("Hit", 13f/24);
+            if (dead || InTransfer) return;
+            OneShot("Hit", 13f/24);
+            HitPresented?.Invoke();
         }
 
         public void Die()
@@ -187,6 +192,7 @@ namespace CargoSquad.Visuals
             if (InTransfer) weaponPivot.SetParent(chest, true);
             dead = true;
             OneShot("Death", float.PositiveInfinity);
+            DeathPresented?.Invoke();
         }
 
         public void ResetPose()

@@ -1,0 +1,36 @@
+Cargo Squad final-pass audio: original procedural sounds and Kenney CC0 derivatives
+
+Created for Cargo Squad on 2026-12-06.
+
+ORIGINAL PROCEDURAL SOUNDS (synthesized from scratch, no input recordings)
+  HeavyBashWhoosh.wav, MedicSecondWind.wav, ScoutReconScan.wav, NavyOverdrive.wav,
+  HelicopterRotorLoop.wav, IndustrialAmbienceLoop.wav, PowerHumLoop.wav, ServiceMachineryLoop.wav
+No samples, field recordings, YouTube audio, commercial game audio or other third-party recordings were used.
+FinalPassAudio-Synthesis.py (next to this file) reproduces the exact PCM with NumPy seed 4022026.
+IndustrialAmbienceLoop.wav was regenerated on 2026-12-07 as a clean low drone and rumble (industrial_bed(), own seed
+402202616), because manual review heard the first-pass broadband-noise bed as static. The retired bed is not shipped.
+These files and the script are dedicated to the public domain under CC0 1.0 Universal, including
+modification and redistribution in public source repositories.
+CC0 terms: https://creativecommons.org/publicdomain/zero/1.0/
+
+KENNEY CC0 DERIVATIVES (trimmed, layered, faded and level-balanced only)
+  SurvivorHurt.wav    <- Impact Sounds 1.0 / Audio/impactPunch_medium_001.ogg
+  SurvivorDeath.wav   <- Impact Sounds 1.0 / Audio/impactPunch_heavy_000.ogg + Audio/impactSoft_heavy_001.ogg
+  HeavyBashImpact.wav <- Impact Sounds 1.0 / Audio/impactPunch_heavy_003.ogg
+Source: https://kenney.nl/assets/impact-sounds (kenney_impact-sounds.zip, SHA-256
+029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8). License: CC0 1.0, see
+KenneyImpact-License.txt. Only the selected members are imported; the archive stays outside Assets.
+
+Per-clip source members, hashes, processing, duration, channels, sample rate, peak, RMS, DC offset and
+loop-seam checks are recorded in SelectedClips.json.
+
+Status: technically validated (no clipping, zero DC offset, seamless loops, conservative peaks).
+Perceptual approval is pending the owner's final review of the complete game.
+
+2026-12-07 local-only environmental replacement:
+IndustrialAmbienceLoop.wav is retained as an unused asset; its settings reference is cleared and no global bed is created.
+HelicopterRotorLoop.wav, PowerHumLoop.wav and ServiceMachineryLoop.wav are replaced by LocalEnvironment-Synthesis.py.
+The rotor uses 11 Hz amplitude modulation of 110/220/330 Hz harmonics plus a faint 55 Hz body. Power uses 100/200/300 Hz
+and service uses 120/240/360 Hz. No random noise, airflow, low-frequency noise rumble or pump-stroke layers remain.
+These original procedural replacements retain the CC0 dedication above. Survivor, weapon, cargo, success and monster audio
+are not regenerated or modified. Run only LocalEnvironment-Synthesis.py to reproduce these three replacements.

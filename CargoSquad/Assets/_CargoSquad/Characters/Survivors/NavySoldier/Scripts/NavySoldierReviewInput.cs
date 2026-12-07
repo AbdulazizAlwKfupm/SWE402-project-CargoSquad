@@ -53,6 +53,9 @@ namespace CargoSquad.Visuals
             accent = MakeLine("Unlimited ammo accent", .014f);
             if (muzzleFlash) flash = Instantiate(muzzleFlash, preview.Scout.MuzzlePoint, false);
             audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+            ReviewSurvivorAudio.Ensure(gameObject);
         }
 
         LineRenderer MakeLine(string label, float width)

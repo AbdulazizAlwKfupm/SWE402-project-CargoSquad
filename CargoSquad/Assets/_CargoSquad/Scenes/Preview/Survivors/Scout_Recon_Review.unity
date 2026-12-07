@@ -160,7 +160,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 291748241}
   m_Enabled: 1
   m_Script: {fileID: 11500000, guid: 4da196407fe54c43a173f6dc420bb705, type: 3}
-  ammunition: {fileID: 11400000, guid: 7f1d123dbbcae124da84debfbc019aab, type: 2}
+  ammunition: {fileID: 11400000, guid: dcae8626413945b18597173dddb2156e, type: 2}
   conePrefab: {fileID: 4824554347179251215, guid: 60f41dfd8c09d3d4d8dede14da5537da, type: 3}
   feedbackMaterial: {fileID: 2100000, guid: a1d5d2be84d0b5d40a85d052f929015b, type: 2}
   bulletsPerBurst: 3

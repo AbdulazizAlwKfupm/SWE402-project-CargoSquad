@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 077d7fbdceeb4f118d3257a0c2d6709e, type: 3}
+  m_Name: IndustrialSoundscape
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.IndustrialSoundscapeSettings
+  ambienceBed: {fileID: 0}
+  bedVolume: 0
+  selectionLevel: 0.55
+  resultLevel: 0.35
+  phaseFadeSeconds: 1.5
+  helicopterModuleId: industrial.helicopter.v1
+  helicopterLoop: {fileID: 8300000, guid: 3b37f2ff00d94508a964b8ba790d3650, type: 3}
+  helicopterVolume: 0.3
+  helicopterLocalOffset: {x: 0, y: 2.5, z: 0}
+  helicopterMinDistance: 8
+  helicopterMaxDistance: 12
+  helicopterFadeInSeconds: 3
+  helicopterFadeOutSeconds: 2
+  machinery:
+  - moduleId: industrial.power-room.v1
+    clip: {fileID: 8300000, guid: 4352e8002aae41ddb1c820ef0aa46174, type: 3}
+    volume: 0.24
+    localOffset: {x: 0, y: 1.6, z: 0}
+    minDistance: 1.2
+    maxDistance: 4.5
+  - moduleId: industrial.service.v1
+    clip: {fileID: 8300000, guid: 451c0b28f5954ae6b44eeddc3ca3c9bd, type: 3}
+    volume: 0.22
+    localOffset: {x: 0, y: 1, z: 0}
+    minDistance: 1.2
+    maxDistance: 4.5
+  - moduleId: industrial.maintenance-area.v1
+    clip: {fileID: 8300000, guid: 451c0b28f5954ae6b44eeddc3ca3c9bd, type: 3}
+    volume: 0.2
+    localOffset: {x: 0, y: 1, z: 0}
+    minDistance: 1.2
+    maxDistance: 4.5
