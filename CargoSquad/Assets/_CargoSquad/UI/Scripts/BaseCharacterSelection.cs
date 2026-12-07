@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 using CargoSquad.Visuals;
+using CargoSquad.Player;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -34,12 +35,19 @@ namespace CargoSquad.UI
         private int deployingIndex = -1;
         private Image transitionShade;
         private GameObject gameplayFade;
+        private readonly HashSet<Material> ownedVanishMaterials=new HashSet<Material>();
         private readonly List<Material> vanishMaterials = new List<Material>();
         private readonly List<Color> vanishColors = new List<Color>();
         public bool IsDeploying => deployingIndex >= 0;
         public float VanishProgress => Mathf.Clamp01(deploymentElapsed / .7f);
         private readonly List<RaycastResult> pointerHits = new List<RaycastResult>();
         private Vector3 origin = new Vector3(2000,2000,2000);
+        public Transform Room=>room?room.transform:null;
+        private bool inputEnabled=true;
+        private int contactLatch=-1;
+        private float StationX(int index)=>heads.Length==2?(index==0?-2.1f:2.1f):(index-(heads.Length-1)*.5f)*2.8f;
+        public void SetContextPrompt(string value){if(prompt)prompt.text=value;}
+        public void SetInputEnabled(bool value){inputEnabled=value;SetMouseLook(value);}
         public Camera View { get; private set; }
         public int FocusedIndex { get; private set; } = -1;
         public string[] HeadNames { get; private set; }
@@ -65,9 +73,8 @@ namespace CargoSquad.UI
             }
             HologramGeometry.Shape("Rear Light Strip",room.transform,PrimitiveType.Cube,new Vector3(0,3.5f,-4.35f),new Vector3(10,.035f,.025f),glow);
             WorldText("CARGO SQUAD",room.transform,new Vector3(0,3.05f,-4.3f),5f, new Vector2(9,1),Color.white);
-            WorldText("SPECIALIST DEPLOYMENT  /  SECTOR 04",room.transform,new Vector3(0,2.55f,-4.3f),1.6f,new Vector2(8,.5f),new Color(.36f,.74f,.8f));
-            HeadNames = new[] {"HV4_J_HEAD", "MR1_J_HEAD"};
-            BuildStation(0,heavy); BuildStation(1,medic);
+            heads=new Transform[selection.SurvivorCount];rings=new LineRenderer[selection.SurvivorCount];HeadNames=new string[selection.SurvivorCount];
+            for(int i=0;i<heads.Length;i++){HeadNames[i]=selection.GetVisual(i).HeadName;BuildStation(i,selection.GetVisual(i));}
             var cameraObject = new GameObject("Base First Person Camera"); cameraObject.transform.SetParent(room.transform,false);
             View = cameraObject.AddComponent<Camera>(); View.cullingMask = 1<<RoomLayer; View.fieldOfView = 65;
             View.depth = gameplayCamera ? gameplayCamera.depth + 1f : 1f;
@@ -82,23 +89,21 @@ namespace CargoSquad.UI
         }
         private void BuildStation(int index, SurvivorVisual visual)
         {
-            var station = new GameObject(index == 0 ? "Heavy Hologram Bay" : "Medic Hologram Bay").transform;
-            station.SetParent(room.transform,false); station.localPosition = new Vector3(index == 0 ? -2.1f : 2.1f,0,-1.2f);
+            var station = new GameObject(owner.GetName(index)+" Hologram Bay").transform;
+            station.SetParent(room.transform,false); station.localPosition = new Vector3(StationX(index),0,-1.2f);
             HologramGeometry.Shape("Projector Plinth",station,PrimitiveType.Cylinder,new Vector3(0,.18f,0),new Vector3(1.7f,.18f,1.7f),wall);
             rings[index] = HologramGeometry.Ring("Selection Halo",station,.88f,.38f,glow,.035f);
             HologramGeometry.Ring("Outer Orbit",station,1.05f,.035f,glow,.015f);
             HologramGeometry.Shape("Hologram Beam",station,PrimitiveType.Cylinder,new Vector3(0,1.45f,0),new Vector3(1.25f,1.05f,1.25f),glass);
-            var source = visual.GetComponentsInChildren<Transform>(true).Single(t=>t.name==HeadNames[index]);
             var pivot = new GameObject(HeadNames[index]+" Hologram").transform; pivot.SetParent(station,false); pivot.localPosition = Vector3.up * 1.9f;
-            var clone = Instantiate(source.gameObject).transform; clone.SetParent(pivot,false); clone.SetPositionAndRotation(pivot.position, source.rotation); clone.localScale = source.lossyScale;
+            var clone=SurvivorHeadGeometry.Create(visual).transform;Vector3 original=clone.position;clone.SetParent(pivot,true);clone.position+=pivot.position-original;
             var renderers = clone.GetComponentsInChildren<Renderer>(true); Bounds bounds = renderers[0].bounds;
             foreach(var r in renderers) { r.enabled=true; bounds.Encapsulate(r.bounds); }
             float scale = 1.05f / Mathf.Max(.01f,bounds.size.y); clone.localScale *= scale;
             bounds = renderers[0].bounds; foreach(var r in renderers) bounds.Encapsulate(r.bounds);
             clone.position += pivot.position - bounds.center;
             heads[index] = pivot;
-            WorldText(index == 0 ? "HEAVY" : "MEDIC",station,new Vector3(0,.95f,.65f),3.7f,new Vector2(2.8f,.6f),Color.white);
-            WorldText(index == 0 ? "BREACH / PROTECT" : "RESTORE / SUPPORT",station,new Vector3(0,.62f,.65f),1.5f,new Vector2(3,.4f),new Color(.35f,.85f,.9f));
+            WorldText(owner.GetName(index).ToUpperInvariant(),station,new Vector3(0,.95f,.65f),3.7f,new Vector2(2.8f,.6f),Color.white);
         }
         private TMP_Text WorldText(string value, Transform parent, Vector3 position, float size, Vector2 bounds, Color color)
         {
@@ -133,8 +138,8 @@ namespace CargoSquad.UI
             bottom.anchorMin=Vector2.zero; bottom.anchorMax=new Vector2(1,0); bottom.sizeDelta=new Vector2(0,100);
             var bottomBackground=bottom.gameObject.AddComponent<Image>(); bottomBackground.color=new Color(.012f,.025f,.035f,.96f); bottomBackground.raycastTarget=true;
             prompt=Label("Interact",bottom,new Vector2(0,25),new Vector2(960,25),"",19,Color.white);
-            selected=Label("Selected",bottom,new Vector2(0,0),new Vector2(900,24),"",14,new Color(.5f,.94f,.75f));
-            controls=Label("Movement",bottom,new Vector2(0,-27),new Vector2(1000,24),"WASD move  /  Mouse look  /  Walk into a hologram to deploy",14,new Color(.65f,.78f,.82f));
+            selected=Label("Selected",bottom,new Vector2(0,0),new Vector2(900,24),"",16,new Color(.5f,.94f,.75f));
+            controls=Label("Movement",bottom,new Vector2(0,-27),new Vector2(1000,24),"WASD move / Mouse look / Restock, then walk into a hologram to deploy",16,new Color(.65f,.78f,.82f));
             var shade=Rect("Deployment Transition",interfaceRoot.transform,Vector2.zero,Vector2.zero);
             shade.anchorMin=Vector2.zero; shade.anchorMax=Vector2.one; shade.offsetMin=shade.offsetMax=Vector2.zero;
             transitionShade=shade.gameObject.AddComponent<Image>(); transitionShade.color=Color.clear; transitionShade.raycastTarget=false;
@@ -142,15 +147,19 @@ namespace CargoSquad.UI
         public void RefreshSelection()
         {
             if (!selected) return;
-            selected.text=IsDeploying ? (owner.SelectedIndex==0?"HEAVY / SHOULDER BASH":"MEDIC / SECOND WIND")+"  /  DEPLOYING" : "HEAVY / SHOULDER BASH    -    MEDIC / SECOND WIND";
-            for(int i=0;i<2;i++) if(rings[i]) rings[i].widthMultiplier=IsDeploying && i==owner.SelectedIndex?.05f:.018f;
+            var session=owner.GetComponent<CargoSquad.Bunker.BunkerSession>();
+            selected.text=session?session.Status:IsDeploying ? owner.SelectedName.ToUpperInvariant()+"  /  DEPLOYING" : "CHOOSE YOUR SPECIALIST";
+            if(!IsDeploying)for(int i=0;i<heads.Length;i++)if(rings[i])rings[i].widthMultiplier=i==owner.SelectedIndex?.045f:.018f;
         }
         private void Update()
         {
             if(closed || !View || !owner || owner.HasStarted) return;
+            RefreshProjection();
             if(IsDeploying) { AdvanceDeployment(); return; }
+            if(!inputEnabled)return;
+            if(owner.GetComponent<CargoSquad.Bunker.BunkerSession>())controls.text=PlayerInputContext.GamepadInUse?"Left stick: move / Right stick: look / <sprite name=\"Square\"> Storage / Walk into a hologram to deploy":"WASD: move / Mouse: look / E: storage / Walk into a hologram to deploy";
             var keyboard=Keyboard.current; var mouse=Mouse.current;
-            if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame)
+            if(keyboard!=null && keyboard.escapeKey.wasPressedThisFrame && !owner.GetComponent<GameplayPauseMenu>())
             {
                 SetMouseLook(!mouseLook);
             }
@@ -158,9 +167,13 @@ namespace CargoSquad.UI
             {
                 SetMouseLook(true);
             }
-            controls.text=mouseLook ? "WASD move  /  Mouse look  /  Walk into a hologram to deploy" :
+            if(!owner.GetComponent<CargoSquad.Bunker.BunkerSession>()) controls.text=mouseLook ? "WASD move / Mouse look / Restock, then walk into a hologram to deploy" :
                 "Click the room for mouse look  /  WASD move  /  Walk into a hologram to deploy";
-            if(mouseLook && mouse!=null)
+            if(PlayerInputContext.GamepadInUse)
+            {
+                Vector2 look=PlayerInputContext.Look; yaw+=look.x*110f*Time.unscaledDeltaTime; pitch=Mathf.Clamp(pitch-look.y*90f*Time.unscaledDeltaTime,-35,45);
+            }
+            else if(mouseLook && mouse!=null)
             {
                 Vector2 look=mouse.delta.ReadValue(); yaw+=look.x*.10f; pitch=Mathf.Clamp(pitch-look.y*.10f,-35,45);
             }
@@ -170,40 +183,59 @@ namespace CargoSquad.UI
             {
                 move.x=(keyboard.dKey.isPressed?1:0)-(keyboard.aKey.isPressed?1:0); move.y=(keyboard.wKey.isPressed?1:0)-(keyboard.sKey.isPressed?1:0);
             }
+            if(PlayerInputContext.GamepadInUse)move=PlayerInputContext.Move;
             Vector3 forward=Quaternion.Euler(0,yaw,0)*Vector3.forward, right=Quaternion.Euler(0,yaw,0)*Vector3.right;
-            View.transform.position+=(forward*move.y+right*move.x).normalized*2.6f*Time.unscaledDeltaTime;
+            View.transform.position+=(forward*move.y+right*move.x)*2.6f*Time.unscaledDeltaTime;
             var p=View.transform.localPosition;
             // Preview-only plinth clearance; gameplay physics remains entirely on PlayerPlaceholder.
-            for(int i=0;i<2;i++)
+            for(int i=0;i<heads.Length;i++)
             {
-                var center=new Vector2(i==0?-2.1f:2.1f,-1.2f); var away=new Vector2(p.x,p.z)-center;
-                if(away.magnitude<1.3f) { away=away.sqrMagnitude>.001f?away.normalized:Vector2.up; p.x=center.x+away.x*1.3f; p.z=center.y+away.y*1.3f; }
+                var center=new Vector2(StationX(i),-1.2f); var away=new Vector2(p.x,p.z)-center;
+                float clearance=heads.Length==4?1f:1.3f;
+                if(away.magnitude<clearance) { away=away.sqrMagnitude>.001f?away.normalized:Vector2.up; p.x=center.x+away.x*clearance; p.z=center.y+away.y*clearance; }
             }
             p.x=Mathf.Clamp(p.x,-5.1f,5.1f); p.z=Mathf.Clamp(p.z,-2.8f,5.1f); p.y=1.65f; View.transform.localPosition=p;
             FocusedIndex=-1; float score=.82f;
-            for(int i=0;i<2;i++)
+            for(int i=0;i<heads.Length;i++)
             {
                 heads[i].Rotate(Vector3.up,18f*Time.unscaledDeltaTime,Space.Self);
                 Vector3 delta=heads[i].position-View.transform.position; float dot=Vector3.Dot(View.transform.forward,delta.normalized);
                 if(delta.magnitude<3.4f && dot>score) {score=dot; FocusedIndex=i;}
             }
-            prompt.text=FocusedIndex>=0?"WALK INTO "+(FocusedIndex==0?"HEAVY":"MEDIC")+" TO DEPLOY":"Walk into the hologram of your specialist";
-            for(int i=0;i<2;i++)
+            var bunker=owner.GetComponent<CargoSquad.Bunker.BunkerSession>();
+            // Looking previews that survivor's saved loadout for storage; contact is the deployment action.
+            if(bunker && FocusedIndex>=0 && owner.SelectedIndex!=FocusedIndex)owner.SelectCharacter(FocusedIndex);
+            prompt.text=FocusedIndex>=0 && bunker && !bunker.CanDeploy(FocusedIndex)
+                ? "SURVIVOR DOWN / Walk into the hologram for restart options"
+                : FocusedIndex>=0?"WALK INTO "+owner.GetName(FocusedIndex).ToUpperInvariant()+" TO DEPLOY":"Walk into the hologram of your specialist to deploy";
+            if(bunker && FocusedIndex>=0 && !bunker.CanDeploy(FocusedIndex) && PlayerInputContext.InteractPressed){bunker.OpenRestartChoice(FocusedIndex);return;}
+            for(int i=0;i<heads.Length;i++)
             {
-                var center=new Vector2(i==0?-2.1f:2.1f,-1.2f);
-                if(Vector2.Distance(new Vector2(p.x,p.z),center)<=1.55f) { BeginDeployment(i); break; }
+                var center=new Vector2(StationX(i),-1.2f);
+                float distance=Vector2.Distance(new Vector2(p.x,p.z),center);
+                if(contactLatch==i && distance>1.8f)contactLatch=-1;
+                if(distance<=(heads.Length==4?1.2f:1.55f) && contactLatch!=i) { BeginDeployment(i); break; }
             }
         }
+        public void DeployRestoredCharacter(int index){contactLatch=-1;BeginDeployment(index);}
         private void BeginDeployment(int index)
         {
             if(IsDeploying || closed) return;
+            var bunker=owner.GetComponent<CargoSquad.Bunker.BunkerSession>();
+            if(bunker && !bunker.CanDeploy(index))
+            {
+                owner.SelectCharacter(index);contactLatch=index;
+                prompt.text="SURVIVOR DOWN / Restart options";bunker.OpenRestartChoice(index);
+                return;
+            }
+            vanishMaterials.Clear();vanishColors.Clear();
             deployingIndex=index; deploymentElapsed=0f; owner.SelectCharacter(index);
-            prompt.text="DEPLOYING "+(index==0?"HEAVY":"MEDIC"); controls.text="";
+            prompt.text="DEPLOYING "+owner.GetName(index).ToUpperInvariant(); controls.text="";
             // Only preview copies receive transparent materials. Imported model materials remain untouched.
             foreach(var renderer in heads[index].GetComponentsInChildren<Renderer>())
             foreach(var material in renderer.materials)
             {
-                vanishMaterials.Add(material);
+                ownedVanishMaterials.Add(material);vanishMaterials.Add(material);
                 vanishColors.Add(material.HasProperty("_BaseColor")?material.GetColor("_BaseColor"):Color.white);
                 material.SetFloat("_Surface",1); material.SetFloat("_ZWrite",0);
                 material.SetInt("_SrcBlend",(int)BlendMode.SrcAlpha); material.SetInt("_DstBlend",(int)BlendMode.OneMinusSrcAlpha);
@@ -244,6 +276,10 @@ namespace CargoSquad.UI
             }
             Destroy(gameplayFade); gameplayFade=null;
         }
+        public void RefreshProjection()
+        {
+            if(View && heads.Length>2)View.fieldOfView=Mathf.Clamp(2f*Mathf.Atan(1.15f/View.aspect)*Mathf.Rad2Deg,65,85);
+        }
         private void SetMouseLook(bool active)
         {
             mouseLook=active; Cursor.lockState=active?CursorLockMode.Locked:CursorLockMode.None; Cursor.visible=!active;
@@ -269,7 +305,7 @@ namespace CargoSquad.UI
         private void OnDestroy()
         {
             Close(); if(gameplayFade) Destroy(gameplayFade);
-            foreach(var material in vanishMaterials) if(material) Destroy(material);
+            foreach(var material in ownedVanishMaterials) if(material) Destroy(material);
             if(dark)Destroy(dark); if(wall)Destroy(wall); if(glow)Destroy(glow); if(glass)Destroy(glass);
         }
     }

@@ -10,7 +10,7 @@ namespace CargoSquad.Combat
     [DisallowMultipleComponent, RequireComponent(typeof(Health), typeof(CargoInteractor))]
     public sealed class PlayerWeapon : MonoBehaviour
     {
-        [SerializeField] private WeaponDefinition heavyWeapon, medicWeapon;
+        [SerializeField] private WeaponDefinition heavyWeapon, medicWeapon, scoutWeapon, navyWeapon;
         [SerializeField] private AimingConeIndicator conePrefab;
         [SerializeField] private Material feedbackMaterial;
         [SerializeField] private LayerMask hitMask = ~0;
@@ -25,6 +25,7 @@ namespace CargoSquad.Combat
         private PlayerStamina stamina;
         private CargoSquad.Missions.CargoExtraction mission;
         private SurvivorVisual visual;
+        private ScoutReconVisual genericVisual;
         private AimingConeIndicator cone;
         private WeaponFeedback feedback;
         private AudioSource audioSource;
@@ -35,6 +36,8 @@ namespace CargoSquad.Combat
         private string notice;
         private bool waitForRelease;
         private bool aimArmed;
+        private bool lastGamepad;
+        private int burstRemaining;
         private bool hasFocus = true;
         private int equipFrame;
         public WeaponDefinition Definition { get; private set; }
@@ -45,18 +48,21 @@ namespace CargoSquad.Combat
         public bool IsAiming { get; private set; }
         public Transform ActiveWeaponVisual => visual ? visual.Weapon : null;
         public bool ControlsFacing => CanUse && (IsAiming || Time.time < facingUntil);
+        public float EffectiveRange=>stamina && stamina.Definition && stamina.Definition.ShootingRange>0 ? stamina.Definition.ShootingRange : Definition?Definition.range:0;
+        public Vector3 ShotOrigin=>GetComponent<CapsuleCollider>().bounds.center+Vector3.up*(stamina && stamina.Definition?stamina.Definition.ShotHeightOffset:0);
         public bool ConeVisible => cone && cone.Visible;
         public bool CanUse => isActiveAndEnabled && Definition && visual && visual.gameObject.activeInHierarchy &&
-            movement && movement.enabled && hasFocus && !health.IsDead && Time.timeScale > 0 && !ability.IsCharging &&
+            (!genericVisual || genericVisual.Phase==ScoutReconVisual.LoadPhase.Ready) && movement && movement.enabled && hasFocus && !health.IsDead && Time.timeScale > 0 && !ability.IsCharging &&
             (!mission || !mission.IsComplete) &&
             (!carrier.CarriedCargo || Definition.supportsCarrying);
         public float EffectiveConeAngle => Definition ? Mathf.Min(160, Definition.coneAngle *
             (carrier.CarriedCargo ? Definition.carryingSpreadMultiplier : 1) *
-            (Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed &&
+            (((Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed) || (PlayerInputContext.GamepadInUse && Gamepad.current.leftTrigger.ReadValue()>=PlayerInputContext.TriggerThreshold)) &&
              GetComponent<Rigidbody>().linearVelocity.sqrMagnitude > .1f ? Definition.sprintSpreadMultiplier : 1)) : 0;
         public string HudText => !Definition ? "" : $"{Definition.displayName}  {Magazine} / {Reserve}" +
             (Reloading ? "   RELOADING" : Time.time < noticeUntil ? "   " + notice : "");
         public event Action Changed;
+        public event Action Fired;
         public event Action<Transform> ShotgunFired;
         public event Action<Vector3, Transform> StunShotResolved;
         // Audible reload cues only; never forwarded to AI GameplayNoise.
@@ -78,10 +84,17 @@ namespace CargoSquad.Combat
             shellReloadSource.playOnAwake = false; shellReloadSource.spatialBlend = 0;
         }
         private void OnEnable() { if (health) health.Died += CancelReload; }
+        public bool RestoringState {get;private set;}
+        public WeaponDefinition GetDefinition(SurvivorKind kind)=>kind switch {SurvivorKind.Heavy=>heavyWeapon,SurvivorKind.Medic=>medicWeapon,SurvivorKind.Scout=>scoutWeapon,_=>navyWeapon};
+        public void RestoreAmmo(int magazine,int reserve)
+        {
+            RestoringState=true;Magazine=Mathf.Clamp(magazine,0,Definition?Definition.magazineCapacity:0);Reserve=Mathf.Max(0,reserve);Changed?.Invoke();RestoringState=false;
+        }
+        public void AddReserve(int amount) {if(amount<=0)return;Reserve+=amount;Changed?.Invoke();}
         public void Equip(SurvivorKind kind, SurvivorVisual activeVisual)
         {
-            CancelReload();
-            Definition = kind == SurvivorKind.Heavy ? heavyWeapon : medicWeapon; visual = activeVisual;
+            burstRemaining=0;CancelReload();
+            Definition = GetDefinition(kind); visual = activeVisual;genericVisual=activeVisual?activeVisual.GetComponent<ScoutReconVisual>():null;
             Magazine = Definition ? Definition.magazineCapacity : 0; Reserve = Definition ? Definition.reserveAmmunition : 0;
             Reloading = false; nextShot = 0; facingUntil = 0; noticeUntil = 0;
             random = new System.Random(spreadSeed); waitForRelease = true; equipFrame = Time.frameCount;
@@ -101,35 +114,59 @@ namespace CargoSquad.Combat
         private void Update()
         {
             var mouse = Mouse.current;
-            if (waitForRelease && Time.frameCount > equipFrame + 1 && (mouse == null || !mouse.leftButton.isPressed)) waitForRelease = false;
+            if (waitForRelease && Time.frameCount > equipFrame + 1 && (mouse == null || !mouse.leftButton.isPressed) && !PlayerInputContext.ShootHeld) waitForRelease = false;
             if (!CanUse)
             {
-                CancelAim(true); CancelReload(); return;
+                burstRemaining=0;CancelAim(true); CancelReload(); return;
             }
+            bool pad=PlayerInputContext.GamepadInUse;
+            if(pad!=lastGamepad){CancelAim(false);lastGamepad=pad;}
             bool overUI = ability.PointerOverUI();
-            bool validAim = mouse != null && AimAtScreen(mouse.position.ReadValue());
+            if(overUI || Reloading)burstRemaining=0;
+            if(burstRemaining>0 && Time.time>=nextShot)
+            {
+                if(TryFire()){burstRemaining--;if(burstRemaining>0)nextShot=Time.time+Definition.burstInterval;}else burstRemaining=0;
+            }
+            bool validAim;
+            if(pad)
+            {
+                Vector2 stick=PlayerInputContext.Look;
+                if(stick.sqrMagnitude>.001f)AimDirection=new Vector3(stick.x,0,stick.y).normalized;
+                validAim=true;
+            }
+            else validAim = mouse != null && AimAtScreen(mouse.position.ReadValue());
             if (Reloading && Definition.type == WeaponType.Shotgun && Magazine > 0 && !overUI && validAim &&
-                !waitForRelease && mouse.leftButton.wasPressedThisFrame) CancelReload();
+                !waitForRelease && (pad?PlayerInputContext.ShootPressed:mouse.leftButton.wasPressedThisFrame)) CancelReload();
             if (Reloading && Time.time >= reloadEnds) AdvanceReload();
-            if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) TryReload();
+            if ((Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) || (Gamepad.current!=null && Gamepad.current.buttonNorth.wasPressedThisFrame)) TryReload();
             if (overUI || !validAim || Reloading)
             {
                 bool shellReload = Reloading && Definition.type == WeaponType.Shotgun;
-                CancelAim(!shellReload || overUI || !validAim); return;
+                CancelAim(overUI || (!shellReload && Reloading) || (!validAim && mouse!=null && mouse.leftButton.isPressed)); return;
             }
-            if (mouse.leftButton.wasPressedThisFrame && !waitForRelease) aimArmed = true;
-            // Only a gesture that began in the world may fire. Cancelled/UI-held gestures stay cancelled.
-            if (aimArmed && mouse.leftButton.wasReleasedThisFrame)
+            if(pad)
             {
-                CancelAim(false);
-                TryFire();
+                IsAiming=PlayerInputContext.Look.sqrMagnitude>.001f || (!waitForRelease && PlayerInputContext.ShootHeld);
+                if(!waitForRelease && (Definition.automatic?PlayerInputContext.ShootHeld:PlayerInputContext.ShootPressed))RequestFire();
             }
-            IsAiming = aimArmed && mouse.leftButton.isPressed;
+            else
+            {
+                if (mouse.leftButton.wasPressedThisFrame && !waitForRelease) aimArmed = true;
+                // Only a gesture that began in the world may fire. Cancelled/UI-held gestures stay cancelled.
+                bool navyAutomatic=ability.Kind==SurvivorKind.Navy && Definition.automatic;
+                if(aimArmed && navyAutomatic && mouse.leftButton.isPressed)RequestFire();
+                if (aimArmed && mouse.leftButton.wasReleasedThisFrame)
+                {
+                    CancelAim(false);
+                    if(!navyAutomatic)RequestFire();
+                }
+                IsAiming = (aimArmed && mouse.leftButton.isPressed) || burstRemaining>0;
+            }
             if (cone)
             {
                 // The sector and rays share the body-centered origin and direction. The mesh has no collider.
-                if (IsAiming) cone.Show(new Vector3(transform.position.x, groundHeight + groundOffset, transform.position.z),
-                    AimDirection, Definition.range, EffectiveConeAngle);
+                if (IsAiming) cone.Show(new Vector3(ShotOrigin.x, groundHeight + groundOffset, ShotOrigin.z),
+                    AimDirection, EffectiveRange, EffectiveConeAngle);
                 else cone.Hide();
             }
         }
@@ -142,17 +179,18 @@ namespace CargoSquad.Combat
         private void OnApplicationFocus(bool focused)
         {
             hasFocus = focused;
-            if (!focused) { CancelAim(true); if (Definition && Definition.type == WeaponType.Shotgun) CancelReload(); }
+            if (!focused) { burstRemaining=0;CancelAim(true); if (Definition && Definition.type == WeaponType.Shotgun) CancelReload(); }
         }
         private void OnApplicationPause(bool paused)
         {
             if (!paused) return;
-            CancelAim(true); if (Definition && Definition.type == WeaponType.Shotgun) CancelReload();
+            burstRemaining=0;CancelAim(true); if (Definition && Definition.type == WeaponType.Shotgun) CancelReload();
         }
         public bool TryReload()
         {
+            if(ability && ability.UnlimitedAmmo)return false;
             if (!CanUse || Reloading || Magazine >= Definition.magazineCapacity || Reserve <= 0) return false;
-            CancelAim(true);
+            burstRemaining=0;CancelAim(true);
             Reloading = true; finishingShellReload = false;
             if (Definition.type == WeaponType.Shotgun)
                 reloadEnds = Time.time + ShellInterval;
@@ -211,6 +249,12 @@ namespace CargoSquad.Combat
             if (shellReloadSource) shellReloadSource.Stop();
             if (wasReloading) Changed?.Invoke();
         }
+        private void RequestFire()
+        {
+            if(burstRemaining>0 || !TryFire())return;
+            burstRemaining=Mathf.Max(0,Definition.burstCount-1);
+            if(burstRemaining>0)nextShot=Time.time+Definition.burstInterval;
+        }
         public bool TryFire()
         {
             if (!CanUse || waitForRelease || ability.PointerOverUI() || Time.time < nextShot) return false;
@@ -219,14 +263,14 @@ namespace CargoSquad.Combat
                 if (Definition.type != WeaponType.Shotgun || Magazine <= 0) return false;
                 CancelReload();
             }
-            if (Magazine <= 0)
+            if (Magazine <= 0 && !ability.UnlimitedAmmo)
             {
-                nextShot = Time.time + .2f; notice = "EMPTY / R TO RELOAD"; noticeUntil = Time.time + 1;
+                nextShot = Time.time + .2f; notice = PlayerInputContext.GamepadInUse?"EMPTY / TRIANGLE TO RELOAD":"EMPTY / R TO RELOAD"; noticeUntil = Time.time + 1;
                 Play(Definition.emptyClip); Changed?.Invoke(); return false;
             }
-            Magazine--; nextShot = Time.time + 1 / Mathf.Max(.1f, Definition.shotsPerSecond);
-            facingUntil = Time.time + .18f; Changed?.Invoke(); Play(Definition.fireClip);
-            Vector3 origin = transform.position;
+            if(!ability.UnlimitedAmmo) Magazine--; nextShot = Time.time + 1 / Mathf.Max(.1f, Definition.shotsPerSecond);
+            facingUntil = Time.time + .18f; Changed?.Invoke(); Fired?.Invoke(); Play(Definition.fireClip);
+            Vector3 origin = ShotOrigin;
             carrier.EmitNoise(new GameplayNoise(origin, Definition.noiseRadius));
             Color color = Definition.effectColor;
             var stunVisual = Definition.type == WeaponType.Stun ? StunShotResolved : null;
@@ -239,11 +283,11 @@ namespace CargoSquad.Combat
                 float yaw = WeaponDefinition.SampleYaw(i, Definition.pelletCount, EffectiveConeAngle,
                     Definition.spreadPattern, (float)random.NextDouble());
                 Vector3 direction = Quaternion.Euler(0, yaw, 0) * AimDirection;
-                Vector3 end = origin + direction * Definition.range;
+                Vector3 end = origin + direction * EffectiveRange;
                 Transform stunnedTarget = null;
                 // All hits are sorted by distance through nearest selection; self/carry sockets are ignored.
                 // RaycastAll avoids silently missing a wall when a fixed non-alloc buffer overflows.
-                var hits = Physics.RaycastAll(origin, direction, Definition.range, hitMask, QueryTriggerInteraction.Ignore);
+                var hits = Physics.RaycastAll(origin, direction, EffectiveRange, hitMask, QueryTriggerInteraction.Ignore);
                 RaycastHit? nearest = null;
                 foreach (var hit in hits)
                 {
@@ -255,7 +299,7 @@ namespace CargoSquad.Combat
                     var hit = nearest.Value; end = hit.point;
                     var target = hit.collider.GetComponentInParent<IDamageable>();
                     float strength = stamina && stamina.Definition ? stamina.Definition.DamageStrength : 1f;
-                    float damage = Definition.damage * strength * Mathf.Lerp(1, Definition.endRangeDamageMultiplier, hit.distance / Definition.range);
+                    float damage = Definition.damage * strength * Mathf.Lerp(1, Definition.endRangeDamageMultiplier, hit.distance / Mathf.Max(.1f,EffectiveRange));
                     var healthTarget = target as Health;
                     bool hasDamageFeedback = healthTarget && healthTarget.HasDamageFeedback;
                     if (healthTarget) healthTarget.ApplyDamage(damage, hit.point, hit.normal);

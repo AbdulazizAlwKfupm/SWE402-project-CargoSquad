@@ -31,6 +31,21 @@ namespace CargoSquad.UI
                 Rect(mesh, -6 * scale, -17 * scale, 12 * scale, 34 * scale, Color.white);
                 Rect(mesh, -17 * scale, -6 * scale, 34 * scale, 12 * scale, Color.white);
             }
+            else if(Kind==SurvivorKind.Scout)
+            {
+                Ring(mesh,16*scale,1,Color.white);
+                Rect(mesh,-1*scale,0,2*scale,16*scale,Color.white);
+                Rect(mesh,6*scale,5*scale,4*scale,4*scale,new Color(1,.85f,.3f));
+                Rect(mesh,-10*scale,-6*scale,3*scale,3*scale,Color.white);
+            }
+            else if(Kind==SurvivorKind.Navy)
+            {
+                for(int i=-1;i<=1;i++)
+                {
+                    float x=i*10;
+                    Poly(mesh,new[]{new Vector2(x-3,-14),new Vector2(x+3,-14),new Vector2(x+3,8),new Vector2(x,15),new Vector2(x-3,8)},scale,Color.white);
+                }
+            }
             else
             {
                 Poly(mesh, new[] { new Vector2(-17,17), new Vector2(17,17), new Vector2(14,-6), new Vector2(0,-19), new Vector2(-14,-6) }, scale, Color.white);

@@ -32,11 +32,10 @@ namespace CargoSquad.UI
             Vector3 anchor = new Vector3(5000 + slot * 20, 5000, 5000);
             world.transform.position = anchor;
             pivot = new GameObject("HeadPivot").transform; pivot.SetParent(world.transform, false);
-            var clone = Instantiate(head.gameObject);
-            clone.name = headName + "_Preview"; clone.SetActive(true);
-            clone.transform.SetParent(pivot, false);
-            clone.transform.SetPositionAndRotation(anchor, head.rotation);
-            clone.transform.localScale = head.lossyScale;
+            var clone = SurvivorHeadGeometry.Create(visual);
+            clone.name = headName + "_Preview";
+            Vector3 oldPosition=clone.transform.position;
+            clone.transform.SetParent(pivot,true);clone.transform.position+=anchor-oldPosition;
             foreach (var t in clone.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = PreviewLayer;
             var renderers = clone.GetComponentsInChildren<Renderer>(true);
             Bounds bounds = renderers[0].bounds;

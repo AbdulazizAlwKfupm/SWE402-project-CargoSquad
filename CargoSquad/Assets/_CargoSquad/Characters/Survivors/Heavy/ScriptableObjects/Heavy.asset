@@ -24,3 +24,5 @@ MonoBehaviour:
   stealthModifier: 0.8
   scavengingModifier: 1
   damageStrength: 1
+  shootingRange: 0
+  shotHeightOffset: 0

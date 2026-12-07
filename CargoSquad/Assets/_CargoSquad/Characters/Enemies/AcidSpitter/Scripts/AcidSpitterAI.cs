@@ -35,6 +35,7 @@ namespace CargoSquad.AI
         public event System.Action SpitLaunched, SwipeContact;
         static readonly int[] Clips = System.Array.ConvertAll(System.Enum.GetNames(typeof(SpitterState)),
             name => Animator.StringToHash("Base Layer." + name));
+        [System.NonSerialized] public bool SpawnEncounter;
         NavMeshAgent agent;
         CapsuleCollider bodyCollider;
         Health health, survivor;
@@ -226,6 +227,7 @@ namespace CargoSquad.AI
                 if (!FinishAction()) return;
             Vector3 offset = TargetAlive ? Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up) : Vector3.zero;
             float distance = offset.magnitude;
+            if (SpawnEncounter && TargetAlive && (distance > detectionRange || !CanSee())) { Move(player.transform.position, SpitterState.Run); return; }
             if (!TargetAlive || distance > detectionRange || !CanSee())
             {
                 ReturnHome();

@@ -27,6 +27,7 @@ namespace CargoSquad.AI
         [Header("Stun")]
         [SerializeField, Min(0)] private float stunRecoveryImmunity = 1.2f;
 
+        [System.NonSerialized] public bool SpawnEncounter;
         private NavMeshAgent agent;
         private Health health;
         private PlayerController player;
@@ -171,7 +172,7 @@ namespace CargoSquad.AI
             }
             Vector3 target = player ? player.transform.position : guardPoint;
             Vector3 toTarget = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
-            bool pursuing = toTarget.sqrMagnitude <= detectionRange * detectionRange && SeesSurvivor();
+            bool pursuing = SpawnEncounter && player && survivor && !survivor.IsDead || toTarget.sqrMagnitude <= detectionRange * detectionRange && SeesSurvivor();
             if (pursuing && toTarget.magnitude <= reach * .91f)
             {
                 StopMoving();

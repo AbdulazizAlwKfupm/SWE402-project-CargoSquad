@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Medic Soldier
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Player.CharacterDefinition
   displayName: Medic Soldier
-  maxHealth: 95
+  maxHealth: 100
   walkSpeed: 4
   runSpeed: 6.8
   maxStamina: 100
@@ -24,3 +24,5 @@ MonoBehaviour:
   stealthModifier: 1.05
   scavengingModifier: 1.25
   damageStrength: 1
+  shootingRange: 0
+  shotHeightOffset: 0

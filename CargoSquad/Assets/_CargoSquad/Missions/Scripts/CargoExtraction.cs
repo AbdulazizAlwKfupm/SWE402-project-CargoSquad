@@ -41,6 +41,7 @@ namespace CargoSquad.Missions
         public bool IsPrimaryCargo(CargoItem cargo) => primaryCargo && cargo == primaryCargo;
         public MissionResult Result { get; private set; }
         public event Action<MissionResult> ResultFinalized;
+        public event Action<CargoItem> CargoDelivered;
         public bool IsComplete => deathPending || Result.Outcome != MissionOutcome.None;
         public bool RecoveryFailed => deathPending || Result.Outcome == MissionOutcome.EscapedCargoLost || Result.Outcome == MissionOutcome.SurvivorKilled;
         public bool SurvivorLost => deathPending || Result.Outcome == MissionOutcome.SurvivorKilled;
@@ -106,14 +107,13 @@ namespace CargoSquad.Missions
             }
 
             // Resolve after this frame's attack updates, so a fatal bite has priority over delivery.
-            if (CargoDestroyed)
+            var carried=carrier.CarriedCargo;
+            if(carried && !carried.IsDestroyed && carrier.TryDeliver(carried))
             {
-                Complete(MissionOutcome.EscapedCargoLost);
+                CargoDelivered?.Invoke(carried);
+                if(IsPrimaryCargo(carried)) {Complete(MissionOutcome.CargoRecovered);return;}
             }
-            else if (carrier.TryDeliver(primaryCargo))
-            {
-                Complete(MissionOutcome.CargoRecovered);
-            }
+            if(CargoDestroyed) Complete(MissionOutcome.EscapedCargoLost);
         }
         private void Complete(MissionOutcome outcome)
         {

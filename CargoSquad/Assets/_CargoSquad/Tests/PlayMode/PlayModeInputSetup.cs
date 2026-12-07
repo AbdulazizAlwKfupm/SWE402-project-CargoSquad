@@ -22,6 +22,7 @@ namespace CargoSquad.Tests
         [OneTimeSetUp]
         public void SetUp()
         {
+            CargoSquad.Bunker.BunkerRepository.FilePathOverride=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,"CargoSquad-tests-"+System.Guid.NewGuid().ToString("N")+".json");
             input = InputSystem.settings.editorInputBehaviorInPlayMode;
             background = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;

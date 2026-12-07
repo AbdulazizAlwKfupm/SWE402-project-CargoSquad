@@ -133,7 +133,7 @@ namespace CargoSquad.UI
                 Time.unscaledTime < dropNoticeUntil ? "CARGO DROPPED" :
                 condition && fraction > 0f && fraction <= .25f ? "CRITICAL CARGO CONDITION" :
                 carried && player.Grip && player.Grip.Percent <= 25f ? "CRITICAL GRIP" : "";
-            prompt.text = !mission.IsComplete ? player.Prompt : "";
+            prompt.text = !mission.IsComplete ? (ContextInteraction.Prompt ?? player.Prompt) : "";
             prompt.gameObject.SetActive(!string.IsNullOrEmpty(prompt.text));
         }
         private TMP_Text Row(string name, string text, int size, float y, Color color)
@@ -162,7 +162,7 @@ namespace CargoSquad.UI
             conditionLabel = Row("Condition", "", 18, 42, muted);
             gripLabel = Row("Grip", "", 18, 70, muted);
             warning = Row("Warning", "", 15, 98, new Color(1f, .76f, .47f));
-            panel.sizeDelta = new Vector2(370, 138);
+            panel.sizeDelta = new Vector2(370, 138); panel.localScale=Vector3.one*.88f;
             survivorHud = survivorHudPrefab ? Instantiate(survivorHudPrefab, canvasObject.transform) :
                 new GameObject("SurvivorHud", typeof(RectTransform), typeof(SurvivorHud)).GetComponent<SurvivorHud>();
             if (!survivorHudPrefab) survivorHud.transform.SetParent(canvasObject.transform, false);

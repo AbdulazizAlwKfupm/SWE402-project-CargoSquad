@@ -73,6 +73,14 @@ namespace CargoSquad.AI
 
         public void ConfigurePatrol(Transform[] points) => patrolPoints = points ?? new Transform[0];
 
+        public void AlertFromSpawn()
+        {
+            if (!player || !health || health.IsDead || !agent || !agent.isOnNavMesh ||
+                State == WolfState.Attack || State == WolfState.Chase || State == WolfState.Stunned) return;
+            lastKnown = player.transform.position;
+            Enter(WolfState.Investigate);
+        }
+
         private void Awake()
         {
             if (!GetComponent<CargoSquad.UI.WolfHealthIndicator>()) gameObject.AddComponent<CargoSquad.UI.WolfHealthIndicator>();

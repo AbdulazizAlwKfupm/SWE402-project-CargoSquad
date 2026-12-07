@@ -15,6 +15,8 @@ namespace CargoSquad.Visuals
         [SerializeField, Tooltip("Saved stats for this character only. Edited inline in this Inspector; applied when deployed.")]
         private CharacterDefinition definition;
         public CharacterDefinition Definition => definition;
+        public string HeadName => SurvivorHeadGeometry.FindHead(transform);
+        private ScoutReconVisual genericVisual;
 
         private static readonly int SpeedParameter = Animator.StringToHash("Speed");
         private static readonly int CarryingParameter = Animator.StringToHash("Carrying");
@@ -42,6 +44,7 @@ namespace CargoSquad.Visuals
 
         private void Awake()
         {
+            genericVisual=GetComponent<ScoutReconVisual>();
             if (!animator)
                 animator = GetComponentInChildren<Animator>();
             body = GetComponentInParent<Rigidbody>();
@@ -54,6 +57,7 @@ namespace CargoSquad.Visuals
 
         private void LateUpdate()
         {
+            if(genericVisual)return;
             Vector3 velocity = body ? body.linearVelocity : Vector3.zero;
             velocity.y = 0f;
             float speed = velocity.magnitude;

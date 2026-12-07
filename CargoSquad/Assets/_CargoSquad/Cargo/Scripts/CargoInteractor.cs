@@ -100,9 +100,10 @@ namespace CargoSquad.Cargo
                 Prompt = null;
                 return;
             }
+            if(Time.timeScale<=0)return;
             var ability = GetComponent<CharacterAbility>();
             if (ability && ability.IsCharging) return;
-            bool pressed = interact.WasPressedThisFrame();
+            bool pressed = ContextInteraction.Claim(interact.WasPressedThisFrame());
             if (CarriedCargo)
             {
                 if (CarriedCargo.IsDestroyed)
@@ -120,13 +121,13 @@ namespace CargoSquad.Cargo
                     dropBlocked = !TryDrop();
 
                 Prompt = CarriedCargo
-                    ? (dropBlocked ? "No room to drop. Move and press E again." : "Press E to Drop Cargo")
-                    : "Press E to Pick Up Cargo";
+                    ? (dropBlocked ? "No room to drop. Move and press "+PlayerInputContext.InteractHint+" again." : PlayerInputContext.InteractHint+" Drop Cargo")
+                    : PlayerInputContext.InteractHint+" Pick Up Cargo";
                 return;
             }
 
             CargoItem candidate = FindCargoInReach();
-            Prompt = candidate ? "Press E to Pick Up Cargo" : null;
+            Prompt = candidate ? PlayerInputContext.InteractHint+" Pick Up Cargo" : null;
             if (candidate && pressed)
             {
                 var onPickup = CargoPickedUp;
@@ -144,7 +145,7 @@ namespace CargoSquad.Cargo
                 if (Grip)
                     Grip.BeginCarry();
                 dropBlocked = false;
-                Prompt = "Press E to Drop Cargo";
+                Prompt = PlayerInputContext.InteractHint+" Drop Cargo";
                 onPickup?.Invoke(groundBounds);
             }
         }
@@ -191,6 +192,11 @@ namespace CargoSquad.Cargo
             if (slippingCargo.IsDestroyed) slippingCargo.Discard();
         }
 
+        public void RegisterCargo(CargoItem item)
+        {
+            if(!item || item==cargo || Array.IndexOf(additionalCargo,item)>=0)return;
+            Array.Resize(ref additionalCargo,additionalCargo.Length+1);additionalCargo[additionalCargo.Length-1]=item;
+        }
         private CargoItem FindCargoInReach()
         {
             CargoItem nearest = null;

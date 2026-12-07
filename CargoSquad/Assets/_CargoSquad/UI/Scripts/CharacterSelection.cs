@@ -23,6 +23,11 @@ namespace CargoSquad.UI
         [SerializeField, Tooltip("Preview: first-person base. Disable to restore the original two-card selection UI.")] private bool useBaseSelection = true;
         private BaseCharacterSelection basePreview;
         public BaseCharacterSelection BasePreview => basePreview;
+        [SerializeField] private SurvivorVisual scout,navy;
+        public int SurvivorCount=>scout && navy?4:2;
+        public SurvivorVisual GetVisual(int index)=>index switch {0=>heavy,1=>medic,2=>scout,_=>navy};
+        public string GetName(int index)=>index switch {0=>"Heavy",1=>"Medic",2=>"Scout",_=>"Navy Soldier"};
+        public string SelectedName=>GetName(SelectedIndex);
         private GameObject selectionPanel;
         private GameObject canvasObject;
         private GameObject ownedEventSystem;
@@ -38,7 +43,7 @@ namespace CargoSquad.UI
         public bool HasStarted { get; private set; }
         public Button StartButton { get; internal set; }
         public Button[] Cards { get; private set; }
-        public SurvivorVisual ActiveVisual => SelectedIndex == 0 ? heavy : medic;
+        public SurvivorVisual ActiveVisual => GetVisual(SelectedIndex);
 
         private void Awake()
         {
@@ -46,7 +51,7 @@ namespace CargoSquad.UI
             Time.timeScale = 0f; ownsPause = true;
             player.enabled = false;
             player.GetComponent<CargoInteractor>().enabled = false;
-            heavy.gameObject.SetActive(false); medic.gameObject.SetActive(false);
+            for(int i=0;i<SurvivorCount;i++)GetVisual(i).gameObject.SetActive(false);
             if (gameplayOverlay) gameplayOverlay.enabled = false;
             if (useBaseSelection)
             {
@@ -59,9 +64,9 @@ namespace CargoSquad.UI
 
         public void SelectCharacter(int index)
         {
-            if (HasStarted || index < 0 || index > 1) return;
+            if (HasStarted || index < 0 || index >= SurvivorCount) return;
             SelectedIndex = index;
-            for (int i = 0; cardImages != null && i < 2; i++)
+            for (int i = 0; cardImages != null && i < SurvivorCount; i++)
             {
                 cardImages[i].color = i == index ? new Color(0.09f, 0.17f, 0.18f) : new Color(0.075f, 0.095f, 0.12f);
                 outlines[i].enabled = i == index;
@@ -69,19 +74,22 @@ namespace CargoSquad.UI
                 selectedLabels[i].color = i == index ? Mint : Muted;
             }
             if (basePreview) basePreview.RefreshSelection();
-            if (StartButton) StartButton.GetComponentInChildren<TMP_Text>().text = "START AS " + (index == 0 ? "HEAVY" : "MEDIC");
+            if (StartButton) StartButton.GetComponentInChildren<TMP_Text>().text = "START AS " + GetName(index).ToUpperInvariant();
         }
 
         public void StartSelectedCharacter()
         {
             if (HasStarted) return;
+            var bunker=GetComponent<CargoSquad.Bunker.BunkerSession>();
+            if(bunker && !bunker.CanDeploy(SelectedIndex))return;
             var definition = ActiveVisual.Definition ? ActiveVisual.Definition : SelectedIndex == 0 ? heavyDefinition : medicDefinition;
-            heavy.gameObject.SetActive(SelectedIndex == 0); medic.gameObject.SetActive(SelectedIndex == 1);
+            for(int i=0;i<SurvivorCount;i++)GetVisual(i).gameObject.SetActive(i==SelectedIndex);
             var stamina = player.GetComponent<PlayerStamina>(); stamina.SetDefinition(definition);
             player.GetComponent<Health>().ResetMaximum(definition.MaxHealth);
             player.GetComponent<CargoInteractor>().SetCarrySocket(ActiveVisual.GetComponentInChildren<CargoCarrySocket>());
             player.GetComponent<CharacterAbility>().Configure((SurvivorKind)SelectedIndex, ActiveVisual);
             player.GetComponent<PlayerWeapon>()?.Equip((SurvivorKind)SelectedIndex, ActiveVisual);
+            if(bunker)bunker.Launch(SelectedIndex);
             HasStarted = true;
             if (selectionPanel) selectionPanel.SetActive(false);
             if (basePreview) basePreview.Close();
@@ -136,11 +144,11 @@ namespace CargoSquad.UI
             Label("Eyebrow", content, "C A R G O  S Q U A D   /   D E P L O Y M E N T", new Vector2(850, 26), new Vector2(0, 298), 13, Mint);
             Label("Title", content, "Choose your specialist", new Vector2(900, 65), new Vector2(0, 244), 42, Color.white);
             Label("Subtitle", content, "Choose your role. Press Start to begin the mission.", new Vector2(850, 35), new Vector2(0, 194), 17, Muted);
-            Cards = new Button[2]; cardImages = new Image[2]; outlines = new Outline[2]; selectedLabels = new TMP_Text[2];
-            for (int i = 0; i < 2; i++)
+            Cards = new Button[SurvivorCount]; cardImages = new Image[SurvivorCount]; outlines = new Outline[SurvivorCount]; selectedLabels = new TMP_Text[SurvivorCount];
+            for (int i = 0; i < SurvivorCount; i++)
             {
                 int index = i;
-                var card = Panel(i == 0 ? "HeavyCard" : "MedicCard", content, new Vector2(350, 385), new Vector2(i == 0 ? -190 : 190, -27), Color.white, true);
+                var card = Panel(i == 0 ? "HeavyCard" : "MedicCard", content, new Vector2(SurvivorCount==4?230:350,385), new Vector2((i-(SurvivorCount-1)*.5f)*(SurvivorCount==4?242:380),-27), Color.white, true);
                 cardImages[i] = card; Cards[i] = card.gameObject.AddComponent<Button>();
                 Cards[i].targetGraphic = card; var colors = Cards[i].colors; colors.highlightedColor = new Color(.85f, 1f, .95f); Cards[i].colors = colors;
                 Cards[i].onClick.AddListener(() => SelectCharacter(index));
@@ -152,8 +160,8 @@ namespace CargoSquad.UI
                 orbit.color = new Color(.35f, .85f, 1f, .55f); orbit.raycastTarget = false;
                 var scan = Panel("HologramScan", card.transform, new Vector2(182, 1), new Vector2(0, 60), new Color(.4f, 1f, 1f, .18f));
                 var live = portrait.gameObject.AddComponent<HologramHeadPreview>();
-                live.Initialize(i == 0 ? heavy : medic, i == 0 ? "HV4_J_HEAD" : "MR1_J_HEAD", portrait, i, scan.rectTransform);
-                Label("Name", card.transform, i == 0 ? "Heavy" : "Medic", new Vector2(290, 42), new Vector2(0, -58), 32, Color.white);
+                live.Initialize(GetVisual(i), GetVisual(i).HeadName, portrait, i, scan.rectTransform);
+                Label("Name", card.transform, GetName(i), new Vector2(290, 42), new Vector2(0, -58), 32, Color.white);
                 Label("Role", card.transform, i == 0 ? "BREAK THE LINE" : "KEEP MOVING", new Vector2(290, 24), new Vector2(0, -96), 16, Mint);
                 Label("Description", card.transform, i == 0 ? "Armored shoulder bash\nSlower pace. Greater carrying strength." : "Restore stamina to 100\nFaster pace. A second wind on demand.",
                     new Vector2(335, 58), new Vector2(0, -137), 16, Muted);

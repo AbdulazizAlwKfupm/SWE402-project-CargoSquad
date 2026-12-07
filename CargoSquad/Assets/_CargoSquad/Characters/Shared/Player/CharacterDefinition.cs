@@ -19,6 +19,11 @@ namespace CargoSquad.Player
 
         [SerializeField, Min(0f), Tooltip("Outgoing weapon and shoulder-bash damage multiplier. 1 = normal, 2 = double damage. Does not affect healing or stun duration.")]
         private float damageStrength = 1f;
+        [Header("Weapon aiming")]
+        [SerializeField,Min(0),Tooltip("Range in metres for this survivor. Zero uses the equipped weapon range.")] private float shootingRange;
+        [SerializeField,Range(-1,1),Tooltip("Vertical shot offset from the player capsule centre. Zero fires from the body middle.")] private float shotHeightOffset;
+        public float ShootingRange=>Mathf.Max(0,shootingRange);
+        public float ShotHeightOffset=>shotHeightOffset;
         public float DamageStrength => Mathf.Max(0f, damageStrength);
 
         public string DisplayName => displayName;

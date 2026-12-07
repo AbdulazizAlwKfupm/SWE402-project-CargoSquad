@@ -21,9 +21,15 @@ namespace CargoSquad.UI
         private CargoInteractor carrier;
         private CharacterSelection selection;
         private PlayerWeapon weapon;
-        private RectTransform panel;
+        private RectTransform panel,content;
+        private SurvivorArmor armor;
+        private SurvivorInventory inventory;
+        private TMP_Text armorText,abilityKey;
+        private readonly Button[] supplyButtons=new Button[3];
+        private readonly TMP_Text[] supplyLabels=new TMP_Text[3];
         private TMP_Text healthText, staminaText, characterName, ammoText, abilityName, cooldownText;
-        private Image healthFill, staminaFill;
+        private Image healthFill, staminaFill,armorFill;
+        private float shownArmor,armorVelocity;
         private AbilityHudIcon abilityIcon;
         private RawImage portraitImage;
         private HologramHeadPreview portrait;
@@ -33,6 +39,8 @@ namespace CargoSquad.UI
         private bool built;
         public Image HealthFill => healthFill;
         public Image StaminaFill => staminaFill;
+        public Image ArmorFill=>armorFill;
+        public float ArmorFraction=>armor?armor.Current/SurvivorArmor.Maximum:0;
         public AbilityHudIcon AbilityIcon => abilityIcon;
         public TMP_Text CooldownText => cooldownText;
         public HologramHeadPreview Portrait => portrait;
@@ -41,7 +49,7 @@ namespace CargoSquad.UI
 
         public void Bind(Health hp, PlayerStamina energy, CharacterAbility power, CargoInteractor cargo, CharacterSelection choice)
         {
-            Unsubscribe(); Build(); health = hp; stamina = energy; ability = power; carrier = cargo; selection = choice;
+            Unsubscribe();health=hp;stamina=energy;ability=power;carrier=cargo;selection=choice;armor=cargo?cargo.GetComponent<SurvivorArmor>():null;inventory=cargo?cargo.GetComponent<SurvivorInventory>():null;Build();
             weapon = cargo ? cargo.GetComponent<PlayerWeapon>() : null;
             if (weapon) weapon.Changed += RefreshAmmo;
             RefreshAmmo();
@@ -51,7 +59,7 @@ namespace CargoSquad.UI
                 OnHealth(health.Current, health.Maximum); shownHealth = targetHealth;
             }
             if (stamina) { stamina.Changed += OnStamina; OnStamina(stamina.Current, stamina.Maximum); shownStamina = targetStamina; }
-            RefreshPortrait(); Draw(); RefreshAbility();
+            shownArmor=ArmorFraction;RefreshPortrait(); Draw(); RefreshAbility();
         }
         private void OnHealth(float current, float maximum)
         {
@@ -71,7 +79,8 @@ namespace CargoSquad.UI
             if (!built) return;
             shownHealth = Smooth(shownHealth, targetHealth, ref healthVelocity);
             shownStamina = Smooth(shownStamina, targetStamina, ref staminaVelocity);
-            RefreshPortrait(); RefreshAbility(); RefreshAmmo(); Draw();
+            shownArmor=Smooth(shownArmor,ArmorFraction,ref armorVelocity);
+            RefreshPortrait(); RefreshAbility(); RefreshAmmo(); RefreshSupplies(); Draw();
         }
         static float Smooth(float value, float target, ref float velocity)
         {
@@ -83,6 +92,7 @@ namespace CargoSquad.UI
             if (!built) return;
             healthFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(shownHealth), 1);
             staminaFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(shownStamina), 1);
+            if(armorFill)armorFill.rectTransform.anchorMax=new Vector2(Mathf.Clamp01(shownArmor),1);
             healthFill.color = Time.unscaledTime < flashUntil || targetHealth <= .3f ? new Color(1,.28f,.28f) :
                 targetHealth <= .6f ? new Color(1,.73f,.25f) : healthColor;
             staminaFill.color = targetStamina <= .2f ? new Color(1,.73f,.25f) : staminaColor;
@@ -97,7 +107,7 @@ namespace CargoSquad.UI
             float duration = ability.CooldownDuration;
             bool ready = remaining <= 0f && !blocked;
             abilityIcon.SetState(ability.Kind, duration > 0 ? remaining / duration : 0, ready);
-            abilityName.text = ability.Kind == SurvivorKind.Heavy ? "SHOULDER BASH" : "SECOND WIND";
+            abilityName.text = ability.Kind switch {SurvivorKind.Heavy=>"SHOULDER BASH",SurvivorKind.Medic=>"SECOND WIND",SurvivorKind.Scout=>"CARGO SCAN",_=>"OVERDRIVE"};
             cooldownText.text = down ? "DOWNED" : carrying ? "CARRYING" : remaining > 0f ? $"{remaining:0.0}s" : ability.IsCharging ? "ACTIVE" : "READY";
             cooldownText.color = ready ? new Color(.52f,.94f,.72f) : new Color(.77f,.85f,.89f);
 
@@ -105,7 +115,21 @@ namespace CargoSquad.UI
         private void RefreshAmmo()
         {
             string value = weapon ? weapon.HudText : "";
+            if(weapon && PlayerInputContext.GamepadInUse)value+="  <sprite name=\"Triangle\"> RELOAD";
             if (ammoText.text != value) ammoText.text = value;
+        }
+        private void RefreshSupplies()
+        {
+            if(armorText){armorText.gameObject.SetActive(armor);armorFill.transform.parent.gameObject.SetActive(armor);if(armor)armorText.text=$"ARMOR   {armor.Current:0} / 100";}
+            if(abilityKey)abilityKey.text=PlayerInputContext.GamepadInUse?"<sprite name=\"L1\">":"Q";
+            if(!inventory)return;
+            for(int i=0;i<3;i++)
+            {
+                var kind=(CargoSquad.Bunker.SupplyKind)i;int count=inventory.Supplies.Get(kind);
+                string hint=PlayerInputContext.GamepadInUse?(i==0?"<sprite name=\"DpadDown\">":i==1?"<sprite name=\"DpadRight\">":"<sprite name=\"DpadUp\">"):(i==0?"6":i==1?"5":"4");
+                supplyLabels[i].text=hint+"  "+(i==0?"AMMO":i==1?"ARMOR":"HEAL")+"  "+count;
+                supplyButtons[i].interactable=health && !health.IsDead && count>0 && (i!=2 || health.Current<health.Maximum) && (i!=1 || armor.Current<100);
+            }
         }
         private void RefreshPortrait()
         {
@@ -114,9 +138,9 @@ namespace CargoSquad.UI
             if (portraitVisual == visual && portrait && portrait.Texture) return;
             if (portrait) Destroy(portrait);
             portraitVisual = visual;
-            characterName.text = selection.SelectedIndex == 0 ? "HEAVY" : "MEDIC";
+            characterName.text = selection.SelectedName.ToUpperInvariant();
             portrait = portraitImage.gameObject.AddComponent<HologramHeadPreview>();
-            portrait.Initialize(visual, selection.SelectedIndex == 0 ? "HV4_J_HEAD" : "MR1_J_HEAD", portraitImage, 2, null);
+            portrait.Initialize(visual, visual.HeadName, portraitImage, 2, null);
         }
         public bool ContainsScreenPoint(Vector2 position) => isActiveAndEnabled && panel &&
             RectTransformUtility.RectangleContainsScreenPoint(panel, position);
@@ -135,7 +159,7 @@ namespace CargoSquad.UI
             => UiTypography.Apply(Rect(name, parent, position, size).gameObject, value, fontSize, color, TextAlignmentOptions.MidlineLeft);
         private Image Bar(string name, Vector2 position, Color color)
         {
-            var bar = Box(name + "Track", panel, position, new Vector2(244, 9), new Color(.12f,.18f,.21f));
+            var bar = Box(name + "Track", content, position, new Vector2(244, 9), new Color(.12f,.18f,.21f));
             var fill = Box(name + "Fill", bar.transform, Vector2.zero, Vector2.zero, color);
             fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = Vector2.one;
             fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
@@ -149,12 +173,13 @@ namespace CargoSquad.UI
             gameObject.layer = 5;
             panel = GetComponent<RectTransform>();
             panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.zero;
-            panel.anchoredPosition = new Vector2(16,16); panel.sizeDelta = new Vector2(484,132);
+            panel.anchoredPosition = new Vector2(16,16); panel.localScale=Vector3.one*.9f; panel.sizeDelta = new Vector2(484,inventory?164:132);
+            content=Rect("Vitals",panel,new Vector2(0,inventory?32:0),new Vector2(484,132));
             var background = gameObject.GetComponent<Image>();
             if (!background) background = gameObject.AddComponent<Image>();
             background.color = panelColor; background.raycastTarget = true;
-            Box("Accent", panel, new Vector2(0,130), new Vector2(484,2), new Color(.30f,.72f,.83f,.8f));
-            var portraitFrame = Box("PortraitFrame", panel, new Vector2(8,10), new Vector2(86,112), new Color(.025f,.07f,.085f));
+            Box("Accent", panel, new Vector2(0,inventory?162:130), new Vector2(484,2), new Color(.30f,.72f,.83f,.8f));
+            var portraitFrame = Box("PortraitFrame", content, new Vector2(8,10), new Vector2(86,112), new Color(.025f,.07f,.085f));
             portraitImage = Rect("SelectedHead", portraitFrame.transform, new Vector2(2,25), new Vector2(82,82)).gameObject.AddComponent<RawImage>();
             portraitImage.raycastTarget = false;
             Text("PortraitCaption", portraitFrame.transform, new Vector2(6,4), new Vector2(78,17), "LIVE / LINK", 10, new Color(.43f,.82f,.86f));
@@ -164,23 +189,34 @@ namespace CargoSquad.UI
             orbit.gameObject.AddComponent<CanvasRenderer>();
             orbit.SetAllDirty();
             orbit.color = new Color(.35f,.85f,1f,.5f); orbit.raycastTarget = false;
-            characterName = Text("CharacterName", panel, new Vector2(104,104), new Vector2(244,22), "SURVIVOR", 19, Color.white);
-            healthText = Text("Health", panel, new Vector2(104,82), new Vector2(244,18), "HEALTH", 16, new Color(.87f,.93f,.92f));
-            healthFill = Bar("Health", new Vector2(104,70), healthColor);
-            staminaText = Text("Stamina", panel, new Vector2(104,46), new Vector2(244,18), "STAMINA", 16, new Color(.67f,.86f,.90f));
-            staminaFill = Bar("Stamina", new Vector2(104,34), staminaColor);
-            ammoText = Text("Ammo", panel, new Vector2(104,8), new Vector2(244,19), "", 14, new Color(.77f,.90f,.84f));
+            characterName = Text("CharacterName", content, new Vector2(104,110), new Vector2(244,20), "SURVIVOR", 19, Color.white);
+            healthText = Text("Health", content, new Vector2(104,91), new Vector2(244,16), "HEALTH", 15, new Color(.87f,.93f,.92f));
+            healthFill = Bar("Health", new Vector2(104,80), healthColor);
+            staminaText = Text("Stamina", content, new Vector2(104,39), new Vector2(244,15), "STAMINA", 14, new Color(.67f,.86f,.90f));
+            staminaFill = Bar("Stamina", new Vector2(104,28), staminaColor);
+            ammoText = Text("Ammo", content, new Vector2(104,8), new Vector2(244,19), "", 14, new Color(.77f,.90f,.84f));
             ammoText.enableAutoSizing = true; ammoText.fontSizeMin = 11; ammoText.fontSizeMax = 14;
             ammoText.textWrappingMode = TextWrappingModes.NoWrap;
-            var tile = Box("AbilityStatus", panel, new Vector2(362,10), new Vector2(112,112), new Color(.055f,.105f,.13f));
+            var tile = Box("AbilityStatus", content, new Vector2(362,10), new Vector2(112,112), new Color(.055f,.105f,.13f));
             abilityName = Text("AbilityTitle", tile.transform, new Vector2(6,93), new Vector2(100,16), "ABILITY", 10, new Color(.75f,.85f,.88f));
             var iconRect = Rect("AbilityIcon", tile.transform, new Vector2(34,37), new Vector2(54,54));
             iconRect.pivot = new Vector2(.5f,.5f); iconRect.anchoredPosition = new Vector2(56,63);
             abilityIcon = iconRect.gameObject.AddComponent<AbilityHudIcon>(); abilityIcon.raycastTarget = false;
-            var key = Box("AbilityKey", tile.transform, new Vector2(87,74), new Vector2(18,18), new Color(.16f,.26f,.29f));
-            UiTypography.Apply(Rect("KeyText", key.transform, Vector2.zero, new Vector2(18,18)).gameObject, "Q", 12, Color.white);
+            armorText=Text("Armor",content,new Vector2(104,65),new Vector2(244,15),"",14,new Color(.65f,.82f,1));
+            armorFill=Bar("Armor",new Vector2(104,54),new Color(.35f,.65f,1));
+            var key = Box("AbilityKey", tile.transform, new Vector2(74,72), new Vector2(34,24), new Color(.16f,.26f,.29f));
+            abilityKey=UiTypography.Apply(Rect("KeyText", key.transform, Vector2.zero, new Vector2(34,24)).gameObject, "Q", 18, Color.white);
             cooldownText = Text("AbilityText", tile.transform, new Vector2(6,6), new Vector2(100,24), "READY", 24, new Color(.52f,.94f,.72f));
             cooldownText.alignment = TextAlignmentOptions.Center;
+            if(inventory)
+            for(int i=0;i<3;i++)
+            {
+                int slot=i;var image=Box("Supply "+i,panel,new Vector2(10+i*155,6),new Vector2(145,24),new Color(.08f,.18f,.2f),true);
+                supplyButtons[i]=image.gameObject.AddComponent<Button>();image.gameObject.AddComponent<HologramButtonFocus>();supplyButtons[i].targetGraphic=image;
+                supplyLabels[i]=Text("Count",image.transform,Vector2.zero,new Vector2(145,24),"",14,Color.white);supplyLabels[i].alignment=TextAlignmentOptions.Center;
+                supplyButtons[i].onClick.AddListener(()=>inventory.Use((CargoSquad.Bunker.SupplyKind)slot));
+            }
+            RefreshSupplies();
         }
         private void Unsubscribe()
         {

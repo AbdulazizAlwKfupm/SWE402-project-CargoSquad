@@ -67,18 +67,23 @@ namespace CargoSquad.Player
                 body.linearVelocity = new Vector3(0f, body.linearVelocity.y, 0f);
                 return;
             }
+            var generic=GetComponentInChildren<CargoSquad.Visuals.ScoutReconVisual>();
+            if(generic && !generic.CanTravel)
+            {
+                body.linearVelocity=new Vector3(0,body.linearVelocity.y,0);stamina?.Tick(false,1f,Time.fixedDeltaTime);return;
+            }
             if (ability && ability.TryGetChargeVelocity(Time.fixedDeltaTime, out Vector3 chargeVelocity))
             {
                 body.linearVelocity = new Vector3(chargeVelocity.x, body.linearVelocity.y, chargeVelocity.z);
                 stamina?.Tick(false, 1f, Time.fixedDeltaTime);
                 return;
             }
-            Vector2 direction = Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
+            Vector2 direction = PlayerInputContext.GamepadInUse ? PlayerInputContext.Move : Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
             bool moving = direction.sqrMagnitude > 0.0001f;
             var character = stamina ? stamina.Definition : null;
             var load = carrier && carrier.CarriedCargo ? carrier.CarriedCargo.Definition : null;
             float strength = character ? character.CarryStrength : 1f;
-            bool sprinting = moving && sprint.IsPressed();
+            bool sprinting = moving && (PlayerInputContext.GamepadInUse ? Gamepad.current.leftTrigger.ReadValue() >= PlayerInputContext.TriggerThreshold : sprint.IsPressed());
             if (stamina && character)
                 sprinting = stamina.Tick(sprinting, load ? load.StaminaMultiplier(strength) : 1f, Time.fixedDeltaTime);
             float speed = character

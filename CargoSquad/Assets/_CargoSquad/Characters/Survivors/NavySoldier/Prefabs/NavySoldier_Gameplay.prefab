@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3717311589529936439
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2385871684273563008, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: weapon
+      value:
+      objectReference: {fileID: 5225408931258290396}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3254312744356919533, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6913792812989163714, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+      propertyPath: m_Name
+      value: NavySoldier_Gameplay
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+--- !u!4 &5225408931258290396 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8868408515552752363, guid: 969e6b34f7f85383823919495cb23286, type: 3}
+  m_PrefabInstance: {fileID: 3717311589529936439}
+  m_PrefabAsset: {fileID: 0}

@@ -57,7 +57,6 @@ namespace CargoSquad.Visuals
         bool armed, carrying, dead;
         float busyUntil, shotUntil;
         string baseState, armsState;
-        int magazine;
         Quaternion pivotRest;
         Transform driverSocket;
         bool reverseStride;
@@ -84,19 +83,13 @@ namespace CargoSquad.Visuals
         {
             if (driverSocket) ResetPose();
             if (health) { health.HitReceived += HitReceived; health.Died += Die; }
-            if (combat) { magazine = combat.Magazine; combat.Changed += WeaponChanged; }
+            if (combat) combat.Fired += Shoot;
         }
 
         void OnDisable()
         {
             if (health) { health.HitReceived -= HitReceived; health.Died -= Die; }
-            if (combat) combat.Changed -= WeaponChanged;
-        }
-
-        void WeaponChanged()
-        {
-            if (combat.Magazine < magazine && !combat.Reloading) Shoot();
-            magazine = combat.Magazine;
+            if (combat) combat.Fired -= Shoot;
         }
 
         public void SetMotion(Vector3 worldVelocity, bool aiming, Vector3 worldAim)

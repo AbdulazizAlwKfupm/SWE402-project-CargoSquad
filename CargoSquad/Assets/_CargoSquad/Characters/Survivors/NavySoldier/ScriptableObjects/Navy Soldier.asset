@@ -23,3 +23,6 @@ MonoBehaviour:
   cargoStability: 1.15
   stealthModifier: 1
   scavengingModifier: 1
+  damageStrength: 1
+  shootingRange: 0
+  shotHeightOffset: 0

@@ -19,6 +19,10 @@ namespace CargoSquad.Combat
         public event Action<Vector3?, bool> HitReceived;
         public bool HasDamageFeedback => Damaged != null;
         private void Awake() => Current = maximum;
+        public void RestoreState(float max,float current)
+        {
+            maximum=Mathf.Max(1,max);Current=Mathf.Clamp(current,0,maximum);Changed?.Invoke(Current,Maximum);
+        }
         public void ResetMaximum(float value)
         {
             if (!float.IsFinite(value)) return;
@@ -47,6 +51,8 @@ namespace CargoSquad.Combat
         private void ResolveDamage(float damage, Vector3? point, Vector3 normal, Vector3? towardSource, bool powerful)
         {
             if (IsDead || !float.IsFinite(damage) || damage <= 0f) return;
+            var armor=GetComponent<CargoSquad.Player.SurvivorArmor>();
+            if(armor)damage=armor.Absorb(damage);
             float previous = Current;
             Current = Mathf.Max(0f, Current - damage);
             Changed?.Invoke(Current, Maximum);

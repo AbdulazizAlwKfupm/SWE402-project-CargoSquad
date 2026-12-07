@@ -10,6 +10,12 @@ namespace CargoSquad.Cargo
     {
         [SerializeField] private CargoResourceCategory resourceCategory;
         public CargoResourceCategory ResourceCategory => resourceCategory;
+        [SerializeField] private string rewardId;
+        [SerializeField,Min(0)] private int resourceAmount;
+        public int ResourceAmount=>resourceAmount;
+        public void ConfigureResource(CargoResourceCategory category)=>resourceCategory=category;
+        public void ConfigureResource(CargoResourceCategory category,int amount){resourceCategory=category;resourceAmount=Mathf.Max(0,amount);}
+        public string RewardId=>string.IsNullOrEmpty(rewardId)?gameObject.name:rewardId;
 
         private BoxCollider cargoCollider;
         private Transform storageParent;

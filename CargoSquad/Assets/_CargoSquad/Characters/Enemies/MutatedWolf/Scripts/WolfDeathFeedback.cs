@@ -11,7 +11,7 @@ namespace CargoSquad.AI
         Animator animator;
         SkinnedMeshRenderer skin;
         Transform chest;
-        WolfDeathBurst prefab;
+        [SerializeField] WolfDeathBurst prefab;
         bool played;
 
         public void SetEffect(WolfDeathBurst effect) => prefab = effect;

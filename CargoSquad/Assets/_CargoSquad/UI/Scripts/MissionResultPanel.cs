@@ -67,7 +67,16 @@ namespace CargoSquad.UI
                 (result.Outcome == MissionOutcome.SurvivorKilled ? "\nREASON    Survivor killed" : "");
             heading.color = accent.color = buttonImage.color = color;
             buttonText.text = result.Outcome == MissionOutcome.SurvivorKilled ? "RETRY MISSION" : "RESTART MISSION";
-            footer.text = "C A R G O   S Q U A D   /   M I S S I O N   R E P O R T";
+            var bunker=FindFirstObjectByType<CargoSquad.Bunker.BunkerSession>();
+            if(bunker)
+            {
+                bunker.BankCarriedSupplies();
+                buttonText.text="RETURN TO BUNKER";
+                var recovered=bunker.RecoveredThisRound;
+                details.text+=$"\nSUPPLIES SECURED    Ammo {recovered.ammo} / Armor {recovered.armor} / Healing {recovered.healing}";
+                footer.text="Damage and equipment are saved for this survivor.";
+            }
+            else footer.text = "C A R G O   S Q U A D   /   M I S S I O N   R E P O R T";
             foreach (var other in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
                 if (other != canvas && other.isRootCanvas) other.enabled = false;
             var body = survivor ? survivor.GetComponent<Rigidbody>() : null;
@@ -84,6 +93,7 @@ namespace CargoSquad.UI
             previousCursorVisible = Cursor.visible; previousCursorLock = Cursor.lockState;
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
             canvas.gameObject.SetActive(true); group.alpha = 0; group.interactable = group.blocksRaycasts = true;
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(RestartButton.gameObject);
         }
         private void Update()
         {
@@ -131,6 +141,7 @@ namespace CargoSquad.UI
             details.lineSpacing = 14;
             buttonImage = Rect("RestartButton", content, new Vector2(360, 58), new Vector2(0, -218)).gameObject.AddComponent<Image>();
             RestartButton = buttonImage.gameObject.AddComponent<Button>(); RestartButton.targetGraphic = buttonImage;
+            buttonImage.gameObject.AddComponent<HologramButtonFocus>();
             buttonText = Text("RestartLabel", buttonImage.transform, "", new Vector2(350, 55), Vector2.zero, 21, new Color(.02f, .04f, .05f));
             RestartButton.onClick.AddListener(RestartMission);
             host.SetActive(false);

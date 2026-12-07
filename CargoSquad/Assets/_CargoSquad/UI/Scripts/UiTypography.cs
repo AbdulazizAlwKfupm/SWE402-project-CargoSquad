@@ -10,7 +10,7 @@ namespace CargoSquad.UI
             TextAlignmentOptions alignment = TextAlignmentOptions.Center)
         {
             var label = host.AddComponent<TextMeshProUGUI>();
-            label.font = Font; label.text = text; label.fontSize = size; label.color = color;
+            label.font = Font; label.spriteAsset=ControllerButtonSprites.Asset; label.text = text; label.fontSize = size; label.color = color;
             label.alignment = alignment; label.raycastTarget = false; label.extraPadding = true;
             label.textWrappingMode = TextWrappingModes.Normal;
             return label;

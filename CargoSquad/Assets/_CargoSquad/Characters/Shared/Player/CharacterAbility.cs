@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 
 namespace CargoSquad.Player
 {
-    public enum SurvivorKind { Heavy, Medic }
+    public enum SurvivorKind { Heavy, Medic, Scout, Navy }
 
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerController), typeof(PlayerStamina), typeof(Health))]
@@ -22,6 +22,17 @@ namespace CargoSquad.Player
         [Header("Medic / second wind")]
         [SerializeField, Min(0f)] private float medicCooldown = 12f;
 
+        [Header("Scout / cargo scan")]
+        [SerializeField,Min(0)] private float scoutCooldown=15f;
+        [SerializeField,Min(.1f)] private float scanDuration=5f;
+        [SerializeField,Min(1)] private float scanRadius=20f;
+        [Header("Navy / ammunition overdrive")]
+        [SerializeField,Min(0)] private float navyCooldown=15f;
+        [SerializeField,Min(.1f)] private float overdriveDuration=5f;
+        private float activeUntil;
+        public bool ScanActive=>Kind==SurvivorKind.Scout && Time.time<activeUntil && !health.IsDead && (!carrier || !carrier.CarriedCargo);
+        public bool UnlimitedAmmo=>Kind==SurvivorKind.Navy && Time.time<activeUntil && !health.IsDead && (!carrier || !carrier.CarriedCargo);
+        public float ScanRadius=>scanRadius;
         private Rigidbody body;
         private CapsuleCollider capsule;
         private PlayerStamina stamina;
@@ -38,7 +49,7 @@ namespace CargoSquad.Player
 
         public SurvivorKind Kind { get; private set; }
         public bool IsCharging => remaining > 0f;
-        public float CooldownDuration => Kind == SurvivorKind.Heavy ? chargeCooldown : medicCooldown;
+        public float CooldownDuration => Kind switch {SurvivorKind.Heavy=>chargeCooldown,SurvivorKind.Medic=>medicCooldown,SurvivorKind.Scout=>scoutCooldown,_=>navyCooldown};
         public float CooldownRemaining => Mathf.Max(0f, readyAt - Time.time);
         public float ChargeDistance => chargeDistance;
         public float ChargeSpeed => chargeSpeed;
@@ -54,7 +65,7 @@ namespace CargoSquad.Player
         public void Configure(SurvivorKind kind, SurvivorVisual activeVisual)
         {
             CancelCharge(); Kind = kind; visual = activeVisual;
-            selected = true; readyAt = 0f;
+            selected = true; readyAt = 0f;activeUntil=0;
             // Guard both event orderings: Start on pointer-up and a press still held when UI disappears.
             blockedThroughFrame = Time.frameCount + 1; waitForRelease = true;
         }
@@ -62,14 +73,14 @@ namespace CargoSquad.Player
         private void Update()
         {
             if (waitForRelease && Time.frameCount > blockedThroughFrame &&
-                (Mouse.current == null || !Mouse.current.leftButton.isPressed)) waitForRelease = false;
-            if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame) TryActivate();
-            if (health.IsDead || (carrier && carrier.CarriedCargo)) CancelCharge();
+                (Mouse.current == null || !Mouse.current.leftButton.isPressed) && (Gamepad.current==null || !Gamepad.current.leftShoulder.isPressed)) waitForRelease = false;
+            if ((Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame) || (Gamepad.current!=null && Gamepad.current.leftShoulder.wasPressedThisFrame)) TryActivate();
+            if (health.IsDead || (carrier && carrier.CarriedCargo)) {CancelCharge();activeUntil=0;}
         }
 
         public bool PointerOverUI()
         {
-            if (Mouse.current == null) return false;
+            if (PlayerInputContext.GamepadInUse || Mouse.current == null) return false;
             Vector2 position = Mouse.current.position.ReadValue();
             var legacyHud = FindFirstObjectByType<CargoSquad.UI.CargoMissionOverlay>();
             if (legacyHud && legacyHud.ContainsScreenPoint(position)) return true;
@@ -89,6 +100,12 @@ namespace CargoSquad.Player
             {
                 stamina.RestoreTo(100f);
                 readyAt = Time.time + medicCooldown;
+            }
+            else if(Kind==SurvivorKind.Scout || Kind==SurvivorKind.Navy)
+            {
+                activeUntil=Time.time+(Kind==SurvivorKind.Scout?scanDuration:overdriveDuration);
+                readyAt=Time.time+CooldownDuration;
+                if(Kind==SurvivorKind.Navy)GetComponent<CargoSquad.Combat.PlayerWeapon>().CancelReload();
             }
             else
             {

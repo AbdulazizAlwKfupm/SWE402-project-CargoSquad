@@ -1003,6 +1003,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PixelAcidSpitter
       objectReference: {fileID: 0}
+    - target: {fileID: 5422516558028691134, guid: 951767797a8446648b9059facdfe73f4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3663,6 +3667,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 497904799}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &507779916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 507779918}
+  - component: {fileID: 507779917}
+  m_Layer: 0
+  m_Name: Reserve Cache Relay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &507779917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507779916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a53404acabb281c47b9990e2626ffff5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Missions.SecretCargoPuzzle
+  generator: {fileID: 38698219}
+  reward: {fileID: 964147897}
+  mission: {fileID: 1427214474}
+  player: {fileID: 1171018294}
+  selection: {fileID: 765815202}
+  ground: {fileID: 2011454894}
+  interactionRange: 2.6
+  enemyFragmentChance: 0.5
+  carrierFallbackSeconds: 24
+--- !u!4 &507779918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507779916}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 964147902}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &514652540
 GameObject:
   m_ObjectHideFlags: 0
@@ -3824,6 +3882,10 @@ PrefabInstance:
     - target: {fileID: 4331579900177842358, guid: 97004e502da2dfa4d834479aea9255c5, type: 3}
       propertyPath: m_Name
       value: PixelArmoredCreature
+      objectReference: {fileID: 0}
+    - target: {fileID: 4331579900177842358, guid: 97004e502da2dfa4d834479aea9255c5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4114,6 +4176,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7131903585068178408, guid: ccc2334971d664d238a77e98d96e36de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4926789543328232446, guid: ccc2334971d664d238a77e98d96e36de, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: ccc2334971d664d238a77e98d96e36de, type: 3}
@@ -4913,6 +4978,10 @@ GameObject:
   m_Component:
   - component: {fileID: 765815203}
   - component: {fileID: 765815202}
+  - component: {fileID: 765815204}
+  - component: {fileID: 765815205}
+  - component: {fileID: 765815206}
+  - component: {fileID: 765815207}
   m_Layer: 0
   m_Name: CharacterDeployment
   m_TagString: Untagged
@@ -4939,6 +5008,8 @@ MonoBehaviour:
   medicDefinition: {fileID: 11400000, guid: a9d4df2d2fbc7644c87cd691858e4195, type: 2}
   gameplayOverlay: {fileID: 1509678290}
   useBaseSelection: 1
+  scout: {fileID: 1394328458}
+  navy: {fileID: 2131719014}
 --- !u!4 &765815203
 Transform:
   m_ObjectHideFlags: 0
@@ -4954,6 +5025,56 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &765815204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 765815201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96f36d4c0087b647ad4056443bca0c6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Bunker.BunkerSession
+  player: {fileID: 1171018294}
+  mission: {fileID: 1427214474}
+--- !u!114 &765815205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 765815201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e147c6f6dd458f4b82c2f51d697136c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.UI.GameplayPauseMenu
+--- !u!114 &765815206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 765815201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 459eb443abaf7eb4f8992d587294032b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.UI.FieldMissionHud
+--- !u!114 &765815207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 765815201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ec74a6bfbe0ad4b9f323614ffb3bb0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.UI.ObjectiveMiniMap
 --- !u!1 &777485010
 GameObject:
   m_ObjectHideFlags: 0
@@ -5414,7 +5535,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 845296894}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f4fd8eb32c2478aa99328adb338ecf3, type: 3}
   m_Name: 
@@ -5442,6 +5563,91 @@ Transform:
   - {fileID: 260900322}
   - {fileID: 1735444883}
   - {fileID: 144796449}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &851862614
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 851862616}
+  - component: {fileID: 851862615}
+  m_Layer: 0
+  m_Name: Round Enemy Spawning
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &851862615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851862614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dffdb2029ab9f3468b9a5ddc7acdade, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.AI.EnemySpawnDirector
+  ground: {fileID: 2011454894}
+  survivor: {fileID: 1171018293}
+  selection: {fileID: 765815202}
+  mission: {fileID: 1427214474}
+  gameplayCamera: {fileID: 1509678287}
+  enemies:
+  - name: Wolf
+    prefab: {fileID: 1775877854173494450, guid: 1ea82af492628f143b7103bdaf92459d, type: 3}
+    role: 0
+    weight: 3
+    maximumAlive: 4
+    clearanceRadius: 0.65
+    unlockAfterSeconds: 0
+  - name: Armored
+    prefab: {fileID: 1780352547272577753, guid: 8deb1e3f5a25b36488be6391ed2f7c53, type: 3}
+    role: 1
+    weight: 1
+    maximumAlive: 2
+    clearanceRadius: 1.05
+    unlockAfterSeconds: 0
+  - name: Spitter
+    prefab: {fileID: 7648916154011519554, guid: b295f139ba841f34dbc75fd144f27afb, type: 3}
+    role: 2
+    weight: 2
+    maximumAlive: 3
+    clearanceRadius: 0.7
+    unlockAfterSeconds: 0
+  spawnInterval: 9
+  firstSpawnDelay: 3
+  maximumAlive: 6
+  difficultyAliveCap: 12
+  difficultyPerMinute: 0.2
+  minimumPlayerDistance: 13
+  maximumPlayerDistance: 26
+  bunkerSafeRadius: 7
+  bunkerExclusion:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  avoidCameraView: 1
+  placementAttempts: 90
+  corpseLifetime: 6
+--- !u!4 &851862616
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851862614}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &858606080
@@ -5811,6 +6017,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 921410677586207035, guid: fff79c43183554937924cdca577a5769, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2761859082673692118, guid: fff79c43183554937924cdca577a5769, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: fff79c43183554937924cdca577a5769, type: 3}
@@ -6203,6 +6412,148 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &964147896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 964147902}
+  - component: {fileID: 964147901}
+  - component: {fileID: 964147900}
+  - component: {fileID: 964147899}
+  - component: {fileID: 964147897}
+  - component: {fileID: 964147898}
+  m_Layer: 0
+  m_Name: Sealed Reserve Cache
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &964147897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964147896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b4607ebaa9f44b47940ddb38a8ff08f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CargoSquad.Cargo.CargoItem
+  resourceCategory: 2
+  rewardId: sealed-reserve-cache
+  resourceAmount: 48
+--- !u!114 &964147898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964147896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b57d4175e5fb18045b03a6ac5b003e11, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Cargo.CargoCondition
+  definition: {fileID: 11400000, guid: ddf44f616292d864f9785e3aeb989b13, type: 2}
+--- !u!23 &964147899
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964147896}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3e61a5b6445fa144db28480eec04d20c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &964147900
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964147896}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &964147901
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964147896}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &964147902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964147896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.225, z: 13.4}
+  m_LocalScale: {x: 0.6, y: 0.45, z: 0.45}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 507779918}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &979478201
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7297,6 +7648,9 @@ GameObject:
   - component: {fileID: 1171018302}
   - component: {fileID: 1171018303}
   - component: {fileID: 1171018304}
+  - component: {fileID: 1171018306}
+  - component: {fileID: 1171018305}
+  - component: {fileID: 1171018307}
   m_Layer: 0
   m_Name: PlayerPlaceholder
   m_TagString: Untagged
@@ -7401,6 +7755,8 @@ Transform:
   - {fileID: 418118864}
   - {fileID: 1453597208}
   - {fileID: 1209038802}
+  - {fileID: 1394328459}
+  - {fileID: 2131719015}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1171018294
@@ -7459,7 +7815,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CargoSquad.Cargo.CargoInteractor
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   cargo: {fileID: 1481170974}
-  additionalCargo: []
+  additionalCargo:
+  - {fileID: 964147897}
   slipNoiseRadius: 8
   ground: {fileID: 2011454894}
   interactionRange: 2
@@ -7511,6 +7868,11 @@ MonoBehaviour:
   chargeDamage: 35
   chargeCooldown: 4
   medicCooldown: 12
+  scoutCooldown: 15
+  scanDuration: 5
+  scanRadius: 20
+  navyCooldown: 15
+  overdriveDuration: 5
 --- !u!114 &1171018300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7538,6 +7900,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Combat.PlayerWeapon
   heavyWeapon: {fileID: 11400000, guid: 7f18fdde083deed46aaf81957086c825, type: 2}
   medicWeapon: {fileID: 11400000, guid: 1db6df6bea1890040ab25a00ebc6a278, type: 2}
+  scoutWeapon: {fileID: 11400000, guid: 0f71f803f7b4230409444810c4dac552, type: 2}
+  navyWeapon: {fileID: 11400000, guid: 57f31d21db4657845a2fe83e117a6e95, type: 2}
   conePrefab: {fileID: 4824554347179251215, guid: 60f41dfd8c09d3d4d8dede14da5537da, type: 3}
   feedbackMaterial: {fileID: 2100000, guid: a1d5d2be84d0b5d40a85d052f929015b, type: 2}
   hitMask:
@@ -7602,6 +7966,42 @@ MonoBehaviour:
   dropParticleSize: 0.9
   dropOpacity: 0.9
   dropLifetime: 0.43
+--- !u!114 &1171018305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171018289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b63a2d3fc502e429b0a20f31a566e0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Player.SurvivorInventory
+--- !u!114 &1171018306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171018289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16629477a9c0be743bc9c8f4e70543ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Player.SurvivorArmor
+--- !u!114 &1171018307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171018289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4762d63d9bf1dfa478d8d4c7be58c156, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.UI.CargoScannerDisplay
 --- !u!1 &1175756203
 GameObject:
   m_ObjectHideFlags: 0
@@ -9309,6 +9709,83 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca5b6eeea2f6f4de687f1cd0553fa5ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.EnvironmentModule
+--- !u!1001 &1394328457
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1171018293}
+    m_Modifications:
+    - target: {fileID: 4418696575297335394, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_Name
+      value: Scout_Gameplay
+      objectReference: {fileID: 0}
+    - target: {fileID: 4418696575297335394, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+--- !u!114 &1394328458 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5488001312370180845, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+  m_PrefabInstance: {fileID: 1394328457}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b593c1019f09f664aa159dcdcafd7a0c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.SurvivorVisual
+--- !u!4 &1394328459 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5731183211017445453, guid: 2ff1f232996d09046afd23dbfd0c8353, type: 3}
+  m_PrefabInstance: {fileID: 1394328457}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1406926896
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9736,6 +10213,56 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca5b6eeea2f6f4de687f1cd0553fa5ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.EnvironmentModule
+--- !u!1 &1447628548
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1447628550}
+  - component: {fileID: 1447628549}
+  m_Layer: 0
+  m_Name: Field Supplies
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1447628549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447628548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bda92a732a104042b10f9148f91cb21, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Player.FieldSupplySpawner
+  ground: {fileID: 2011454894}
+  player: {fileID: 1171018294}
+  selection: {fileID: 765815202}
+  mission: {fileID: 1427214474}
+  maximumPerKind: 2
+  respawnSeconds: 25
+--- !u!4 &1447628550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447628548}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1453597207
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9973,6 +10500,7 @@ GameObject:
   - component: {fileID: 1481170970}
   - component: {fileID: 1481170974}
   - component: {fileID: 1481170975}
+  - component: {fileID: 1481170976}
   m_Layer: 0
   m_Name: CargoPlaceholder
   m_TagString: Untagged
@@ -10086,6 +10614,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CargoSquad.Cargo.CargoItem
   resourceCategory: 0
+  rewardId: mission-cargo
+  resourceAmount: 0
 --- !u!114 &1481170975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10099,6 +10629,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Cargo.CargoCondition
   definition: {fileID: 11400000, guid: 3da9269de1da2be4782e4042f951879a, type: 2}
+--- !u!114 &1481170976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481170969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82964c48431527e43947764a11698b08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Bunker.RoundCargoResources
+  generator: {fileID: 38698219}
 --- !u!1 &1509678285
 GameObject:
   m_ObjectHideFlags: 0
@@ -12463,6 +13006,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 921410677586207035, guid: fff79c43183554937924cdca577a5769, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2761859082673692118, guid: fff79c43183554937924cdca577a5769, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: fff79c43183554937924cdca577a5769, type: 3}
 --- !u!4 &1835621599 stripped
 Transform:
@@ -13638,6 +14184,83 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2111651217}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &2131719013
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1171018293}
+    m_Modifications:
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7810423577219549941, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_Name
+      value: NavySoldier_Gameplay
+      objectReference: {fileID: 0}
+    - target: {fileID: 7810423577219549941, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+--- !u!114 &2131719014 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1336120576738461623, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+  m_PrefabInstance: {fileID: 2131719013}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b593c1019f09f664aa159dcdcafd7a0c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.SurvivorVisual
+--- !u!4 &2131719015 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2215541222598269658, guid: 4d7fcb7f3b68c6f47ace9ff879df99b5, type: 3}
+  m_PrefabInstance: {fileID: 2131719013}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2135089976
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13805,3 +14428,6 @@ SceneRoots:
   - {fileID: 1717797107}
   - {fileID: 38698217}
   - {fileID: 858606082}
+  - {fileID: 851862616}
+  - {fileID: 507779918}
+  - {fileID: 1447628550}
