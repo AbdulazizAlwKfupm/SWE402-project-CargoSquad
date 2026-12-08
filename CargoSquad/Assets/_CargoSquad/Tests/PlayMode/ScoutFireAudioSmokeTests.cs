@@ -62,7 +62,7 @@ namespace CargoSquad.Tests
                 Assert.AreEqual(.1f, definition.burstInterval, 1e-4f, "burst interval unchanged");
                 Assert.AreEqual(4.5f, weapon.EffectiveRange, 1e-4f, "range unchanged");
                 Assert.AreEqual(20f, weapon.EffectiveConeAngle, 1e-4f, "cone unchanged");
-                Assert.AreEqual(8, definition.magazineCapacity, "magazine unchanged");
+                Assert.AreEqual(16, definition.magazineCapacity, "magazine unchanged");
                 Assert.AreEqual(1.3f, definition.reloadDuration, 1e-4f, "reload unchanged");
                 Assert.Greater(definition.burstFireClip.length, .3f, "clip spans the burst");
 
@@ -114,7 +114,7 @@ namespace CargoSquad.Tests
                 // Reload audio unchanged.
                 Keys(Key.R); yield return null; Keys();
                 yield return Frames(definition.reloadDuration + .3f);
-                Assert.AreEqual(8, weapon.Magazine, "reloaded");
+                Assert.AreEqual(16, weapon.Magazine, "reloaded");
                 Assert.GreaterOrEqual(reloadCues, 1, "reload cue plays");
                 Assert.AreSame(definition.reloadClip, reloadCue, "reload clip unchanged");
                 Assert.AreEqual(emptyCues, weapon.FireCuesPlayed, "reload makes no firing sound");

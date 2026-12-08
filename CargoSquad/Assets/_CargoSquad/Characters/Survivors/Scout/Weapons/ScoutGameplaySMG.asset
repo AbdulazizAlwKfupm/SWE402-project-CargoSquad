@@ -21,7 +21,7 @@ MonoBehaviour:
   automatic: 0
   burstCount: 3
   burstInterval: 0.1
-  magazineCapacity: 8
+  magazineCapacity: 16
   reserveAmmunition: 32
   reloadDuration: 1.3
   pelletCount: 1

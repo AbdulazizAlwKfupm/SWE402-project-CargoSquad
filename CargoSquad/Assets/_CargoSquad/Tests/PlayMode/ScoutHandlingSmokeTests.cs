@@ -63,7 +63,7 @@ namespace CargoSquad.Tests
                 var camera = Camera.main;
                 Assert.AreEqual(SurvivorKind.Scout, ability.Kind);
                 Assert.AreEqual(3, weapon.Definition.burstCount, "burst unchanged");
-                Assert.AreEqual(8, weapon.Definition.magazineCapacity, "magazine unchanged");
+                Assert.AreEqual(16, weapon.Definition.magazineCapacity, "magazine unchanged");
                 Assert.AreEqual(1.3f, weapon.Definition.reloadDuration, 1e-4f, "reload duration unchanged");
                 Transform Field(string name) =>
                     (Transform)typeof(ScoutReconVisual).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(rig);
@@ -133,8 +133,8 @@ namespace CargoSquad.Tests
                 Assert.IsFalse(weapon.Reloading);
                 Assert.AreEqual(gestures + 1, rig.ReloadGestures, "one reload gesture");
                 Assert.AreEqual(1, ammoChanges, "ammo updated once");
-                Assert.AreEqual(8, weapon.Magazine);
-                Assert.AreEqual(reserve - (8 - magazine), weapon.Reserve);
+                Assert.AreEqual(16, weapon.Magazine);
+                Assert.AreEqual(reserve - (16 - magazine), weapon.Reserve);
                 Assert.Greater(support, .1f, "support hand changes the magazine");
                 Assert.IsFalse(rig.ReloadGestureActive);
                 Hands("after reload");
