@@ -580,7 +580,9 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.AI.ArmoredCreatureAI
   animator: {fileID: 4609611329193269500}
-  detectionRange: 6.3
+  detectionRange: 5.5
+  loseTargetDistance: 9
+  lastKnownMemory: 1.5
   guardSpeed: 1.02
   pursuitSpeed: 2.04
   reach: 2.1

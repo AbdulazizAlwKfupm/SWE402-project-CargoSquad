@@ -17,6 +17,14 @@ namespace CargoSquad.AI
         [SerializeField] private float chaseSpeed = 4.5f;
         [SerializeField] private float detectionRange = 8f;
         [SerializeField] private float hearingMultiplier = 1f;
+        [Tooltip("Movement speed while investigating a heard gunshot (between patrol and chase).")]
+        [SerializeField, Min(.1f)] private float investigateSpeed = 3f;
+        [Tooltip("Noises this close to the point already being investigated continue that investigation instead of restarting it.")]
+        [SerializeField, Min(0f)] private float noiseCoalesceRadius = 2f;
+        private bool investigatingNoise;
+        /// <summary>Gunshot investigations actually started (coalesced duplicates are not counted).</summary>
+        public int NoiseInvestigationsStarted { get; private set; }
+        public bool InvestigatingNoise => State == WolfState.Investigate && investigatingNoise;
         [SerializeField] private float loseTargetAfter = 2.5f;
         [SerializeField] private float maximumChaseRange = 15f;
         [SerializeField] private float searchDuration = 3f;
@@ -76,16 +84,34 @@ namespace CargoSquad.AI
         private float nextRepath;
         private bool biteApplied;
         private string animationName;
-        private readonly RaycastHit[] sightHits = new RaycastHit[32];
+        private NavMeshPath navPath;
+        private readonly StuckWatch stuck = new StuckWatch();
+        private Vector3 searchCenter;
+        private bool goalUnreachable, searchHere;
+        private int stuckStrikes;
+        /// <summary>Navigation diagnostics: goals that were partial/unreachable, and stuck recoveries performed.</summary>
+        public int UnreachableGoals { get; private set; }
+        public int NavigationRecoveries { get; private set; }
+        /// <summary>True only when the current movement goal is fully reachable (a partial path never counts as arrival).</summary>
+        public bool GoalReachable => !goalUnreachable;
+        public Vector3 SearchCenter => searchCenter;
+        /// <summary>Set when an investigation ends: true only if the agent really reached the investigated point.</summary>
+        public bool ReachedInvestigationPoint { get; private set; }
 
         public void ConfigurePatrol(Transform[] points) => patrolPoints = points ?? new Transform[0];
 
-        public void AlertFromSpawn()
+        private bool approachPending, started;
+        /// <summary>Spawned wolves walk once to a fixed, approximate encounter area (an ordinary Investigate).
+        /// The survivor is not treated as detected: sight (8 m) or gunshot hearing must still find them.</summary>
+        public void ApproachEncounterArea(Vector3 area)
         {
-            if (!player || !health || health.IsDead || !agent || !agent.isOnNavMesh ||
-                State == WolfState.Attack || State == WolfState.Chase || State == WolfState.Stunned) return;
-            lastKnown = player.transform.position;
-            Enter(WolfState.Investigate);
+            if (!health || health.IsDead) return;
+            lastKnown = area;
+            investigatingNoise = false; // The spawn approach is not a gunshot investigation.
+            home = area; // After searching it stays around the encounter area instead of walking back to its spawn.
+            if (State == WolfState.Attack || State == WolfState.Chase || State == WolfState.Stunned) return;
+            if (started && agent && agent.isOnNavMesh) Enter(WolfState.Investigate);
+            else approachPending = true; // Applied in Start, which otherwise begins a patrol.
         }
 
         private void Awake()
@@ -93,6 +119,7 @@ namespace CargoSquad.AI
             if (!GetComponent<CargoSquad.UI.WolfHealthIndicator>()) gameObject.AddComponent<CargoSquad.UI.WolfHealthIndicator>();
             EnemyAudio.Ensure(this);
             agent = GetComponent<NavMeshAgent>();
+            navPath = new NavMeshPath();
             health = GetComponent<Health>();
             home = transform.position;
             player = FindFirstObjectByType<PlayerController>();
@@ -119,7 +146,9 @@ namespace CargoSquad.AI
                 enabled = false;
                 return;
             }
+            started = true;
             if (health.IsDead) Die();
+            else if (approachPending) { approachPending = false; Enter(WolfState.Investigate); }
             else Enter(WolfState.Patrol);
         }
 
@@ -135,8 +164,15 @@ namespace CargoSquad.AI
             if (!isActiveAndEnabled || health.IsDead || Time.timeScale <= 0f ||
                 State == WolfState.Chase || State == WolfState.Attack ||
                 Vector3.Distance(transform.position, noise.Position) > noise.Radius * hearingMultiplier) return;
-            lastKnown = noise.Position;
+            // Investigate where the noise happened (snapped to reachable ground); never the survivor's later position.
+            Vector3 heard = NavMesh.SamplePosition(noise.Position, out var ground, 2f, agent.areaMask) ? ground.position : noise.Position;
+            // Coalesce near-identical noises (e.g. Scout's three-round burst): the same investigation simply continues.
+            if (State == WolfState.Investigate && investigatingNoise &&
+                Vector3.Distance(heard, lastKnown) <= noiseCoalesceRadius) return;
+            lastKnown = heard;
             if (State == WolfState.Stunned) return;
+            investigatingNoise = true;
+            NoiseInvestigationsStarted++;
             Enter(WolfState.Investigate);
         }
 
@@ -171,7 +207,15 @@ namespace CargoSquad.AI
                     }
                     break;
                 case WolfState.Investigate:
-                    if (Arrived() || Time.time >= stateUntil) Enter(WolfState.Search);
+                    if (Arrived() || Time.time >= stateUntil)
+                    {
+                        // Only a complete path that ended at the point counts as reaching it. Otherwise search
+                        // around the closest reachable spot it got to.
+                        ReachedInvestigationPoint = !goalUnreachable && Arrived() &&
+                            Vector3.ProjectOnPlane(lastKnown - transform.position, Vector3.up).magnitude <= 1f;
+                        searchHere = !ReachedInvestigationPoint;
+                        Enter(WolfState.Search);
+                    }
                     break;
                 case WolfState.Chase:
                     if (!targetHealth || targetHealth.IsDead ||
@@ -207,12 +251,34 @@ namespace CargoSquad.AI
                     break;
                 case WolfState.Search:
                     if (Time.time >= stateUntil) Enter(WolfState.Return);
-                    else if (Arrived())
+                    else if (Arrived() && Time.time >= nextRepath)
                     {
+                        // Throttled, so an unplannable search point is never re-requested every frame.
+                        nextRepath = Time.time + .5f;
                         Vector2 offset = Random.insideUnitCircle * 1.5f;
-                        Move(lastKnown + new Vector3(offset.x, 0, offset.y), patrolSpeed);
+                        Move(searchCenter + new Vector3(offset.x, 0, offset.y), patrolSpeed);
                     }
                     break;
+            }
+            Unstick();
+        }
+
+        /// <summary>Stuck detection while the wolf expects to travel: re-plan once, then fall back to the
+        /// natural next state. Attacks, idles, stuns and arrivals are never treated as stuck.</summary>
+        private void Unstick()
+        {
+            bool moving = State is WolfState.Patrol or WolfState.Return or WolfState.Investigate or WolfState.Search or WolfState.Chase &&
+                !agent.isStopped && agent.hasPath && !agent.pathPending &&
+                agent.remainingDistance > agent.stoppingDistance + .4f;
+            if (!stuck.Check(agent, moving)) return;
+            NavigationRecoveries++;
+            if (++stuckStrikes == 1) { Move(agent.destination, agent.speed); return; }
+            switch (State)
+            {
+                case WolfState.Investigate: searchHere = true; Enter(WolfState.Search); break;
+                case WolfState.Search: Enter(WolfState.Return); break;
+                case WolfState.Chase: Enter(WolfState.Search); break;
+                default: Enter(WolfState.Idle); break;
             }
         }
 
@@ -221,23 +287,15 @@ namespace CargoSquad.AI
             if (!player || !player.enabled || !targetHealth || targetHealth.IsDead ||
                 Vector3.Distance(transform.position, player.transform.position) > detectionRange) return false;
             Vector3 eye = transform.position + Vector3.up * 0.8f;
-            Vector3 point = player.transform.position;
-            Vector3 direction = point - eye;
-            int count = Physics.RaycastNonAlloc(eye, direction.normalized, sightHits, direction.magnitude,
-                ~0, QueryTriggerInteraction.Ignore);
-            if (count == sightHits.Length) return false;
-            for (int i = 0; i < count; i++)
-            {
-                var hit = sightHits[i];
-                if (hit.collider.transform.IsChildOf(transform) || hit.collider.transform.IsChildOf(player.transform)) continue;
-                return false;
-            }
-            return true;
+            // Walls and props block sight; its own body, the survivor and other living monsters do not.
+            return MonsterNavigation.Clear(eye, player.transform.position, transform, player.transform, monstersBlock: false);
         }
 
         private void Enter(WolfState state)
         {
             State = state;
+            stuckStrikes = 0;
+            stuck.Reset();
             switch (state)
             {
                 case WolfState.Idle:
@@ -253,8 +311,11 @@ namespace CargoSquad.AI
                     Animate("Walk");
                     break;
                 case WolfState.Investigate:
-                    Move(lastKnown, patrolSpeed);
-                    stateUntil = Time.time + 10f;
+                    // Gunshots are investigated with purpose; the spawn approach keeps the patrol pace.
+                    float pace = investigatingNoise ? investigateSpeed : patrolSpeed;
+                    Move(lastKnown, pace);
+                    // Long enough to reach a distant spawn-area or gunshot point (spawns are up to 26 m away).
+                    stateUntil = Time.time + Mathf.Max(10f, Vector3.Distance(transform.position, lastKnown) / Mathf.Max(.1f, pace) * 1.5f + 2f);
                     Animate("Walk");
                     break;
                 case WolfState.Chase:
@@ -269,7 +330,10 @@ namespace CargoSquad.AI
                     Animate("Bite", true);
                     break;
                 case WolfState.Search:
-                    Move(lastKnown, patrolSpeed);
+                    // Search where it actually got to when the investigated point was out of reach.
+                    searchCenter = searchHere ? transform.position : lastKnown;
+                    searchHere = false;
+                    Move(searchCenter, patrolSpeed);
                     stateUntil = Time.time + searchDuration;
                     Animate("Walk");
                     break;
@@ -281,7 +345,13 @@ namespace CargoSquad.AI
             agent.isStopped = false;
             agent.speed = speed;
             agent.stoppingDistance = State == WolfState.Chase ? attackRange * 0.8f : 0.2f;
-            if (NavMesh.SamplePosition(point, out var hit, 2f, agent.areaMask)) agent.SetDestination(hit.position);
+            // Complete paths are walked as before; a partial path walks to the closest reachable point and is flagged
+            // as unreachable; an invalid path leaves the wolf where it is (arrival then ends the state normally).
+            bool ok = MonsterNavigation.TrySetPath(agent, point, navPath, out _, out bool partial);
+            if (!ok) agent.ResetPath();
+            bool unreachable = !ok || partial;
+            if (unreachable && State != WolfState.Chase) UnreachableGoals++;
+            goalUnreachable = unreachable;
         }
 
         private bool Arrived() => !agent.pathPending && (!agent.hasPath || agent.remainingDistance <= 0.25f);

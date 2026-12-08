@@ -12,7 +12,12 @@ namespace CargoSquad.AI
     {
         [SerializeField] private Animator animator;
         [Header("Guard and pursuit")]
-        [SerializeField, Min(.1f)] private float detectionRange = 9f;
+        [Tooltip("Initial detection: a living survivor must be this close with clear line of sight.")]
+        [SerializeField, Min(.1f)] private float detectionRange = 5.5f;
+        [Tooltip("Once engaged, pursuit continues until the survivor is farther than this (never below detection range).")]
+        [SerializeField, Min(.1f)] private float loseTargetDistance = 9f;
+        [Tooltip("After line of sight is lost, head for the last seen position for this long, then return to guard.")]
+        [SerializeField, Min(0f)] private float lastKnownMemory = 1.5f;
         [SerializeField, Min(.1f)] private float guardSpeed = 1.2f;
         [SerializeField, Min(.1f)] private float pursuitSpeed = 2.4f;
         [Header("Melee")]
@@ -39,12 +44,19 @@ namespace CargoSquad.AI
         };
         private float attackStarted, swipeLength = 1.4f, smashLength = 1.8f;
 
-        [System.NonSerialized] public bool SpawnEncounter;
+        /// <summary>Spawned creatures walk at guard speed to a fixed, approximate encounter area and guard it there.
+        /// Pursuit still requires normal detection (range and line of sight).</summary>
+        public void ApproachEncounterArea(Vector3 area) => guardPoint = area;
         private NavMeshAgent agent;
         private Health health;
         private PlayerController player;
         private Health survivor;
-        private Vector3 guardPoint;
+        private Vector3 guardPoint, lastSeen;
+        private bool engaged;
+        private float lastSeenTime;
+        /// <summary>True while pursuing a legitimately detected survivor (including the short last-known memory).</summary>
+        public bool Engaged => engaged;
+        public Vector3 LastKnownPosition => lastSeen;
         private bool nextIsSmash, contactSpent, started;
         private float nextAttack, recoverAt, immuneUntil, nextPath, previousHealth;
         public ArmoredState State { get; private set; }
@@ -77,6 +89,7 @@ namespace CargoSquad.AI
         private void Awake()
         {
             agent = GetComponent<NavMeshAgent>();
+            navPath = new NavMeshPath();
             health = GetComponent<Health>();
             guardPoint = transform.position;
             EnemyAudio.Ensure(this);
@@ -114,6 +127,8 @@ namespace CargoSquad.AI
 
         private void StopMoving()
         {
+            planned = false; // any later movement plans afresh
+            watch.Reset();
             if (!agent.enabled || !agent.isOnNavMesh) return;
             agent.isStopped = true;
             agent.ResetPath();
@@ -173,6 +188,7 @@ namespace CargoSquad.AI
                 duration <= 0 || Time.time < immuneUntil) return false;
             StopMoving();
             contactSpent = true;
+            engaged = false; // after recovery the target is reassessed by the normal detection rules
             recoverAt = Time.time + duration;
             immuneUntil = recoverAt + stunRecoveryImmunity;
             nextAttack = Mathf.Max(nextAttack, recoverAt + attackRecovery);
@@ -187,9 +203,19 @@ namespace CargoSquad.AI
         {
             if (!player || !player.isActiveAndEnabled || !survivor || survivor.IsDead) return false;
             Vector3 eye = transform.position + Vector3.up * 1.35f;
-            return !Physics.Linecast(eye, player.transform.position, out var hit, ~0, QueryTriggerInteraction.Ignore)
-                || hit.transform.IsChildOf(player.transform);
+            // Walls and props block; its own body, the survivor and other living monsters do not.
+            return MonsterNavigation.Clear(eye, player.transform.position, transform, player.transform, monstersBlock: false);
         }
+
+        private NavMeshPath navPath;
+        private readonly StuckWatch watch = new StuckWatch();
+        private Vector3 plannedGoal;
+        private bool planned, plannedPartial;
+        private float guardRetryAt;
+        private int stuckStrikes;
+        /// <summary>Navigation diagnostics: partial/unreachable goals met, and stuck recoveries performed.</summary>
+        public int UnreachableGoals { get; private set; }
+        public int NavigationRecoveries { get; private set; }
 
         private void Update()
         {
@@ -223,10 +249,23 @@ namespace CargoSquad.AI
                 if (clock < 1f) return;
                 if (Attacking) nextAttack = Time.time + attackRecovery;
             }
-            Vector3 target = player ? player.transform.position : guardPoint;
+            bool sees = SeesSurvivor();
+            float live = sees ? Vector3.ProjectOnPlane(player.transform.position - transform.position, Vector3.up).magnitude
+                : float.MaxValue;
+            if (!engaged && live <= detectionRange) engaged = true;
+            if (engaged)
+            {
+                if (sees) { lastSeen = player.transform.position; lastSeenTime = Time.time; }
+                // Disengage beyond the lose-target distance, when the hidden survivor's memory expires, or on death.
+                if (!survivor || survivor.IsDead || (sees && live > Mathf.Max(loseTargetDistance, detectionRange)) ||
+                    (!sees && Time.time - lastSeenTime > lastKnownMemory))
+                    engaged = false;
+            }
+            bool pursuing = engaged;
+            // Visible: chase the live position. Hidden: only the position it last legitimately saw.
+            Vector3 target = pursuing ? (sees ? player.transform.position : lastSeen) : guardPoint;
             Vector3 toTarget = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
-            bool pursuing = SpawnEncounter && player && survivor && !survivor.IsDead || toTarget.sqrMagnitude <= detectionRange * detectionRange && SeesSurvivor();
-            if (pursuing && toTarget.magnitude <= reach * .91f)
+            if (pursuing && sees && toTarget.magnitude <= reach * .91f)
             {
                 StopMoving();
                 if (toTarget.sqrMagnitude > .001f)
@@ -242,18 +281,52 @@ namespace CargoSquad.AI
                 return;
             }
             Vector3 destination = pursuing ? target : guardPoint;
-            if (!pursuing && Vector3.ProjectOnPlane(destination - transform.position, Vector3.up).magnitude < .35f)
+            bool guardDone = !pursuing && (Vector3.ProjectOnPlane(destination - transform.position, Vector3.up).magnitude < .35f ||
+                // The guard point is out of reach: the end of the partial path is as close as it can get.
+                (plannedPartial && planned && MonsterNavigation.AtPathEnd(agent, .5f)) || Time.time < guardRetryAt);
+            if (!pursuing && plannedPartial && planned && MonsterNavigation.AtPathEnd(agent, .5f)) guardRetryAt = Time.time + 3f; // as close as it gets: re-check later, not every frame
+            if (guardDone)
             {
                 if (!agent.isStopped) StopMoving();
+                planned = false;
+                watch.Reset();
                 Play(ArmoredState.Idle);
                 return;
             }
             agent.isStopped = false;
             agent.speed = pursuing ? pursuitSpeed : guardSpeed;
-            if (!agent.hasPath || Time.time >= nextPath)
+            // Plan only when needed: no path yet, the goal moved, or (while chasing a visible survivor) on the usual cadence.
+            bool goalMoved = !planned || (destination - plannedGoal).sqrMagnitude > .25f;
+            if (goalMoved || (pursuing && sees && Time.time >= nextPath))
             {
-                agent.SetDestination(destination);
                 nextPath = Time.time + .18f;
+                planned = true; plannedGoal = destination;
+                if (!MonsterNavigation.TrySetPath(agent, destination, navPath, out _, out plannedPartial))
+                {
+                    UnreachableGoals++;
+                    StopMoving(); planned = false;
+                    // Unreachable: a hidden survivor's memory is dropped at once; an unreachable guard point is retried later.
+                    if (pursuing && !sees) engaged = false;
+                    else if (!pursuing) guardRetryAt = Time.time + 3f;
+                    Play(ArmoredState.Idle);
+                    return;
+                }
+                if (plannedPartial) UnreachableGoals++;
+            }
+            if (pursuing && !sees && plannedPartial && MonsterNavigation.AtPathEnd(agent, .5f)) engaged = false; // as close as it can get
+            // Stuck while travelling: re-plan once, then give up on a hidden target / pause guarding and retry later.
+            bool travelling = !agent.isStopped && agent.hasPath && !agent.pathPending && agent.remainingDistance > Mathf.Max(.5f, agent.stoppingDistance);
+            if (watch.Check(agent, travelling))
+            {
+                NavigationRecoveries++;
+                if (++stuckStrikes == 1) planned = false;
+                else
+                {
+                    stuckStrikes = 0;
+                    if (pursuing && !sees) engaged = false;
+                    else if (!pursuing) guardRetryAt = Time.time + 3f;
+                    StopMoving(); planned = false;
+                }
             }
             Play(pursuing ? ArmoredState.Charge : ArmoredState.Walk);
         }

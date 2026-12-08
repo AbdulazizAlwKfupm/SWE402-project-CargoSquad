@@ -118,7 +118,8 @@ namespace CargoSquad.AI
             else if (recoilPending) next = Hurt;
             else if (playing == Hurt && (animator.IsInTransition(0) ||
                 animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)) return;
-            else if (wolf.State == WolfState.Chase) next = running ? Run : walking ? Walk : Idle;
+            // Gunshot investigation moves at ~3 m/s, so it uses the same speed-based run/walk choice as a chase.
+            else if (wolf.State is WolfState.Chase or WolfState.Investigate) next = running ? Run : walking ? Walk : Idle;
             else next = walking ? Walk : Idle;
 
             if (!health.IsDead)

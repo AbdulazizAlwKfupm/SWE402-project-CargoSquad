@@ -1539,6 +1539,14 @@ MonoBehaviour:
   preferredNear: 4
   preferredFar: 7
   moveSpeed: 3.1
+  retreatTrigger: 4
+  safeDistance: 5.5
+  retreatDistance: 3.5
+  retreatCooldown: 0.6
+  supportRadius: 12
+  supportInterval: 0.5
+  lastSeenSearch: 3
+  allySpacing: 2.5
   projectileSpeed: 7
   spitDamage: 14
   spitCooldown: 1.75

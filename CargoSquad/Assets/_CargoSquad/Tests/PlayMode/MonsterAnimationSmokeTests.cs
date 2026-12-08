@@ -199,6 +199,15 @@ namespace CargoSquad.Tests
                 Assert.AreEqual(armored.SmashImpactPose, smashPose, 1.5f / 54f, "fists on the ground at impact");
 
                 // Stun.
+                // Setup (AI Task 0): spawns no longer home on the survivor, so stand the survivor inside the creature's reach
+                // and let it settle between attacks. The stun then lands on a standing creature, as before Task 0.
+                {
+                    Vector3 c = Vector3.ProjectOnPlane(armoredGo.transform.position, Vector3.up);
+                    Vector3 away = Vector3.ProjectOnPlane(actor.transform.position, Vector3.up) - c;
+                    Place(c + (away.sqrMagnitude > .01f ? away.normalized : armoredGo.transform.forward) * 1.7f + Vector3.up);
+                    float settle = Time.time + 4f;
+                    while (Time.time < settle && !(armored.State == ArmoredState.Idle && aAgent.velocity.magnitude < .05f)) { Heal(); yield return null; }
+                }
                 float aStun = -1f;
                 yield return Stun(armoredGo, () => armored.State == ArmoredState.Stunned, t => aStun = t);
                 yield return CheckStun("Armored", armoredGo, aView, aAnimator, () => armored.State == ArmoredState.Stunned, aFeet, aStun, "Armored_Stun_Recovery");
@@ -238,7 +247,9 @@ namespace CargoSquad.Tests
                 var glob = Private<AcidGlob>(spitter, "projectile");
                 Assert.AreEqual(8f, Private<float>(glob, "cargoAcidDamage"), 1e-4f, "cargo acid damage unchanged");
 
-                Assert.IsTrue(sAgent.Warp(new Vector3(0f, 0f, 9f)), "spitter warp");
+                // Setup (AI Task 0): no forced pursuit any more. Start inside its 13 m detection range (12 m, same open line)
+                // so it legitimately sees the survivor and runs in to its 7 m firing distance.
+                Assert.IsTrue(sAgent.Warp(new Vector3(0f, 0f, 5f)), "spitter warp");
                 int run = Animator.StringToHash("Base Layer.Run"), sWalk = Animator.StringToHash("Base Layer.Walk");
                 int launches = 0, globsAtLaunch = 0; float launchPose = -1f; Vector3 mouthAtLaunch = default;
                 int before = Object.FindObjectsByType<AcidGlob>(FindObjectsSortMode.None).Length;

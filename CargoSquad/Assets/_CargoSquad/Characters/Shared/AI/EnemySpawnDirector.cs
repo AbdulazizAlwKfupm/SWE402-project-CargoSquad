@@ -43,6 +43,9 @@ namespace CargoSquad.AI
         [SerializeField, Min(0)] private float bunkerSafeRadius = 7f;
         [SerializeField] private Bounds bunkerExclusion;
         [SerializeField] private bool avoidCameraView = true;
+        [Tooltip("Each spawn walks once toward a fixed point this far (at most) from where the survivor stood at spawn time. " +
+                 "It is never updated; the monster must then detect the survivor with its own senses.")]
+        [SerializeField, Min(0)] private float encounterAreaScatter = 4f;
         [SerializeField, Range(10,200)] private int placementAttempts = 90;
         [SerializeField, Min(0)] private float corpseLifetime = 6f;
         private sealed class Spawned { public Health health; public int entry; public float diedAt = -1; }
@@ -50,10 +53,12 @@ namespace CargoSquad.AI
         public event Action<Health> EnemySpawned;
         private Vector3 bunkerCenter;
         private bool started, ended;
-        private float nextSpawn, roundStart, nextAlert;
+        private float nextSpawn, roundStart;
         public int AliveCount { get { int n=0; foreach(var s in owned) if(s.health && !s.health.IsDead) n++; return n; } }
         public bool RoundEnded => ended;
         public GameObject[] ActiveEnemies { get { var list=new List<GameObject>(); foreach(var s in owned) if(s.health && !s.health.IsDead) list.Add(s.health.gameObject); return list.ToArray(); } }
+        /// <summary>Read-only, non-allocating: fills <paramref name="results"/> with the living monsters this director spawned.</summary>
+        public void GetActiveEnemies(List<Health> results) { results.Clear(); foreach(var s in owned) if(s.health && !s.health.IsDead) results.Add(s.health); }
         public EnemySpawnEntry[] Entries => enemies;
         private void Start()
         {
@@ -75,12 +80,7 @@ namespace CargoSquad.AI
                     if(item.diedAt<0) item.diedAt=Time.time;
                     if(Time.time-item.diedAt>=corpseLifetime) {Destroy(item.health.gameObject);owned.RemoveAt(i);}
                 }
-                else if(Time.time>=nextAlert)
-                {
-                    var wolf=item.health.GetComponent<MutatedWolfAI>(); if(wolf) wolf.AlertFromSpawn();
-                }
             }
-            if(Time.time>=nextAlert) nextAlert=Time.time+1.5f;
             if(Time.time>=nextSpawn)
             {
                 TrySpawnOne();
@@ -105,8 +105,11 @@ namespace CargoSquad.AI
                 if(!TryFindPosition(enemies[i],out var position)) return false;
                 var instance=Instantiate(enemies[i].prefab,position,Quaternion.LookRotation((survivor.position-position).normalized),transform);
                 instance.name=enemies[i].name+" Encounter";
-                var armor=instance.GetComponent<ArmoredCreatureAI>(); if(armor) armor.SpawnEncounter=true;
-                var spitter=instance.GetComponent<AcidSpitterAI>(); if(spitter) spitter.SpawnEncounter=true;
+                // One fixed, approximate destination from spawn-time information. No live tracking afterwards.
+                var area=EncounterArea(position);
+                var wolf=instance.GetComponent<MutatedWolfAI>(); if(wolf) wolf.ApproachEncounterArea(area);
+                var armor=instance.GetComponent<ArmoredCreatureAI>(); if(armor) armor.ApproachEncounterArea(area);
+                var spitter=instance.GetComponent<AcidSpitterAI>(); if(spitter) spitter.ApproachEncounterArea(area);
                 var health=instance.GetComponent<Health>();owned.Add(new Spawned {health=health,entry=i});EnemySpawned?.Invoke(health); return true;
             }
             return false;
@@ -147,6 +150,21 @@ namespace CargoSquad.AI
                 position=candidate; return true;
             }
             return false;
+        }
+        /// <summary>A reachable navmesh point near where the survivor stood at spawn time, scattered so it is not exact.</summary>
+        public Vector3 EncounterArea(Vector3 from)
+        {
+            var path=new NavMeshPath();
+            for(int attempt=0;attempt<8;attempt++)
+            {
+                Vector2 offset=UnityEngine.Random.insideUnitCircle*encounterAreaScatter;
+                var guess=survivor.position+new Vector3(offset.x,0,offset.y);
+                if(NavMesh.SamplePosition(guess,out var hit,2f,NavMesh.AllAreas) &&
+                   NavMesh.CalculatePath(from,hit.position,NavMesh.AllAreas,path) && path.status==NavMeshPathStatus.PathComplete)
+                    return hit.position;
+            }
+            // Placement already proved a complete path to the survivor's spot.
+            return NavMesh.SamplePosition(survivor.position,out var exact,3f,NavMesh.AllAreas)?exact.position:survivor.position;
         }
         private bool Clear(Vector3 point,float radius)
         {
