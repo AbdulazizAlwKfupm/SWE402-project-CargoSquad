@@ -1,0 +1,9 @@
+seed,pass,condition,frames,mean_ms,p95_ms,fps_equivalent,main_thread_ms,render_thread_ms,gpu_ms,gc_bytes_per_frame,gc_peak_bytes,scene_particle_systems,active_particle_systems,live_particles,visible_particle_systems,test_hidden_renderers
+101,1,approved_on,60,14.307,19.591,69.90,14.251,n/a,4.393,16049,37141,23,14,75,3,0
+101,2,post_and_effect_draws_off,60,10.931,15.331,91.48,10.920,n/a,3.434,15238,37301,23,14,75,0,88
+101,3,post_and_effect_draws_off,60,10.137,14.041,98.65,10.143,n/a,3.527,15238,37053,23,14,75,0,88
+101,4,approved_on,60,12.539,18.311,79.75,12.495,n/a,4.163,15662,37389,23,14,75,3,0
+202,1,approved_on,60,15.089,22.257,66.27,15.059,n/a,3.861,16175,36955,18,9,53,3,0
+202,2,post_and_effect_draws_off,60,11.463,15.126,87.24,11.444,n/a,3.229,15068,37151,18,9,53,0,82
+202,3,post_and_effect_draws_off,60,11.211,19.133,89.20,11.207,n/a,3.147,15086,36943,18,9,53,0,82
+202,4,approved_on,60,8.315,12.523,120.26,8.297,n/a,3.655,14655,36955,18,9,53,3,0
