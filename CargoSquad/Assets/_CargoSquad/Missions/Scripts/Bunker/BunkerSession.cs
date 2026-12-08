@@ -44,7 +44,10 @@ namespace CargoSquad.Bunker
         public bool RoundActive {get;private set;}
         public Supplies SharedStorage {get{EnsureReady();return Repository.SharedStorage;}}
         public bool RestartChoiceOpen=>restartDialog && restartDialog.activeSelf;
-        public bool MenuOpen=>(menu && menu.activeSelf) || RestartChoiceOpen;
+        private GameObject resetDialog;private Button resetCancel;private bool resetting;
+        public bool ResetChoiceOpen=>resetDialog && resetDialog.activeSelf;
+        public int FullResetCount {get;private set;}
+        public bool MenuOpen=>(menu && menu.activeSelf) || RestartChoiceOpen || ResetChoiceOpen;
         void Awake()=>EnsureReady();
         void EnsureReady()
         {
@@ -133,6 +136,10 @@ namespace CargoSquad.Bunker
             if(!exit)BuildRoom(lobby.Room);
             RefreshStorage();
             if(lobby.IsDeploying)return;
+            if(ResetChoiceOpen)
+            {
+                if((Keyboard.current!=null && Keyboard.current.escapeKey.wasPressedThisFrame) || (Gamepad.current!=null && Gamepad.current.buttonEast.wasPressedThisFrame))CloseResetChoice();return;
+            }
             if(RestartChoiceOpen)
             {
                 if((Keyboard.current!=null && Keyboard.current.escapeKey.wasPressedThisFrame) || (Gamepad.current!=null && Gamepad.current.buttonEast.wasPressedThisFrame))CloseRestartChoice();return;
@@ -216,11 +223,12 @@ namespace CargoSquad.Bunker
             var weaponDefinition=weapon.GetDefinition((SurvivorKind)index);
             Repository.ResetSurvivorProfile(Record(index),selection.GetVisual(index).Definition.MaxHealth,weaponDefinition.magazineCapacity,weaponDefinition.reserveAmmunition);RefreshStorage();return true;
         }
+        public static string RestartMessage(string survivor)=>$"{survivor} has died. Restarting will reset ALL four survivors, bunker resources, collected items, and mission progress. All survivors will return to full health. Do you want to restart the entire game?";
         public void OpenRestartChoice(int index)
         {
             if(RoundActive || CanDeploy(index) || MenuOpen)return;restartIndex=index;selection.SelectCharacter(index);
             if(!restartDialog)BuildRestartChoice();
-            restartDialog.GetComponentsInChildren<TMP_Text>(true).First(t=>t.name=="Reset details").text=$"SURVIVOR DOWN / {selection.GetName(index).ToUpperInvariant()}\n\nStart this survivor again?\nFull health and starting ammunition. Armor returns to zero.\nThis survivor's packed supplies will be cleared. Shared drawers stay available.\nOther survivors keep their progress.";
+            restartDialog.GetComponentsInChildren<TMP_Text>(true).First(t=>t.name=="Reset details").text=RestartMessage(selection.GetName(index));
             selection.BasePreview.SetInputEnabled(false);restartDialog.SetActive(true);EventSystem.current?.SetSelectedGameObject(restartCancel.gameObject);
         }
         public void CloseRestartChoice()
@@ -229,7 +237,57 @@ namespace CargoSquad.Bunker
         }
         public void ConfirmRestartChoice()
         {
-            if(!RestartChoiceOpen)return;int index=restartIndex;if(!ResetDefeatedSurvivor(index))return;CloseRestartChoice();selection.BasePreview.DeployRestoredCharacter(index);
+            // A dead survivor ends the run: confirming starts a whole new game through the same reset as "Reset All Progress".
+            // No automatic deployment; the player returns to normal selection and walks into any hologram when ready.
+            if(!RestartChoiceOpen || !ResetAllProgress())return;
+            CloseRestartChoice();selection.SelectCharacter(restartIndex);RefreshStorage();
+        }
+        /// <summary>One authoritative new-game reset: all four survivors, shared drawers and credited mission rewards return to the
+        /// first-launch state. Settings (volume, graphics, controls) live outside the bunker save and are untouched.</summary>
+        public bool ResetAllProgress()
+        {
+            if(RoundActive || resetting)return false;
+            resetting=true;
+            try
+            {
+                Repository.ResetAllProgress();activeRecord=null;dirty=false;RecoveredThisRound=new Supplies();
+                // Recreate each profile through the same lazy path a first launch uses, then persist the fresh roster.
+                for(int i=0;i<selection.SurvivorCount;i++)Record(i);
+                Repository.Save();FullResetCount++;serviceNotice="";RefreshStorage();return true;
+            }
+            finally{resetting=false;}
+        }
+        public void OpenResetChoice()
+        {
+            if(RoundActive || resetting || RestartChoiceOpen || ResetChoiceOpen)return;
+            if(menu)menu.SetActive(false);if(!resetDialog)BuildResetChoice();
+            selection.BasePreview.SetInputEnabled(false);resetDialog.SetActive(true);EventSystem.current?.SetSelectedGameObject(resetCancel.gameObject);
+        }
+        public void CloseResetChoice()
+        {
+            if(resetDialog)resetDialog.SetActive(false);if(selection.BasePreview)selection.BasePreview.SetInputEnabled(true);EventSystem.current?.SetSelectedGameObject(null);
+        }
+        public void ConfirmResetChoice()
+        {
+            if(!ResetChoiceOpen || !ResetAllProgress())return;
+            CloseResetChoice();selection.SelectCharacter(selection.SelectedIndex);RefreshStorage();
+        }
+        void BuildResetChoice()
+        {
+            resetDialog=new GameObject("Start a new game",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));resetDialog.layer=5;resetDialog.transform.SetParent(transform,false);
+            resetDialog.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;resetDialog.GetComponent<Canvas>().sortingOrder=145;
+            var scaler=resetDialog.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,800);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
+            var shade=Rect("Shade",resetDialog.transform,Vector2.zero,Vector2.zero);shade.anchorMin=Vector2.zero;shade.anchorMax=Vector2.one;shade.offsetMin=shade.offsetMax=Vector2.zero;shade.gameObject.AddComponent<Image>().color=new Color(.015f,.03f,.045f,.97f);
+            UiTypography.Apply(Rect("Reset title",resetDialog.transform,new Vector2(800,50),new Vector2(0,190)).gameObject,"Start a New Game?",32,Color.white);
+            UiTypography.Apply(Rect("Reset details",resetDialog.transform,new Vector2(760,130),new Vector2(0,90)).gameObject,"This will permanently reset the progress of all four survivors, your bunker, resources, and completed missions. Everything will return to its original starting state.",22,Color.white);
+            // Cancel sits first and holds focus, so a stray confirm press never wipes progress.
+            foreach(bool confirm in new[]{false,true})
+            {
+                var row=Rect(confirm?"Reset Everything":"Cancel",resetDialog.transform,new Vector2(420,55),new Vector2(0,confirm?-100:-25));var image=row.gameObject.AddComponent<Image>();image.color=confirm?new Color(.35f,.17f,.08f):new Color(.08f,.25f,.3f);
+                var button=row.gameObject.AddComponent<Button>();button.targetGraphic=image;row.gameObject.AddComponent<HologramButtonFocus>();UiTypography.Apply(Rect("Label",row,new Vector2(400,50),Vector2.zero).gameObject,confirm?"Reset Everything":"Cancel",22,Color.white);
+                if(confirm)button.onClick.AddListener(ConfirmResetChoice);else{resetCancel=button;button.onClick.AddListener(CloseResetChoice);}
+            }
+            resetDialog.SetActive(false);
         }
         void BuildRestartChoice()
         {
@@ -237,11 +295,12 @@ namespace CargoSquad.Bunker
             restartDialog.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;restartDialog.GetComponent<Canvas>().sortingOrder=145;
             var scaler=restartDialog.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,800);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
             var shade=Rect("Shade",restartDialog.transform,Vector2.zero,Vector2.zero);shade.anchorMin=Vector2.zero;shade.anchorMax=Vector2.one;shade.offsetMin=shade.offsetMax=Vector2.zero;shade.gameObject.AddComponent<Image>().color=new Color(.015f,.03f,.045f,.97f);
-            UiTypography.Apply(Rect("Reset details",restartDialog.transform,new Vector2(800,230),new Vector2(0,100)).gameObject,"",23,Color.white);
+            UiTypography.Apply(Rect("Reset title",restartDialog.transform,new Vector2(800,50),new Vector2(0,215)).gameObject,"Start a New Game?",32,Color.white);
+            UiTypography.Apply(Rect("Reset details",restartDialog.transform,new Vector2(780,170),new Vector2(0,90)).gameObject,"",22,Color.white);
             foreach(bool confirm in new[]{true,false})
             {
-                var row=Rect(confirm?"RESET AND PLAY":"CANCEL",restartDialog.transform,new Vector2(420,55),new Vector2(0,confirm?-65:-140));var image=row.gameObject.AddComponent<Image>();image.color=confirm?new Color(.35f,.17f,.08f):new Color(.08f,.25f,.3f);
-                var button=row.gameObject.AddComponent<Button>();button.targetGraphic=image;row.gameObject.AddComponent<HologramButtonFocus>();UiTypography.Apply(Rect("Label",row,new Vector2(400,50),Vector2.zero).gameObject,confirm?"RESET AND PLAY":"CANCEL",22,Color.white);
+                var row=Rect(confirm?"Reset Entire Game":"Cancel",restartDialog.transform,new Vector2(420,55),new Vector2(0,confirm?-65:-140));var image=row.gameObject.AddComponent<Image>();image.color=confirm?new Color(.35f,.17f,.08f):new Color(.08f,.25f,.3f);
+                var button=row.gameObject.AddComponent<Button>();button.targetGraphic=image;row.gameObject.AddComponent<HologramButtonFocus>();UiTypography.Apply(Rect("Label",row,new Vector2(400,50),Vector2.zero).gameObject,confirm?"Reset Entire Game":"Cancel",22,Color.white);
                 if(confirm)button.onClick.AddListener(ConfirmRestartChoice);else{restartCancel=button;button.onClick.AddListener(CloseRestartChoice);}
             }
             restartDialog.SetActive(false);
@@ -256,7 +315,7 @@ namespace CargoSquad.Bunker
             menu=new GameObject("Survivor Supplies",typeof(RectTransform),typeof(Canvas),typeof(UnityEngine.UI.CanvasScaler),typeof(GraphicRaycaster));menu.layer=5;menu.transform.SetParent(transform,false);
             var canvas=menu.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;canvas.sortingOrder=120;
             var scaler=menu.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1280,800);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
-            var panel=Rect("Storage",menu.transform,new Vector2(650,610),Vector2.zero);var image=panel.gameObject.AddComponent<Image>();image.color=new Color(.02f,.045f,.06f,.98f);
+            var panel=Rect("Storage",menu.transform,new Vector2(650,680),Vector2.zero);var image=panel.gameObject.AddComponent<Image>();image.color=new Color(.02f,.045f,.06f,.98f);
             menuStatus=UiTypography.Apply(Rect("Stock",panel,new Vector2(600,150),new Vector2(0,205)).gameObject,"",20,Color.white);
             string[] names={"Heal +25 HP","Equip up to 25 Armor","Replenish Ammunition","Pack 1 Healing Supply","Pack up to 25 Armor","Pack up to 24 Ammunition","Close"};
             for(int i=0;i<names.Length;i++)
@@ -266,6 +325,10 @@ namespace CargoSquad.Bunker
                 if(i==0)firstButton=button;
                 button.onClick.AddListener(()=>{if(action==6)CloseStorage();else if(action<3)UseStored(action==0?SupplyKind.Healing:action==1?SupplyKind.Armor:SupplyKind.Ammo);else Withdraw(action==3?SupplyKind.Healing:action==4?SupplyKind.Armor:SupplyKind.Ammo);});
             }
+            // Destructive action: separated below Close, warning colored, and always behind the "Start a New Game?" confirmation.
+            var reset=Rect("Reset All Progress",panel,new Vector2(540,40),new Vector2(0,-292));var resetBg=reset.gameObject.AddComponent<Image>();resetBg.color=new Color(.35f,.17f,.08f);
+            var resetButton=reset.gameObject.AddComponent<Button>();reset.gameObject.AddComponent<HologramButtonFocus>();resetButton.targetGraphic=resetBg;UiTypography.Apply(Rect("Label",reset,new Vector2(520,38),Vector2.zero).gameObject,"Reset All Progress",18,Color.white);
+            resetButton.onClick.AddListener(OpenResetChoice);
         }
         RectTransform Rect(string name,Transform parent,Vector2 size,Vector2 position)
         {

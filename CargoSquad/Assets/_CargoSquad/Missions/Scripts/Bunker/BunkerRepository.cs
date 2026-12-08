@@ -72,6 +72,12 @@ namespace CargoSquad.Bunker
             record.health=Mathf.Max(1,maximum);record.armor=0;record.magazine=Mathf.Max(0,magazine);record.reserve=Mathf.Max(0,reserve);
             record.storage=new Supplies();record.carried=new Supplies();Save();
         }
+        /// <summary>Full new game: the exact state a first launch creates (no file). Survivor records are recreated lazily by Get.
+        /// The second atomic save also replaces the rollback copy, so a stale backup can never restore old progress.</summary>
+        public void ResetAllProgress()
+        {
+            Data=new BunkerSave();Save();Save();
+        }
         public bool Credit(SurvivorRecord record,string rewardId,SupplyKind kind,int amount)
         {
             if(amount<=0 || string.IsNullOrEmpty(rewardId) || Data.rewards.Contains(rewardId))return false;

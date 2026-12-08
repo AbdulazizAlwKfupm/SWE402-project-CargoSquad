@@ -33,7 +33,7 @@ namespace CargoSquad.Tests
   void Touch(int index){var station=selection.BasePreview.Room.Find(selection.GetName(index)+" Hologram Bay");selection.BasePreview.View.transform.position=station.position+new Vector3(0,1.65f,1.05f);}
   [UnityTest]public IEnumerator RestartCancelKeepsSavedHealthAndSupplies()
   {
-   var record=session.Record(1);record.health=0;record.storage.ammo=77;record.carried.healing=2;session.Repository.Save();Touch(1);yield return null;yield return null;Assert.That(session.RestartChoiceOpen,Is.True);Assert.That(EventSystem.current.currentSelectedGameObject.name,Is.EqualTo("CANCEL"));
+   var record=session.Record(1);record.health=0;record.storage.ammo=77;record.carried.healing=2;session.Repository.Save();Touch(1);yield return null;yield return null;Assert.That(session.RestartChoiceOpen,Is.True);Assert.That(EventSystem.current.currentSelectedGameObject.name,Is.EqualTo("Cancel"));
    CompletionPresentationTests.Capture(selection.BasePreview.View,"defeated-survivor-choice.png",1280,800);yield return Press(GamepadButton.South);Assert.That(session.RestartChoiceOpen,Is.False);Assert.That(record.health,Is.Zero);Assert.That(record.storage.ammo,Is.EqualTo(77));Assert.That(record.carried.healing,Is.EqualTo(2));Assert.That(selection.HasStarted,Is.False);
   }
   [UnityTest]public IEnumerator HeavyCanResetAndPlayAgain()=>Restart(0);
@@ -42,10 +42,13 @@ namespace CargoSquad.Tests
   [UnityTest]public IEnumerator NavyCanResetAndPlayAgain()=>Restart(3);
   IEnumerator Restart(int index)
   {
-   var record=session.Record(index);record.health=0;record.armor=99;record.magazine=record.reserve=0;record.storage.ammo=80;record.carried.healing=2;int other=(index+1)%4;session.Record(other).health=14;session.Record(other).storage.armor=50;session.Repository.Save();Touch(index);yield return null;yield return null;
-   Assert.That(session.RestartChoiceOpen,Is.True);yield return Press(GamepadButton.DpadUp);Assert.That(EventSystem.current.currentSelectedGameObject.name,Is.EqualTo("RESET AND PLAY"));yield return Press(GamepadButton.South);float end=Time.realtimeSinceStartup+4;while(!selection.HasStarted && Time.realtimeSinceStartup<end)yield return null;
-   Assert.That(selection.HasStarted,Is.True);Assert.That(selection.SelectedIndex,Is.EqualTo(index));Assert.That(player.GetComponent<Health>().Current,Is.EqualTo(selection.ActiveVisual.Definition.MaxHealth));var gun=player.GetComponent<PlayerWeapon>();Assert.That(gun.Magazine,Is.EqualTo(gun.Definition.magazineCapacity));Assert.That(gun.Reserve,Is.EqualTo(gun.Definition.reserveAmmunition));Assert.That(player.GetComponent<SurvivorArmor>().Current,Is.Zero);Assert.That(record.storage.ammo+record.carried.healing,Is.Zero);Assert.That(session.Record(other).health,Is.EqualTo(14));Assert.That(session.Record(other).storage.armor,Is.EqualTo(50));
-   var saved=new BunkerRepository();Assert.That(saved.Data.survivors.Single(r=>r.id==((SurvivorKind)index).ToString()).health,Is.EqualTo(selection.ActiveVisual.Definition.MaxHealth));
+   var record=session.Record(index);record.health=0;record.armor=99;record.magazine=record.reserve=0;record.storage.ammo=80;record.carried.healing=2;int other=(index+1)%4;session.Record(other).health=14;session.Record(other).storage.armor=50;session.SharedStorage.ammo=30;session.Repository.Save();Touch(index);yield return null;yield return null;
+   // A dead survivor's restart now starts a whole new game (same reset as Reset All Progress) and returns to selection.
+   Assert.That(session.RestartChoiceOpen,Is.True);yield return Press(GamepadButton.DpadUp);Assert.That(EventSystem.current.currentSelectedGameObject.name,Is.EqualTo("Reset Entire Game"));yield return Press(GamepadButton.South);for(int f=0;f<20;f++)yield return null;
+   Assert.That(session.RestartChoiceOpen,Is.False);Assert.That(selection.HasStarted,Is.False);Assert.That(selection.SelectedIndex,Is.EqualTo(index));var gun=player.GetComponent<PlayerWeapon>().GetDefinition((SurvivorKind)index);
+   record=session.Record(index);Assert.That(record.health,Is.EqualTo(selection.GetVisual(index).Definition.MaxHealth));Assert.That(record.magazine,Is.EqualTo(gun.magazineCapacity));Assert.That(record.reserve,Is.EqualTo(gun.reserveAmmunition));Assert.That(record.armor,Is.Zero);Assert.That(record.storage.ammo+record.carried.healing,Is.Zero);
+   Assert.That(session.Record(other).health,Is.EqualTo(selection.GetVisual(other).Definition.MaxHealth));Assert.That(session.Record(other).storage.armor,Is.Zero);Assert.That(session.SharedStorage.ammo,Is.Zero);
+   var saved=new BunkerRepository();Assert.That(saved.Data.survivors.Single(r=>r.id==((SurvivorKind)index).ToString()).health,Is.EqualTo(selection.GetVisual(index).Definition.MaxHealth));Assert.That(saved.Data.storage.ammo,Is.Zero);
   }
   [UnityTest]public IEnumerator PasswordDoorBlocksUntilCorrectCodeThenThePackageIsInside()
   {
