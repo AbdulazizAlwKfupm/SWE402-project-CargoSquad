@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using CargoSquad.AI;
+using CargoSquad.Bunker;
 using CargoSquad.Cargo;
 using CargoSquad.Combat;
 using CargoSquad.Maps;
@@ -43,9 +44,16 @@ namespace CargoSquad.Tests
 
         struct WorldPose { public Vector3 Position; public float Yaw; }
 
-        [SetUp] public void Reset() => DeploymentSeeds.ResetSession();
+        string previousSave;
+        [SetUp] public void Reset()
+        {
+            previousSave = BunkerRepository.FilePathOverride;
+            BunkerRepository.FilePathOverride = Path.Combine(Application.temporaryCachePath, "Layout-validation-" + Guid.NewGuid() + ".json");
+            DeploymentSeeds.ResetSession();
+        }
         [UnityTearDown] public IEnumerator Cleanup()
         {
+            BunkerRepository.FilePathOverride = previousSave;
             if (keyboard != null && keyboard.added) InputSystem.RemoveDevice(keyboard);
             if (gamepad != null && gamepad.added) InputSystem.RemoveDevice(gamepad);
             keyboard = null; gamepad = null;
@@ -75,15 +83,17 @@ namespace CargoSquad.Tests
             if (gamepad == null || !gamepad.added) gamepad = InputSystem.AddDevice<Gamepad>();
             Assert.That(generator.Generated && generator.NavigationReady, Is.True, "Generation and final navigation before deployment");
             Assert.That(Time.timeScale, Is.Zero);
-            // Singletons: one cargo, one extraction authority/trigger, one soundscape and one helicopter loop.
-            Assert.That(Object.FindObjectsByType<CargoItem>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(1));
+            // Two authored packages share one extraction authority/trigger, soundscape and helicopter loop.
+            Assert.That(Object.FindObjectsByType<CargoItem>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(2), "Primary and secret packages from the shared-loot integration");
             Assert.That(Object.FindObjectsByType<CargoExtraction>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(1));
             Assert.That(Object.FindObjectsByType<ExtractionMarker>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(1));
             Assert.That(Object.FindObjectsByType<IndustrialSoundscape>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length, Is.EqualTo(1));
             Assert.That(Object.FindObjectsByType<IndustrialLoopEmitter>(FindObjectsSortMode.None).Count(e => e.Kind == IndustrialLoopEmitter.Role.Helicopter), Is.EqualTo(1));
-            Assert.That(Object.FindObjectsByType<MutatedWolfAI>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
-            Assert.That(Object.FindObjectsByType<ArmoredCreatureAI>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
-            Assert.That(Object.FindObjectsByType<AcidSpitterAI>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+            var director = Object.FindFirstObjectByType<EnemySpawnDirector>();
+            Assert.That(director, Is.Not.Null);
+            foreach (var type in new[] { typeof(MutatedWolfAI), typeof(ArmoredCreatureAI), typeof(AcidSpitterAI) })
+                Assert.That(director.Entries.Any(e => e.prefab && e.prefab.GetComponent(type)), Is.True, type.Name + " approved encounter prefab");
+            Assert.That(director.AliveCount, Is.Zero, "Selection has no spawned encounters");
             foreach (var agent in Object.FindObjectsByType<NavMeshAgent>(FindObjectsSortMode.None)) Assert.That(agent.isOnNavMesh, Is.True, agent.name);
             // The live scene objects sit exactly where the plan says; the cargo is the one existing instance at its socket.
             var poses = generator.Plan.Poses;
@@ -106,8 +116,8 @@ namespace CargoSquad.Tests
                 Assert.That(t.parent, Is.SameAs(generator.ExtractionGroup));
             }
             foreach (var branch in generator.FloorRoutes.Branches) CompletePath(generator.FloorRoutes.Main[0], branch.Last());
-            var cargo = Object.FindFirstObjectByType<CargoItem>();
-            Assert.That(cargo, Is.SameAs(generator.MissionCargo));
+            var cargo = generator.MissionCargo;
+            Assert.That(cargo, Is.Not.Null);
             Assert.That(Vector3.Distance(cargo.transform.position, generator.Plan.CargoPosition), Is.LessThan(.0001f));
             // The cargo sits inside an approved enclosed room, centred in its floor-marked 3 x 3 m bay with a clear doorway.
             var host = generator.Bindings.Single(b => b.placementId == generator.Plan.CargoHostId).module;
@@ -221,7 +231,7 @@ namespace CargoSquad.Tests
             yield return null;
             Assert.That(occlusion.FadedCount, Is.GreaterThan(0), "A foreground wall starts fading");
             var block = new MaterialPropertyBlock();
-            var wall = host.GetComponentsInChildren<FadeableWall>().Select(t => t.GetComponent<Renderer>()).First(r => r.sharedMaterial.renderQueue >= 3000);
+            var wall = host.GetComponentsInChildren<FadeableWall>().Where(t => !t.roof).Select(t => t.GetComponent<Renderer>()).First(r => r.sharedMaterial.renderQueue >= 3000);
             wall.GetPropertyBlock(block, 0); float early = block.GetColor("_BaseColor").a;
             Assert.That(early, Is.InRange(.35f, 1f), "Fade starts smoothly");
             yield return new WaitForSecondsRealtime(1f);
@@ -258,6 +268,8 @@ namespace CargoSquad.Tests
 
         [UnityTest] public IEnumerator HeavyCollectsAndExtractsOnThreeLayouts() => CarrySeeds(0);
         [UnityTest] public IEnumerator MedicCollectsAndExtractsOnThreeLayouts() => CarrySeeds(1);
+        [UnityTest] public IEnumerator ScoutCollectsAndExtractsOnThreeLayouts() => CarrySeeds(2);
+        [UnityTest] public IEnumerator NavyCollectsAndExtractsOnThreeLayouts() => CarrySeeds(3);
         IEnumerator CarrySeeds(int role)
         {
             foreach (int seed in ApprovedSeeds)
@@ -266,8 +278,9 @@ namespace CargoSquad.Tests
                 var selection = Object.FindFirstObjectByType<CharacterSelection>();
                 int count = DeploymentSeeds.Session.DeploymentCount;
                 selection.SelectCharacter(role); selection.StartSelectedCharacter(); yield return null;
+                Object.FindFirstObjectByType<EnemySpawnDirector>().EndRound(); // Route/carry validation; combat is covered by the enemy event tests.
                 Assert.That(DeploymentSeeds.Session.DeploymentCount, Is.EqualTo(count), "Start must not allocate a second seed.");
-                var cargo = Object.FindFirstObjectByType<CargoItem>();
+                var cargo = generator.MissionCargo;
                 yield return WalkTo(cargo.transform.position, 1.2f, "cargo at " + generator.Plan.CargoHostId);
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.E)); yield return null;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return null;

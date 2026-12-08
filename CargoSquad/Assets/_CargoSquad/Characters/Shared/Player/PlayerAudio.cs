@@ -121,7 +121,8 @@ namespace CargoSquad.Player
             float cooldown = ability.CooldownRemaining;
             if (cooldown > previousCooldown + .5f && Time.timeScale > 0f)
             {
-                var clip = ability.Kind == SurvivorKind.Heavy ? settings.heavyBash : ability.Kind == SurvivorKind.Medic ? settings.medicSecondWind : null;
+                var clip = ability.Kind == SurvivorKind.Heavy ? settings.heavyBash : ability.Kind == SurvivorKind.Medic ? settings.medicSecondWind :
+                    ability.Kind == SurvivorKind.Scout ? settings.scoutReconScan : settings.navyOverdrive;
                 if (Play(abilityVoice, clip, settings.abilityVolume)) AbilityCuesPlayed++;
             }
             previousCooldown = cooldown;

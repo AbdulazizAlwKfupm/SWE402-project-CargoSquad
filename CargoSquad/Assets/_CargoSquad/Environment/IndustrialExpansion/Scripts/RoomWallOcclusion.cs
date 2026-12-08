@@ -14,6 +14,7 @@ namespace CargoSquad.Maps
         sealed class Wall
         {
             public Renderer Renderer;
+            public FadeableWall Tag;
             public Material[] Original, Transparent;
             public MaterialPropertyBlock Saved = new MaterialPropertyBlock(), Block = new MaterialPropertyBlock();
             public ShadowCastingMode Shadows;
@@ -34,7 +35,7 @@ namespace CargoSquad.Maps
             foreach (var tag in FindObjectsByType<FadeableWall>(FindObjectsSortMode.None).Where(w => w.gameObject.scene == gameObject.scene))
             {
                 var renderer = tag.GetComponent<Renderer>();
-                var wall = new Wall { Renderer = renderer, Original = renderer.sharedMaterials, Shadows = renderer.shadowCastingMode };
+                var wall = new Wall { Tag = tag, Renderer = renderer, Original = renderer.sharedMaterials, Shadows = renderer.shadowCastingMode };
                 renderer.GetPropertyBlock(wall.Saved);
                 wall.Transparent = wall.Original.Select(Transparent).ToArray(); walls.Add(wall);
             }
@@ -55,10 +56,11 @@ namespace CargoSquad.Maps
             foreach (var wall in walls)
             {
                 if (!wall.Renderer) continue;
-                bool obstructed = active && (Blocks(wall.Renderer.bounds, player.transform.position + Vector3.up * .2f) ||
+                bool inside = wall.Tag.Contains(player.transform.position);
+                bool obstructed = active && (wall.Tag.room ? inside : true) && (wall.Tag.roof || Blocks(wall.Renderer.bounds, player.transform.position + Vector3.up * .2f) ||
                     Blocks(wall.Renderer.bounds, player.transform.position - Vector3.up * .65f) ||
                     (player.CarriedCargo && Blocks(wall.Renderer.bounds, player.CarriedCargo.transform.position)));
-                wall.Visibility = Mathf.MoveTowards(wall.Visibility, obstructed ? .28f : 1, Mathf.Min(Time.unscaledDeltaTime, .05f) * 2.4f);
+                wall.Visibility = Mathf.MoveTowards(wall.Visibility, obstructed ? (wall.Tag.roof ? 0f : .28f) : 1, Mathf.Min(Time.unscaledDeltaTime, .05f) * 2.4f);
                 if (wall.Visibility >= .999f)
                 {
                     if (wall.Applied)
@@ -95,7 +97,7 @@ namespace CargoSquad.Maps
                 if (!wall.Renderer) continue;
                 wall.Renderer.sharedMaterials = wall.Original;
                 for (int i = 0; i < wall.Original.Length; i++) wall.Renderer.SetPropertyBlock(null, i);
-                wall.Renderer.SetPropertyBlock(wall.Saved); wall.Renderer.shadowCastingMode = wall.Shadows; wall.Visibility = 1;
+                wall.Renderer.SetPropertyBlock(wall.Saved); wall.Renderer.shadowCastingMode = wall.Shadows; wall.Visibility = 1; wall.Applied = false;
             }
         }
         void OnDestroy()

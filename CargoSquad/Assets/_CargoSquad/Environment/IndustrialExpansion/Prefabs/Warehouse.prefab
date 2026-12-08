@@ -823,6 +823,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &138954824544078352
 GameObject:
   m_ObjectHideFlags: 0
@@ -1993,6 +1998,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &358377378331427474
 GameObject:
   m_ObjectHideFlags: 0
@@ -2276,6 +2286,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &475058763676084559
 GameObject:
   m_ObjectHideFlags: 0
@@ -2469,6 +2484,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &494313598730949349
 GameObject:
   m_ObjectHideFlags: 0
@@ -2698,6 +2718,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &517126665083498941
 GameObject:
   m_ObjectHideFlags: 0
@@ -2891,6 +2916,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &527443550009994438
 GameObject:
   m_ObjectHideFlags: 0
@@ -2994,6 +3024,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &531082418503104249
 GameObject:
   m_ObjectHideFlags: 0
@@ -3097,6 +3132,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &539569981298255724
 GameObject:
   m_ObjectHideFlags: 0
@@ -3993,6 +4033,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &710699651894757543
 GameObject:
   m_ObjectHideFlags: 0
@@ -4276,6 +4321,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &793110980643536458
 GameObject:
   m_ObjectHideFlags: 0
@@ -4649,6 +4699,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &917778940351754213
 GameObject:
   m_ObjectHideFlags: 0
@@ -5113,6 +5168,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &981232033507014809
 GameObject:
   m_ObjectHideFlags: 0
@@ -5306,6 +5366,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &991990318858729613
 GameObject:
   m_ObjectHideFlags: 0
@@ -5679,6 +5744,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1133944488133922604
 GameObject:
   m_ObjectHideFlags: 0
@@ -6142,6 +6212,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1196220519846384768
 GameObject:
   m_ObjectHideFlags: 0
@@ -6627,6 +6702,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1270156122597735439
 GameObject:
   m_ObjectHideFlags: 0
@@ -7090,6 +7170,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1347410664465391559
 GameObject:
   m_ObjectHideFlags: 0
@@ -7283,6 +7368,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1424692475841024162
 GameObject:
   m_ObjectHideFlags: 0
@@ -7656,6 +7746,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1478810387812215887
 GameObject:
   m_ObjectHideFlags: 0
@@ -7976,6 +8071,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1519111015446743011
 GameObject:
   m_ObjectHideFlags: 0
@@ -8979,6 +9079,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1807345899098172892
 GameObject:
   m_ObjectHideFlags: 0
@@ -9712,6 +9817,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1977869817944237647
 GameObject:
   m_ObjectHideFlags: 0
@@ -9995,6 +10105,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &1998929408536579081
 GameObject:
   m_ObjectHideFlags: 0
@@ -10278,6 +10393,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2111647258325067223
 GameObject:
   m_ObjectHideFlags: 0
@@ -10741,6 +10861,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2236183116134268903
 GameObject:
   m_ObjectHideFlags: 0
@@ -10921,6 +11046,136 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2255627036315504132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2032995164497482057}
+  - component: {fileID: 4759500554802067618}
+  - component: {fileID: 931522022466373973}
+  - component: {fileID: 4183156314071790602}
+  - component: {fileID: 8923397197529935159}
+  m_Layer: 0
+  m_Name: Upper Side Infill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2032995164497482057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255627036315504132}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5, y: 3.6, z: 0}
+  m_LocalScale: {x: 0.3, y: 0.39999986, z: 8}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8714227034839189717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &4759500554802067618
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255627036315504132}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &931522022466373973
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255627036315504132}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &4183156314071790602
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255627036315504132}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 446878362e3104ac684d4703d08dfe0d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8923397197529935159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2255627036315504132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2264973214889184833
 GameObject:
   m_ObjectHideFlags: 0
@@ -11204,6 +11459,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2307855519453908068
 GameObject:
   m_ObjectHideFlags: 0
@@ -11631,6 +11891,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2390956996642943279
 GameObject:
   m_ObjectHideFlags: 0
@@ -11734,6 +11999,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2428743752070737730
 GameObject:
   m_ObjectHideFlags: 0
@@ -11837,6 +12107,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2445038296431111626
 GameObject:
   m_ObjectHideFlags: 0
@@ -12480,6 +12755,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2644810351875095687
 GameObject:
   m_ObjectHideFlags: 0
@@ -13325,6 +13605,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2721105285475165596
 GameObject:
   m_ObjectHideFlags: 0
@@ -13450,6 +13735,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2761859082673692118
 GameObject:
   m_ObjectHideFlags: 0
@@ -13914,6 +14204,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2790570713048093207
 GameObject:
   m_ObjectHideFlags: 0
@@ -14017,6 +14312,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2793192165910216681
 GameObject:
   m_ObjectHideFlags: 0
@@ -14120,6 +14420,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2819911293251846186
 GameObject:
   m_ObjectHideFlags: 0
@@ -14853,6 +15158,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &2951992192630603128
 GameObject:
   m_ObjectHideFlags: 0
@@ -15406,6 +15716,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &3054268055525067533
 GameObject:
   m_ObjectHideFlags: 0
@@ -15509,6 +15824,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &3083741592761523895
 GameObject:
   m_ObjectHideFlags: 0
@@ -16241,6 +16561,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &3276261379235810685
 GameObject:
   m_ObjectHideFlags: 0
@@ -16434,6 +16759,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &3297285030280857706
 GameObject:
   m_ObjectHideFlags: 0
@@ -17924,6 +18254,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &3564666129666715737
 GameObject:
   m_ObjectHideFlags: 0
@@ -18554,6 +18889,114 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3654335333855945112
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6940361236689032499}
+  - component: {fileID: 7600805329405241403}
+  - component: {fileID: 5354751957168482047}
+  - component: {fileID: 8787210811204077336}
+  m_Layer: 0
+  m_Name: Complete Industrial Roof
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6940361236689032499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654335333855945112}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.9199998, z: 0}
+  m_LocalScale: {x: 10.4, y: 0.24, z: 8.4}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8714227034839189717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &7600805329405241403
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654335333855945112}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &5354751957168482047
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654335333855945112}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 06442b9187e6c4ce899ca5c3fcb8f962, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8787210811204077336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3654335333855945112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 1
 --- !u!1 &3664297911581515901
 GameObject:
   m_ObjectHideFlags: 0
@@ -19468,6 +19911,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &3930050729580654636
 GameObject:
   m_ObjectHideFlags: 0
@@ -20021,6 +20469,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4097042080895611501
 GameObject:
   m_ObjectHideFlags: 0
@@ -21420,6 +21873,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4389087344011667527
 GameObject:
   m_ObjectHideFlags: 0
@@ -22100,6 +22558,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4561645577381366395
 GameObject:
   m_ObjectHideFlags: 0
@@ -22383,6 +22846,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4612366000753330494
 GameObject:
   m_ObjectHideFlags: 0
@@ -22576,6 +23044,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4633889754066756611
 GameObject:
   m_ObjectHideFlags: 0
@@ -23405,6 +23878,136 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &4815210842019766987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7214446209626837115}
+  - component: {fileID: 5617181516299303772}
+  - component: {fileID: 7457982385631014068}
+  - component: {fileID: 6401475817466412555}
+  - component: {fileID: 948592240716038912}
+  m_Layer: 0
+  m_Name: Upper Side Infill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7214446209626837115
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4815210842019766987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5, y: 3.6, z: 0}
+  m_LocalScale: {x: 0.3, y: 0.39999986, z: 8}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8714227034839189717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5617181516299303772
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4815210842019766987}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &7457982385631014068
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4815210842019766987}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &6401475817466412555
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4815210842019766987}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 446878362e3104ac684d4703d08dfe0d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &948592240716038912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4815210842019766987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4868237082519682400
 GameObject:
   m_ObjectHideFlags: 0
@@ -23958,6 +24561,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &4949926584850666298
 GameObject:
   m_ObjectHideFlags: 0
@@ -24241,6 +24849,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5017115218034969766
 GameObject:
   m_ObjectHideFlags: 0
@@ -25423,6 +26036,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5261763830134647557
 GameObject:
   m_ObjectHideFlags: 0
@@ -25706,6 +26324,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5328153528106251760
 GameObject:
   m_ObjectHideFlags: 0
@@ -25809,6 +26432,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5333380807149002534
 GameObject:
   m_ObjectHideFlags: 0
@@ -26055,6 +26683,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5385131856479317262
 GameObject:
   m_ObjectHideFlags: 0
@@ -26697,6 +27330,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5551890635861640455
 GameObject:
   m_ObjectHideFlags: 0
@@ -26980,6 +27618,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5614819719228959660
 GameObject:
   m_ObjectHideFlags: 0
@@ -27173,6 +27816,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5634258538032704794
 GameObject:
   m_ObjectHideFlags: 0
@@ -27276,6 +27924,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5635978695198167042
 GameObject:
   m_ObjectHideFlags: 0
@@ -27960,6 +28613,12 @@ Transform:
   - {fileID: 4600455722702186665}
   - {fileID: 863058296491586381}
   - {fileID: 840909178078734388}
+  - {fileID: 4330140845573020297}
+  - {fileID: 5350281650802194124}
+  - {fileID: 8454128930835442797}
+  - {fileID: 6940361236689032499}
+  - {fileID: 2032995164497482057}
+  - {fileID: 7214446209626837115}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1777828814735103718
@@ -28185,6 +28844,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5697764461397085720
 GameObject:
   m_ObjectHideFlags: 0
@@ -28558,6 +29222,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5801795735579028842
 GameObject:
   m_ObjectHideFlags: 0
@@ -28877,6 +29546,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5852579109676358742
 GameObject:
   m_ObjectHideFlags: 0
@@ -29160,6 +29834,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5897731343347036000
 GameObject:
   m_ObjectHideFlags: 0
@@ -29713,6 +30392,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &5979599434300042378
 GameObject:
   m_ObjectHideFlags: 0
@@ -30536,6 +31220,141 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
+--- !u!1 &6111433251990910756
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4330140845573020297}
+  - component: {fileID: 8804196687617885899}
+  - component: {fileID: 2321047227253349626}
+  - component: {fileID: 5990942057739766398}
+  - component: {fileID: 8467310273791057683}
+  m_Layer: 0
+  m_Name: Upper Entry Wall West
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4330140845573020297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111433251990910756}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.7, y: 2.45, z: -4}
+  m_LocalScale: {x: 2.6, y: 2.6999998, z: 0.34}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8714227034839189717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &8804196687617885899
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111433251990910756}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &2321047227253349626
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111433251990910756}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &5990942057739766398
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111433251990910756}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 79113e279fee2445a9686a101eda781d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8467310273791057683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6111433251990910756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6113015674163456443
 GameObject:
   m_ObjectHideFlags: 0
@@ -30999,6 +31818,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6157703781048542127
 GameObject:
   m_ObjectHideFlags: 0
@@ -31282,6 +32106,141 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
+--- !u!1 &6186852348346293371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8454128930835442797}
+  - component: {fileID: 5390520235112001457}
+  - component: {fileID: 1554499557615192071}
+  - component: {fileID: 3609804655737303456}
+  - component: {fileID: 8493705702698200345}
+  m_Layer: 0
+  m_Name: Entrance Header
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8454128930835442797
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6186852348346293371}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3.6, z: -4}
+  m_LocalScale: {x: 10, y: 0.4, z: 0.3}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8714227034839189717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5390520235112001457
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6186852348346293371}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &1554499557615192071
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6186852348346293371}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &3609804655737303456
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6186852348346293371}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 06442b9187e6c4ce899ca5c3fcb8f962, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8493705702698200345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6186852348346293371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6210267697749624222
 GameObject:
   m_ObjectHideFlags: 0
@@ -31385,6 +32344,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6236633198600512494
 GameObject:
   m_ObjectHideFlags: 0
@@ -31488,6 +32452,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6277402450127094976
 GameObject:
   m_ObjectHideFlags: 0
@@ -31771,6 +32740,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6291256647749564302
 GameObject:
   m_ObjectHideFlags: 0
@@ -32414,6 +33388,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6428026666474706648
 GameObject:
   m_ObjectHideFlags: 0
@@ -32575,6 +33554,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6490438666599444954
 GameObject:
   m_ObjectHideFlags: 0
@@ -33271,6 +34255,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6721179325016553173
 GameObject:
   m_ObjectHideFlags: 0
@@ -34004,6 +34993,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6922092192914377468
 GameObject:
   m_ObjectHideFlags: 0
@@ -34323,6 +35317,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6988392161423197770
 GameObject:
   m_ObjectHideFlags: 0
@@ -34426,6 +35425,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6989136969336881255
 GameObject:
   m_ObjectHideFlags: 0
@@ -34529,6 +35533,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &6990226678137810247
 GameObject:
   m_ObjectHideFlags: 0
@@ -34902,6 +35911,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7088686511786354516
 GameObject:
   m_ObjectHideFlags: 0
@@ -35262,6 +36276,136 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7157147197376936026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5350281650802194124}
+  - component: {fileID: 372420909608297807}
+  - component: {fileID: 5948555953548485652}
+  - component: {fileID: 2624134236062539504}
+  - component: {fileID: 675831854370502145}
+  m_Layer: 0
+  m_Name: Upper Entry Wall East
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5350281650802194124
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7157147197376936026}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.7, y: 2.45, z: -4}
+  m_LocalScale: {x: 2.6, y: 2.6999998, z: 0.34}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8714227034839189717}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &372420909608297807
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7157147197376936026}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!65 &5948555953548485652
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7157147197376936026}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &2624134236062539504
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7157147197376936026}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 79113e279fee2445a9686a101eda781d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &675831854370502145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7157147197376936026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7229236352989928526
 GameObject:
   m_ObjectHideFlags: 0
@@ -35995,6 +37139,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7397833407633122543
 GameObject:
   m_ObjectHideFlags: 0
@@ -36548,6 +37697,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7475052762176662711
 GameObject:
   m_ObjectHideFlags: 0
@@ -36831,6 +37985,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7509616472949636522
 GameObject:
   m_ObjectHideFlags: 0
@@ -37024,6 +38183,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7545424436135071234
 GameObject:
   m_ObjectHideFlags: 0
@@ -37397,6 +38561,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7592712487407720692
 GameObject:
   m_ObjectHideFlags: 0
@@ -37680,6 +38849,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7651145197357297930
 GameObject:
   m_ObjectHideFlags: 0
@@ -38773,6 +39947,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &7852769042532332862
 GameObject:
   m_ObjectHideFlags: 0
@@ -39686,6 +40865,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8030714963019678460
 GameObject:
   m_ObjectHideFlags: 0
@@ -39789,6 +40973,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8071157291716172563
 GameObject:
   m_ObjectHideFlags: 0
@@ -39982,6 +41171,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8143720777960544470
 GameObject:
   m_ObjectHideFlags: 0
@@ -40948,6 +42142,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8379502978521466609
 GameObject:
   m_ObjectHideFlags: 0
@@ -41051,6 +42250,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8409075271298410652
 GameObject:
   m_ObjectHideFlags: 0
@@ -41176,6 +42380,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8435812934037524038
 GameObject:
   m_ObjectHideFlags: 0
@@ -43026,6 +44235,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8742124927932153261
 GameObject:
   m_ObjectHideFlags: 0
@@ -43399,6 +44613,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8802423795984406966
 GameObject:
   m_ObjectHideFlags: 0
@@ -43592,6 +44811,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8823432382326525254
 GameObject:
   m_ObjectHideFlags: 0
@@ -44055,6 +45279,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8875581394874216608
 GameObject:
   m_ObjectHideFlags: 0
@@ -44248,6 +45477,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &8992566923350692624
 GameObject:
   m_ObjectHideFlags: 0
@@ -44351,6 +45585,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &9002664400101590650
 GameObject:
   m_ObjectHideFlags: 0
@@ -44724,6 +45963,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &9125221984241019396
 GameObject:
   m_ObjectHideFlags: 0
@@ -45007,6 +46251,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0
 --- !u!1 &9155564815655261879
 GameObject:
   m_ObjectHideFlags: 0
@@ -45326,3 +46575,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14a923dbf756445f393aa6dadda2f9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Maps.FadeableWall
+  room: {fileID: 8714227034839189717}
+  interior:
+    m_Center: {x: 0, y: 1.5, z: 0}
+    m_Extent: {x: 4.85, y: 2.5, z: 3.85}
+  roof: 0

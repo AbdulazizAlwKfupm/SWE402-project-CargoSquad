@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using CargoSquad.AI;
+using CargoSquad.Bunker;
 using CargoSquad.Cargo;
 using CargoSquad.Combat;
 using CargoSquad.Maps;
@@ -32,11 +33,18 @@ namespace CargoSquad.Tests
         static T Field<T>(object owner, string name) =>
             (T)owner.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(owner);
 
-        [SetUp] public void ResetSeeds() => DeploymentSeeds.ResetSession();
+        string previousSave;
+        [SetUp] public void ResetSeeds()
+        {
+            previousSave = BunkerRepository.FilePathOverride;
+            BunkerRepository.FilePathOverride = System.IO.Path.Combine(Application.temporaryCachePath, "Audio-validation-" + System.Guid.NewGuid() + ".json");
+            DeploymentSeeds.ResetSession();
+        }
 
         [UnityTearDown]
         public IEnumerator Cleanup()
         {
+            BunkerRepository.FilePathOverride = previousSave;
             foreach (var device in devices) if (device.added) InputSystem.RemoveDevice(device);
             devices.Clear();
             Time.timeScale = 1;
@@ -239,10 +247,10 @@ namespace CargoSquad.Tests
         }
 
         [UnityTest]
-        public IEnumerator HeavyAndMedicPlayAbilityHurtAndDeathCuesOnce()
+        public IEnumerator AllFourSurvivorsPlayAbilityHurtAndDeathCuesOnce()
         {
             var settings = Resources.Load<PlayerAudioSettings>("CargoSquadPlayerAudio");
-            foreach (int role in new[] { 0, 1 })
+            foreach (int role in new[] { 0, 1, 2, 3 })
             {
                 yield return LoadSeeded(101 + role);
                 foreach (var wolf in Object.FindObjectsByType<MutatedWolfAI>(FindObjectsSortMode.None)) wolf.enabled = false;
@@ -283,8 +291,8 @@ namespace CargoSquad.Tests
                 }
                 else
                 {
-                    Assert.That(voice.clip, Is.SameAs(settings.medicSecondWind));
-                    yield return AssertOutput(voice, "second wind");
+                    Assert.That(voice.clip, Is.SameAs(role == 1 ? settings.medicSecondWind : role == 2 ? settings.scoutReconScan : settings.navyOverdrive));
+                    yield return AssertOutput(voice, "survivor ability " + role);
                 }
                 Assert.That(audio.AbilityCuesPlayed, Is.EqualTo(1), "Cooldown ticking down never retriggers");
 
@@ -306,6 +314,34 @@ namespace CargoSquad.Tests
                 health.ApplyDamage(10f);
                 Assert.That(audio.DeathsPlayed, Is.EqualTo(1));
                 yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AllFourProductionWeaponsAndFootstepsReachAudioOutput()
+        {
+            var keyboard = Add<Keyboard>(); var mouse = Add<Mouse>();
+            for (int role = 0; role < 4; role++)
+            {
+                yield return LoadSeeded(101 + role);
+                var selection = Object.FindFirstObjectByType<CharacterSelection>();
+                selection.SelectCharacter(role); selection.StartSelectedCharacter();
+                Object.FindFirstObjectByType<EnemySpawnDirector>().EndRound();
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = Vector2.zero });
+                yield return new WaitForSeconds(.7f);
+                var carrier = Object.FindFirstObjectByType<CargoInteractor>();
+                var gun = carrier.GetComponent<PlayerWeapon>();
+                Assert.That(gun.Definition.fireClip, Is.Not.Null);
+                Assert.That(gun.TryFire(), Is.True, "Production weapon " + role);
+                yield return AssertOutput(Field<AudioSource>(gun, "audioSource"), "production fire " + role);
+                var body = carrier.GetComponent<Rigidbody>();
+                var start = body.position;
+                var steps = Field<AudioSource>(carrier.GetComponent<PlayerAudio>(), "steps");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D));
+                yield return Until(() => steps.isPlaying, 3f, "grounded footsteps " + role);
+                Assert.That(Vector3.ProjectOnPlane(body.position - start, Vector3.up).magnitude, Is.GreaterThan(1));
+                yield return AssertOutput(steps, "production footsteps " + role);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return null;
             }
         }
 
@@ -392,8 +428,9 @@ namespace CargoSquad.Tests
         {
             yield return LoadSeeded(303);
             Object.FindFirstObjectByType<CharacterSelection>().StartSelectedCharacter();
-            MutatedWolfAI wolf = null;
-            for (int i = 0; i < 30 && !wolf; i++) { yield return null; wolf = Object.FindFirstObjectByType<MutatedWolfAI>(); }
+            var spawned = SpawnAudioEnemies();
+            yield return null;
+            var wolf = spawned.Select(e => e.GetComponent<MutatedWolfAI>()).First(e => e);
             var expected = new Dictionary<MonoBehaviour, string>
             {
                 { wolf, "MutatedWolf" },
@@ -415,6 +452,18 @@ namespace CargoSquad.Tests
             int before = spitterAudio.HurtsPlayed;
             for (int i = 0; i < 4; i++) spitter.GetComponent<Health>().ApplyDamage(1f);
             Assert.That(spitterAudio.HurtsPlayed, Is.EqualTo(before + 1), "One hurt per volley in the seeded mission");
+        }
+
+        static EnemyAudio[] SpawnAudioEnemies()
+        {
+            var director = Object.FindFirstObjectByType<EnemySpawnDirector>();
+            director.EndRound();
+            // The merged mission spawns encounters after deployment; it has no three fixed enemies to enumerate.
+            return director.Entries.Select((entry, i) =>
+            {
+                var instance = Object.Instantiate(entry.prefab, new Vector3(-1.5f + 1.5f * i, 0, -5), Quaternion.identity);
+                return instance.GetComponent<EnemyAudio>();
+            }).ToArray();
         }
 
         /// <summary>Records the real mixed output at the AudioListener.</summary>
@@ -447,7 +496,8 @@ namespace CargoSquad.Tests
             var selection = Object.FindFirstObjectByType<CharacterSelection>(); selection.SelectCharacter(0); selection.StartSelectedCharacter();
             var tap = Object.FindFirstObjectByType<AudioListener>().gameObject.AddComponent<MixTap>();
             var body = Object.FindFirstObjectByType<CargoInteractor>().GetComponent<Rigidbody>();
-            var enemies = Object.FindObjectsByType<EnemyAudio>(FindObjectsSortMode.None);
+            var enemies = SpawnAudioEnemies();
+            yield return null;
             foreach (var enemy in enemies) enemy.gameObject.SetActive(false);
             var scape = Object.FindFirstObjectByType<IndustrialSoundscape>(); var capture = new float[1][];
             void MoveTo(Vector3 p) { body.position = p; body.transform.position = p; body.linearVelocity = Vector3.zero; }
