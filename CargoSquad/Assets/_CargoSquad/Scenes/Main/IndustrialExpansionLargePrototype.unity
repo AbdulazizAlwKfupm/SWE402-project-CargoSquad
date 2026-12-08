@@ -3515,6 +3515,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ad648f445a14bc1b1e812761ce04926, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.IndustrialAtmosphereVfx
+  useSeededModules: 1
   softParticleMaterial: {fileID: 2100000, guid: fe12ec55fa12a8c4494c987113597f07, type: 2}
   sparkMaterial: {fileID: 2100000, guid: 515d5c73f32c4ea42a9608d679e3ae97, type: 2}
   emitters:

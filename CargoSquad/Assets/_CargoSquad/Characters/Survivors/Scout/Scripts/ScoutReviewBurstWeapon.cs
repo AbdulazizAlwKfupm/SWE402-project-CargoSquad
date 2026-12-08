@@ -112,7 +112,7 @@ namespace CargoSquad.Visuals
             Magazine--;
             nextShot = Time.time + (remaining > 0 ? bulletDelay : burstDelay);
             pending = true;
-            preview.Scout.Shoot();
+            preview.Scout.ShootRapid(false);
             // Every committed round plays the definition's fire clip in the same frame its ammo is spent.
             if (Play(ammunition.fireClip)) FireCuesPlayed++;
         }

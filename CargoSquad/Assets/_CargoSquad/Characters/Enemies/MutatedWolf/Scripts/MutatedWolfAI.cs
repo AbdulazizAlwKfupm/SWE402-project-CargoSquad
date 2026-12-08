@@ -44,6 +44,8 @@ namespace CargoSquad.AI
             stunUntil = Time.time + Mathf.Min(duration, maximumStunDuration);
             nextStunAllowed = stunUntil + stunRecoveryImmunity;
             agent.isStopped = true; agent.ResetPath();
+            // Stopping alone lets the agent decelerate (~0.5 m at chase speed); a stun halts it on the spot.
+            agent.velocity = Vector3.zero;
             Animate("Idle");
             return true;
         }
@@ -52,6 +54,11 @@ namespace CargoSquad.AI
         public Vector3 LastKnownPosition => lastKnown;
         public float AttackCooldown => attackCooldown;
         public float BiteDamage => biteDamage;
+        // Read-only timing for presentation; gameplay keeps using the serialized values directly.
+        public float BiteDuration => biteDuration;
+        public float BiteImpactTime => biteDuration * biteImpactFraction;
+        public float AttackRange => attackRange;
+        public float StunRemaining => State == WolfState.Stunned ? Mathf.Max(0f, stunUntil - Time.time) : 0f;
         /// <summary>Raised at the bite's impact frame (not for bites cancelled by stun or death).</summary>
         public event System.Action BiteContact;
         private NavMeshAgent agent;

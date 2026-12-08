@@ -26,7 +26,7 @@ MonoBehaviour:
   spreadPattern: 0
   endRangeDamageMultiplier: 1
   noiseRadius: 9
-  stunDuration: 1.2
+  stunDuration: 3
   supportsCarrying: 1
   carryingSpreadMultiplier: 1.5
   sprintSpreadMultiplier: 1.2

@@ -50,6 +50,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   impactSplash: {fileID: 6903454064384410896, guid: dc9f7b71482beb84686ef15db0957a47, type: 3}
+  cargoAcidDamage: 8
 --- !u!1001 &8334813725142698339
 PrefabInstance:
   m_ObjectHideFlags: 0

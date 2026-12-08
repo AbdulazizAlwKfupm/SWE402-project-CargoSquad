@@ -169,7 +169,8 @@ namespace CargoSquad.Visuals
             if (!Unlimited) Magazine--;
             nextShot = Time.time + 1f / rifle.shotsPerSecond;
             pending = true;
-            visual.Shoot();
+            if (medic) visual.Shoot();
+            else visual.ShootRapid(true);
             Play(rifle.fireClip);
         }
 

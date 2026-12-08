@@ -29,6 +29,23 @@ namespace CargoSquad.AI
         [SerializeField, Min(.1f)] float swipeCooldown = 1f;
         [SerializeField, Range(0,1)] float contactFrame = 23f / 42f;
         [SerializeField, Min(0)] float stunImmunity = 1.2f;
+        [Header("Presentation (visual only)")]
+        [SerializeField] MonsterPresentation presentation = new MonsterPresentation
+        {
+            fastEnter = 2.6f, fastExit = 2.3f, slowEnter = .3f, slowExit = .15f,
+            fastClipSpeed = 3.1f, slowClipSpeed = 2.08f, maxGaitRate = 1.15f, gaitBlend = .2f, recoveryBlend = .3f,
+            stunLoopStart = .5f, stunTrembleDegrees = 1.4f
+        };
+        [Tooltip("Normalized frame where the claw visibly sweeps through. The melee clip is time-warped so this pose " +
+                 "lands on the contact time above; combat timing is unchanged.")]
+        [SerializeField, Range(0, 1)] float meleeImpactPose = 20f / 42f;
+        float meleeStarted, meleeLength = 1.4f;
+        /// <summary>Melee progress in the authored clip's timeline (0..1), in real seconds since the swipe began.</summary>
+        public float MeleeClock => (Time.time - meleeStarted) / meleeLength;
+        public float MeleeContactTime => contactFrame * meleeLength;
+        public float MeleeImpactPose => meleeImpactPose;
+        public MonsterPresentation Presentation => presentation;
+        public Transform Mouth => mouth;
 
         public SpitterState State { get; private set; }
         /// <summary>Raised when an acid glob actually leaves the mouth, and at the claw swipe's contact frame.</summary>
@@ -55,6 +72,9 @@ namespace CargoSquad.AI
             home = transform.position;
             homeRotation = transform.rotation;
             EnemyAudio.Ensure(this);
+            presentation.Initialize(animator, agent, Clips[(int)SpitterState.Idle], Clips[(int)SpitterState.Walk],
+                Clips[(int)SpitterState.Run], Clips[(int)SpitterState.Stunned], "Stunned");
+            meleeLength = presentation.ClipLength("MeleeSwipe", meleeLength);
         }
 
         void OnEnable()
@@ -92,7 +112,26 @@ namespace CargoSquad.AI
             if (State == state) return;
             State = state;
             spent = false;
-            animator.CrossFadeInFixedTime(Clips[(int)state], .055f, 0, 0f);
+            if (state == SpitterState.MeleeSwipe) meleeStarted = Time.time;
+            // Idle, Walk and Run are shown by real agent speed in Present(); actions keep the clip as their clock.
+            if (state is SpitterState.Idle or SpitterState.Walk or SpitterState.Run) return;
+            presentation.ShowAction(Clips[(int)state], .055f);
+        }
+
+        void Present()
+        {
+            if (!animator || State == SpitterState.Death || health.IsDead) return;
+            if (State == SpitterState.Stunned) presentation.HoldStun();
+            else if (State == SpitterState.MeleeSwipe)
+                // Time-warp only the visual: the claw reaches its sweep pose exactly at contact, then finishes on time.
+                animator.speed = MeleeClock < contactFrame ? meleeImpactPose / Mathf.Max(.01f, contactFrame)
+                    : (1f - meleeImpactPose) / Mathf.Max(.01f, 1f - contactFrame);
+            else if (State is SpitterState.Idle or SpitterState.Walk or SpitterState.Run) presentation.Locomotion();
+        }
+
+        void LateUpdate()
+        {
+            if (!health.IsDead) presentation.Tremble();
         }
 
         void React(float current, float maximum)
@@ -121,6 +160,7 @@ namespace CargoSquad.AI
             immuneUntil = recoverAt + stunImmunity;
             nextAttack = Mathf.Max(nextAttack, recoverAt + .35f);
             Enter(SpitterState.Stunned);
+            presentation.StunEndsAt(recoverAt);
             return true;
         }
 
@@ -202,7 +242,8 @@ namespace CargoSquad.AI
                 }
                 nextAttack = Time.time + spitCooldown;
             }
-            if (State == SpitterState.MeleeSwipe && !spent && pose.normalizedTime >= contactFrame)
+            float clock = State == SpitterState.MeleeSwipe ? MeleeClock : pose.normalizedTime;
+            if (State == SpitterState.MeleeSwipe && !spent && clock >= contactFrame)
             {
                 spent = true;
                 SwipeContact?.Invoke(); // Notification only (audio).
@@ -214,12 +255,18 @@ namespace CargoSquad.AI
                 }
                 nextAttack = Time.time + swipeCooldown;
             }
-            if (pose.normalizedTime < 1f) return false;
+            if (clock < 1f) return false;
             Enter(SpitterState.Idle);
             return true;
         }
 
         void Update()
+        {
+            Think();
+            if (Time.timeScale > 0f) Present();
+        }
+
+        void Think()
         {
             if (Time.timeScale <= 0f || health.IsDead || !agent.enabled || !agent.isOnNavMesh) return;
             if (State == SpitterState.Stunned && Time.time < recoverAt) return;

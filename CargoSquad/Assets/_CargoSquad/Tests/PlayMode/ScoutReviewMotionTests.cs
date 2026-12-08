@@ -94,7 +94,7 @@ namespace CargoSquad.Tests
                     if(frame==197)runSpeed=Vector3.Distance(root.position,start)*60/18;
                     if(frame==129)yawError=Vector3.Angle(Vector3.ProjectOnPlane(scout.MuzzlePoint.forward,Vector3.up),Vector3.right);
                     walked |= state.IsName("Walk"); ran |= state.IsName("Run");
-                    shot |= frame>=145 && frame<166 && scout.Animator.GetCurrentAnimatorStateInfo(1).IsName("Shoot") && scout.Animator.GetLayerWeight(1)>.5f;
+                    shot |= frame>=145 && frame<166 && (Vector3)typeof(ScoutReconVisual).GetField("appliedRecoilOffset", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(scout) != Vector3.zero;
                     if(frame>=36 && frame<95)
                     {
                         Vector3 ankle=root.InverseTransformPoint(boot.position);

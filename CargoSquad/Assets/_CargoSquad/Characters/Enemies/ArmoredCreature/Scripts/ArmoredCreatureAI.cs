@@ -26,6 +26,18 @@ namespace CargoSquad.AI
         [SerializeField, Range(0, 1)] private float smashContact = 32f / 54f;
         [Header("Stun")]
         [SerializeField, Min(0)] private float stunRecoveryImmunity = 1.2f;
+        [Header("Presentation (visual only)")]
+        [Tooltip("Normalized frames where the claw visibly sweeps through and the fists visibly hit the ground. " +
+                 "The clip is time-warped so these poses land on the contact times above; combat timing is unchanged.")]
+        [SerializeField, Range(0, 1)] private float swipeImpactPose = 20f / 42f;
+        [SerializeField, Range(0, 1)] private float smashImpactPose = 29f / 54f;
+        [SerializeField] private MonsterPresentation presentation = new MonsterPresentation
+        {
+            fastEnter = 1.5f, fastExit = 1.2f, slowEnter = .25f, slowExit = .12f,
+            fastClipSpeed = 2.04f, slowClipSpeed = 1.02f, maxGaitRate = 1f, gaitBlend = .3f, recoveryBlend = .35f,
+            stunLoopStart = .5f, stunTrembleDegrees = 1f
+        };
+        private float attackStarted, swipeLength = 1.4f, smashLength = 1.8f;
 
         [System.NonSerialized] public bool SpawnEncounter;
         private NavMeshAgent agent;
@@ -49,9 +61,16 @@ namespace CargoSquad.AI
                 return false;
             var pose = animator.GetCurrentAnimatorStateInfo(0);
             if (pose.fullPathHash == Clips[(int)ArmoredState.GroundSmash])
-                progress = Mathf.Clamp01(pose.normalizedTime / Mathf.Max(.001f, smashContact));
+                progress = Mathf.Clamp01(AttackClock / Mathf.Max(.001f, smashContact));
             return true;
         }
+        public MonsterPresentation Presentation => presentation;
+        /// <summary>Attack progress in the authored clip's timeline (0..1), measured in real seconds since the attack began.</summary>
+        public float AttackClock => (Time.time - attackStarted) / (State == ArmoredState.GroundSmash ? smashLength : swipeLength);
+        public float SwipeContactTime => swipeContact * swipeLength;
+        public float SmashContactTime => smashContact * smashLength;
+        public float SwipeImpactPose => swipeImpactPose;
+        public float SmashImpactPose => smashImpactPose;
         private static readonly int[] Clips = System.Array.ConvertAll(
             System.Enum.GetNames(typeof(ArmoredState)), name => Animator.StringToHash("Base Layer." + name));
 
@@ -61,6 +80,10 @@ namespace CargoSquad.AI
             health = GetComponent<Health>();
             guardPoint = transform.position;
             EnemyAudio.Ensure(this);
+            presentation.Initialize(animator, agent, Clips[(int)ArmoredState.Idle], Clips[(int)ArmoredState.Walk],
+                Clips[(int)ArmoredState.Charge], Clips[(int)ArmoredState.Stunned], "Stunned");
+            swipeLength = presentation.ClipLength("HeavySwipe", swipeLength);
+            smashLength = presentation.ClipLength("GroundSmash", smashLength);
         }
 
         private void OnEnable()
@@ -100,8 +123,30 @@ namespace CargoSquad.AI
         {
             if (State == state) return;
             State = state;
-            // The sampled attack playhead is the single clock for wind-up, contact and recovery.
-            animator.CrossFadeInFixedTime(Clips[(int)state], .065f, 0, 0f);
+            // Attacks run on a real-time clock in the authored clip's timeline (same seconds as the clip at 1x).
+            if (Attacking) attackStarted = Time.time;
+            // Idle, Walk and Charge are shown by real agent speed in Present(); other states play directly.
+            if (state is ArmoredState.Idle or ArmoredState.Walk or ArmoredState.Charge) return;
+            presentation.ShowAction(Clips[(int)state], .065f);
+        }
+
+        private void Present()
+        {
+            if (!animator || health.IsDead || State == ArmoredState.Death) return;
+            if (State == ArmoredState.Stunned) presentation.HoldStun();
+            else if (Attacking)
+            {
+                // Time-warp only the visual: reach the impact pose exactly at the contact time, then finish on time.
+                float contact = State == ArmoredState.HeavySwipe ? swipeContact : smashContact;
+                float pose = State == ArmoredState.HeavySwipe ? swipeImpactPose : smashImpactPose;
+                animator.speed = AttackClock < contact ? pose / Mathf.Max(.01f, contact) : (1f - pose) / Mathf.Max(.01f, 1f - contact);
+            }
+            else if (State != ArmoredState.Hurt) presentation.Locomotion();
+        }
+
+        private void LateUpdate()
+        {
+            if (!health.IsDead) presentation.Tremble();
         }
 
         private void OnHealth(float current, float maximum)
@@ -132,6 +177,7 @@ namespace CargoSquad.AI
             immuneUntil = recoverAt + stunRecoveryImmunity;
             nextAttack = Mathf.Max(nextAttack, recoverAt + attackRecovery);
             Play(ArmoredState.Stunned);
+            presentation.StunEndsAt(recoverAt);
             return true;
         }
 
@@ -147,13 +193,20 @@ namespace CargoSquad.AI
 
         private void Update()
         {
+            Think();
+            if (Time.timeScale > 0) Present();
+        }
+
+        private void Think()
+        {
             if (Time.timeScale <= 0 || health.IsDead || !agent.isOnNavMesh) return;
             if (State == ArmoredState.Stunned && Time.time < recoverAt) return;
             if (Attacking || State == ArmoredState.Hurt)
             {
                 var pose = animator.GetCurrentAnimatorStateInfo(0);
                 if (pose.fullPathHash != Clips[(int)State]) return;
-                if (Attacking && !contactSpent && pose.normalizedTime >=
+                float clock = Attacking ? AttackClock : pose.normalizedTime;
+                if (Attacking && !contactSpent && clock >=
                     (State == ArmoredState.HeavySwipe ? swipeContact : smashContact))
                 {
                     contactSpent = true;
@@ -167,7 +220,7 @@ namespace CargoSquad.AI
                                 -offset, powerful: true);
                     }
                 }
-                if (pose.normalizedTime < 1f) return;
+                if (clock < 1f) return;
                 if (Attacking) nextAttack = Time.time + attackRecovery;
             }
             Vector3 target = player ? player.transform.position : guardPoint;

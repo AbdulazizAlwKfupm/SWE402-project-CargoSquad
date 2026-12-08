@@ -1,3 +1,4 @@
+using CargoSquad.Cargo;
 using CargoSquad.Combat;
 using CargoSquad.Player;
 using UnityEngine;
@@ -9,11 +10,13 @@ namespace CargoSquad.AI
         [SerializeField, Min(.01f)] float radius = .10f;
         [SerializeField] LayerMask collisionMask = ~0;
         [SerializeField] AcidImpactSplash impactSplash;
+        [SerializeField, Min(0f), InspectorName("Cargo Acid Damage")] float cargoAcidDamage = 8f;
         // Shared scratch space for synchronous physics queries on Unity's main thread.
         static readonly RaycastHit[] Contacts = new RaycastHit[16];
         Vector3 velocity;
         Transform source;
         float damage, remaining;
+        bool resolved;
 
         public void Launch(Transform owner, Vector3 target, float speed, float amount, float range)
         {
@@ -27,6 +30,7 @@ namespace CargoSquad.AI
 
         void FixedUpdate()
         {
+            if (resolved) return;
             float step = Mathf.Min(remaining, velocity.magnitude * Time.fixedDeltaTime);
             Vector3 from = transform.position;
             Vector3 direction = transform.forward;
@@ -49,6 +53,7 @@ namespace CargoSquad.AI
             }
             if (first.collider)
             {
+                resolved = true;
                 var player = first.collider.GetComponentInParent<PlayerController>();
                 if (impactSplash)
                 {
@@ -76,13 +81,25 @@ namespace CargoSquad.AI
                         .Burst(player ? first.collider.transform : null);
                 }
                 if (player && player.isActiveAndEnabled)
-                    player.GetComponent<Health>()?.ApplyDamageFrom(damage, -direction);
+                    DamageSurvivorAndCarriedCargo(player, direction);
                 Destroy(gameObject);
                 return;
             }
             transform.position += direction * step;
             remaining -= step;
-            if (remaining <= 0f) Destroy(gameObject);
+            if (remaining <= 0f) { resolved = true; Destroy(gameObject); }
+        }
+
+        void DamageSurvivorAndCarriedCargo(PlayerController player, Vector3 direction)
+        {
+            if (!player.TryGetComponent(out Health health) || health.IsDead) return;
+            player.TryGetComponent(out CargoInteractor carrier);
+            // Snapshot the authoritative crate before health callbacks can change the mission or load.
+            var carried = carrier ? carrier.CarriedCargo : null;
+            float previous = health.Current;
+            health.ApplyDamageFrom(damage, -direction);
+            if (carried && health.Current < previous)
+                carrier.ApplyCarriedImpact(carried, cargoAcidDamage, 0f);
         }
     }
 }

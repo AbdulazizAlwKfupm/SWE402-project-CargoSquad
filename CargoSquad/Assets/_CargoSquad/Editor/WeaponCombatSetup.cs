@@ -34,7 +34,7 @@ namespace CargoSquad.Editor
                 Object.DestroyImmediate(obj);
             }
             var heavy = Create("HeavyShotgun", WeaponType.Shotgun, 12, 5, 60, 7, 5, 20, 1.25f, 1.6f, 20, 0, false);
-            var medic = Create("MedicStun", WeaponType.Stun, 6, 6, 20, 1, 4, 12, 1.5f, 1.3f, 9, 1.2f, false);
+            var medic = Create("MedicStun", WeaponType.Stun, 6, 6, 20, 1, 4, 12, 1.5f, 1.3f, 9, 3f, false);
             Create("ScoutPistol", WeaponType.Pistol, 22, 8, 18, 1, 8, 32, 3, 1.3f, 14, 0, false);
             Create("NavyRifle", WeaponType.Rifle, 14, 10, 12, 1, 24, 96, 7, 1.8f, 22, 0, true);
             const string scenePath = "Assets/_CargoSquad/Scenes/Main/IndustrialDistrict.unity";

@@ -55,6 +55,12 @@ namespace CargoSquad.Player
 
         public SurvivorKind Kind { get; private set; }
         public bool IsCharging => remaining > 0f;
+        /// <summary>Presentation cue raised once, after the Medic restore has already been applied.</summary>
+        public event System.Action MedicRestoreActivated;
+        /// <summary>Presentation cue raised once, after a successful Scout scan activation.</summary>
+        public event System.Action ScoutScanActivated;
+        /// <summary>Presentation cue raised once, after a successful Navy unlimited-ammo activation.</summary>
+        public event System.Action NavyOverdriveActivated;
         public float CooldownDuration => Kind switch {SurvivorKind.Heavy=>chargeCooldown,SurvivorKind.Medic=>medicCooldown,SurvivorKind.Scout=>scoutCooldown,_=>navyCooldown};
         public float CooldownRemaining => Mathf.Max(0f, readyAt - Time.time);
         public float ChargeDistance => chargeDistance;
@@ -134,6 +140,7 @@ namespace CargoSquad.Player
                 stamina.RestoreTo(100f);
                 if (visualEffects) visualEffects.Restore();
                 readyAt = Time.time + medicCooldown;
+                MedicRestoreActivated?.Invoke();
             }
             else if(Kind==SurvivorKind.Scout || Kind==SurvivorKind.Navy)
             {
@@ -144,8 +151,13 @@ namespace CargoSquad.Player
                     GetComponent<PlayerWeapon>().CancelReload();
                     powerStarted = Time.time;
                     if (visualEffects && rig) visualEffects.Ammo(rig.MuzzlePoint, true);
+                    NavyOverdriveActivated?.Invoke();
                 }
-                else if (visualEffects) visualEffects.Scan();
+                else
+                {
+                    if (visualEffects) visualEffects.Scan();
+                    ScoutScanActivated?.Invoke();
+                }
             }
             else
             {

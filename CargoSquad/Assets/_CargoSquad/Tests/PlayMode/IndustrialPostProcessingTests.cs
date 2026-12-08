@@ -36,18 +36,12 @@ namespace CargoSquad.Tests
             Assert.IsNull(Shader.Find("CargoSquad/Industrial/District Mist"));
             Assert.IsNull(GameObject.Find("Seeded District Mist"));
             var atmosphere = GameObject.Find("Industrial Atmosphere");
-            var particles = atmosphere.GetComponentsInChildren<ParticleSystem>();
-            CollectionAssert.AreEquivalent(new[] { "West Wall Service Pipe Steam", "Warehouse Interior Dust",
-                "East Boundary Rubble Dust", "East Warehouse Electrical Cabinet Sparks" }, particles.Select(p => p.name));
-
             var selection = Object.FindFirstObjectByType<CharacterSelection>();
             selection.StartSelectedCharacter();
-            var timeout = Time.realtimeSinceStartup + 5f;
-            while ((particles[0].particleCount == 0 || particles[1].particleCount == 0 ||
-                particles[2].particleCount == 0) && Time.realtimeSinceStartup < timeout)
-                yield return null;
-            foreach (var ambient in particles.Where(p => !p.name.EndsWith("Sparks")))
-                Assert.Greater(ambient.particleCount, 0, ambient.name);
+            yield return null;
+            Assert.IsTrue(generator.ExtractionGroup.Find("Rotor downwash dust"));
+            Assert.IsTrue(generator.Bindings.Any(binding =>
+                binding.module.GetComponentsInChildren<ParticleSystem>().Any(p => p.name == "Generator exhaust steam")));
 
             var camera = Camera.main;
             Assert.IsTrue(camera.orthographic);

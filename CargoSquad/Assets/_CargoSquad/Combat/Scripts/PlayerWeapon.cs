@@ -18,6 +18,15 @@ namespace CargoSquad.Combat
         [SerializeField] private float groundHeight;
         [SerializeField] private float groundOffset = .035f;
         [SerializeField] private int spreadSeed = 402;
+        [Header("Navy laser sight (visual only)")]
+        [SerializeField] private bool navyLaserSight = true;
+        [SerializeField] private Color laserColor = new Color(1f, .1f, .07f, .85f);
+        [SerializeField, Range(.002f, .05f)] private float laserWidth = .012f;
+        [SerializeField] private bool laserDot = true;
+        [SerializeField, Range(.01f, .15f)] private float laserDotSize = .045f;
+        private LineRenderer laserLine, laserDotLine;
+        private readonly RaycastHit[] laserHits = new RaycastHit[32];
+        private readonly Vector3[] laserPoints = new Vector3[2];
         private Health health;
         private CargoInteractor carrier;
         private CharacterAbility ability;
@@ -70,6 +79,8 @@ namespace CargoSquad.Combat
             (Reloading ? "   RELOADING" : Time.time < noticeUntil ? "   " + notice : "");
         public event Action Changed;
         public event Action Fired;
+        public int FireCuesPlayed { get; private set; }
+        public AudioClip LastFireCue { get; private set; }
         public event Action<Transform> ShotgunFired;
         public event Action<Vector3, Transform> StunShotResolved;
         // Audible reload cues only; never forwarded to AI GameplayNoise.
@@ -85,6 +96,7 @@ namespace CargoSquad.Combat
             if (conePrefab) { cone = Instantiate(conePrefab); cone.Hide(); }
             var obj = new GameObject("Weapon feedback"); obj.transform.SetParent(transform, false);
             feedback = obj.AddComponent<WeaponFeedback>(); feedback.Initialize(feedbackMaterial);
+            gameObject.AddComponent<LaserSightDriver>().Weapon = this;
             audioSource = gameObject.AddComponent<AudioSource>(); audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0;
             shellReloadSource = gameObject.AddComponent<AudioSource>();
@@ -182,8 +194,76 @@ namespace CargoSquad.Combat
             {
                 Vector3 origin = ShotOrigin;
                 if (!productionPixelWeapon) origin.y = groundHeight + groundOffset;
-                if (IsAiming && CanUse) cone.Show(origin, AimDirection, EffectiveRange, EffectiveConeAngle);
+                // The laser replaces Navy's zero-angle cone line when it is in use.
+                if (IsAiming && CanUse && !UsesLaser) cone.Show(origin, AimDirection, EffectiveRange, EffectiveConeAngle);
                 else cone.Hide();
+            }
+
+        }
+        private bool UsesLaser => navyLaserSight && productionPixelWeapon && ability && ability.Kind == SurvivorKind.Navy;
+        public bool LaserVisible => laserLine && laserLine.enabled;
+        public Vector3 LaserStart { get; private set; }
+        public Vector3 LaserEnd { get; private set; }
+        public bool LaserBlocked { get; private set; }
+        public int LaserRendererCount => (laserLine ? 1 : 0) + (laserDotLine ? 1 : 0);
+        // Same mask, trigger rule and self filter as TryFire, so the laser and the bullet stop at the same collider.
+        private bool NearestShotHit(Vector3 origin, Vector3 direction, float range, out RaycastHit nearest)
+        {
+            nearest = default; bool found = false;
+            int count = Physics.RaycastNonAlloc(origin, direction, laserHits, range, hitMask, QueryTriggerInteraction.Ignore);
+            RaycastHit[] hits = laserHits;
+            if (count == laserHits.Length) { hits = Physics.RaycastAll(origin, direction, range, hitMask, QueryTriggerInteraction.Ignore); count = hits.Length; }
+            for (int i = 0; i < count; i++)
+            {
+                if (hits[i].collider.transform.IsChildOf(transform)) continue;
+                if (!found || hits[i].distance < nearest.distance) { nearest = hits[i]; found = true; }
+            }
+            return found;
+        }
+        private LineRenderer MakeLaserLine(string name)
+        {
+            var obj = new GameObject(name); obj.transform.SetParent(transform, false);
+            var line = obj.AddComponent<LineRenderer>();
+            line.sharedMaterial = feedbackMaterial; line.useWorldSpace = true; line.positionCount = 2;
+            line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; line.receiveShadows = false;
+            line.numCapVertices = 0; line.alignment = LineAlignment.View; line.enabled = false;
+            return line;
+        }
+        internal void UpdateLaser()
+        {
+            // On only while the production aim input is held or a shot just fired (not merely facing the cursor).
+            bool show = UsesLaser && CanUse && (IsAiming || Time.time < facingUntil) &&!carrier.CarriedCargo && !Reloading &&
+                        !(genericVisual && (genericVisual.ReloadGestureActive || genericVisual.IsDeadPose));
+            if (!show)
+            {
+                if (laserLine) laserLine.enabled = false;
+                if (laserDotLine) laserDotLine.enabled = false;
+                return;
+            }
+            if (!laserLine) laserLine = MakeLaserLine("Navy laser sight");
+            if (laserDot && !laserDotLine) laserDotLine = MakeLaserLine("Navy laser dot");
+            Vector3 origin = ShotOrigin, dir = AimDirection;
+            float range = EffectiveRange;
+            LaserBlocked = NearestShotHit(origin, dir, range, out var hit);
+            // Pull the end back slightly off the surface so the line never z-fights with it.
+            Vector3 end = LaserBlocked ? hit.point - dir * .01f : origin + dir * range;
+            LaserStart = origin; LaserEnd = end;
+            laserPoints[0] = origin; laserPoints[1] = end;
+            laserLine.SetPositions(laserPoints);
+            laserLine.startWidth = laserWidth; laserLine.endWidth = laserWidth * .7f;
+            laserLine.startColor = laserColor; laserLine.endColor = laserColor;
+            laserLine.enabled = true;
+            if (laserDotLine)
+            {
+                bool dot = laserDot && LaserBlocked;
+                laserDotLine.enabled = dot;
+                if (dot)
+                {
+                    laserPoints[0] = end - dir * laserDotSize * .5f; laserPoints[1] = end;
+                    laserDotLine.SetPositions(laserPoints);
+                    laserDotLine.startWidth = laserDotLine.endWidth = laserDotSize;
+                    laserDotLine.startColor = laserDotLine.endColor = laserColor;
+                }
             }
         }
         private void CancelAim(bool requireRelease)
@@ -285,7 +365,10 @@ namespace CargoSquad.Combat
                 Play(Definition.emptyClip); Changed?.Invoke(); return false;
             }
             if(!ability.UnlimitedAmmo) Magazine--; nextShot = Time.time + 1 / Mathf.Max(.1f, Definition.shotsPerSecond);
-            facingUntil = Time.time + .18f; Changed?.Invoke(); Fired?.Invoke(); Play(Definition.fireClip);
+            facingUntil = Time.time + .18f; Changed?.Invoke(); Fired?.Invoke();
+            // A whole-burst recording plays on the burst's first accepted round only (burstRemaining is still 0 then).
+            AudioClip fireCue = !Definition.burstFireClip ? Definition.fireClip : burstRemaining == 0 ? Definition.burstFireClip : null;
+            if (fireCue) { Play(fireCue); FireCuesPlayed++; LastFireCue = fireCue; }
             Vector3 origin = ShotOrigin;
             carrier.EmitNoise(new GameplayNoise(origin, Definition.noiseRadius));
             Color color = Definition.effectColor;
@@ -341,6 +424,7 @@ namespace CargoSquad.Combat
         {
             if (health) health.Died -= CancelReload;
             CancelAim(true); CancelReload(); if (feedback) feedback.Clear();
+            if (laserLine) laserLine.enabled = false; if (laserDotLine) laserDotLine.enabled = false;
         }
         private void OnDestroy() { if (cone) Destroy(cone.gameObject); }
     }

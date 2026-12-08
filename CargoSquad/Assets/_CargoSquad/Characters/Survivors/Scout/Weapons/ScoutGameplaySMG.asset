@@ -36,6 +36,7 @@ MonoBehaviour:
   fireClip: {fileID: 8300000, guid: 88ed4848d17144c1c9b35cee23e67da3, type: 3}
   emptyClip: {fileID: 8300000, guid: b4e6e76dfd1654be3b9f18f51fc6638f, type: 3}
   reloadClip: {fileID: 8300000, guid: c1819521898d74e2ab5e35a469c0e87d, type: 3}
+  burstFireClip: {fileID: 8300000, guid: 1618b6bcd43c0944da22fc0be035dd60, type: 3}
   shellInsertInterval: 0.65
   shellInsertClip: {fileID: 0}
   reloadFinishClip: {fileID: 0}

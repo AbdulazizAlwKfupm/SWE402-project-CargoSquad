@@ -24,12 +24,15 @@ namespace CargoSquad.Combat
         public SpreadPattern spreadPattern;
         [Range(0, 1)] public float endRangeDamageMultiplier = .35f;
         [Min(0)] public float noiseRadius = 20;
-        [Min(0)] public float stunDuration;
+        [Min(0), Tooltip("Seconds a confirmed hit stuns a monster. Monster caps and post-stun immunity still apply.")]
+        public float stunDuration;
         public bool supportsCarrying = true;
         [Min(1)] public float carryingSpreadMultiplier = 1.5f;
         [Min(1)] public float sprintSpreadMultiplier = 1.2f;
         public Color effectColor = new Color(1, .75f, .35f);
         public AudioClip fireClip, emptyClip, reloadClip;
+        [Tooltip("Optional recording of a whole burst. When set, it plays once per accepted burst and replaces the per-round fireClip.")]
+        public AudioClip burstFireClip;
         [Header("Shotgun shell reload only")]
         [Min(.05f)] public float shellInsertInterval = .65f;
         public AudioClip shellInsertClip, reloadFinishClip;
