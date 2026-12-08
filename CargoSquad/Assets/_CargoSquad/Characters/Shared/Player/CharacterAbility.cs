@@ -33,12 +33,18 @@ namespace CargoSquad.Player
         public bool ScanActive=>Kind==SurvivorKind.Scout && Time.time<activeUntil && !health.IsDead && (!carrier || !carrier.CarriedCargo);
         public bool UnlimitedAmmo=>Kind==SurvivorKind.Navy && Time.time<activeUntil && !health.IsDead && (!carrier || !carrier.CarriedCargo);
         public float ScanRadius=>scanRadius;
+        public float ScanTimeRemaining => ScanActive ? activeUntil - Time.time : 0f;
         private Rigidbody body;
         private CapsuleCollider capsule;
         private PlayerStamina stamina;
         private CargoInteractor carrier;
         private Health health;
         private SurvivorVisual visual;
+        private ReviewAbilityEffects visualEffects;
+        private ScoutReconVisual rig;
+        private NavyReviewRifleGlow rifleGlow;
+        private bool poweredLastFrame;
+        private float powerStarted, glowFadesAt;
         private float readyAt;
         private float remaining;
         private Vector3 direction;
@@ -62,9 +68,13 @@ namespace CargoSquad.Player
             health = GetComponent<Health>();
         }
 
-        public void Configure(SurvivorKind kind, SurvivorVisual activeVisual)
+        public void Configure(SurvivorKind kind, SurvivorVisual activeVisual, bool useApprovedPresentation = false)
         {
+            ClearPresentation();
             CancelCharge(); Kind = kind; visual = activeVisual;
+            visualEffects = useApprovedPresentation && visual ? visual.GetComponent<ReviewAbilityEffects>() : null;
+            rig = visual ? visual.GetComponent<ScoutReconVisual>() : null;
+            rifleGlow = useApprovedPresentation && visual ? visual.GetComponent<NavyReviewRifleGlow>() : null;
             selected = true; readyAt = 0f;activeUntil=0;
             // Guard both event orderings: Start on pointer-up and a press still held when UI disappears.
             blockedThroughFrame = Time.frameCount + 1; waitForRelease = true;
@@ -75,7 +85,29 @@ namespace CargoSquad.Player
             if (waitForRelease && Time.frameCount > blockedThroughFrame &&
                 (Mouse.current == null || !Mouse.current.leftButton.isPressed) && (Gamepad.current==null || !Gamepad.current.leftShoulder.isPressed)) waitForRelease = false;
             if ((Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame) || (Gamepad.current!=null && Gamepad.current.leftShoulder.wasPressedThisFrame)) TryActivate();
-            if (health.IsDead || (carrier && carrier.CarriedCargo)) {CancelCharge();activeUntil=0;}
+            bool eligible = visual && visual.gameObject.activeInHierarchy && !health.IsDead &&
+                (!carrier || !carrier.CarriedCargo);
+            if (!eligible)
+            {
+                CancelCharge();
+                activeUntil = 0;
+                ClearPresentation();
+                return;
+            }
+            if (Kind == SurvivorKind.Heavy && visualEffects) visualEffects.ObserveBash(IsCharging, true);
+            if (Kind == SurvivorKind.Navy && rifleGlow)
+            {
+                if (poweredLastFrame && !UnlimitedAmmo)
+                {
+                    glowFadesAt = Time.time + .26f;
+                    if (visualEffects && rig) visualEffects.Ammo(rig.MuzzlePoint, false);
+                }
+                poweredLastFrame = UnlimitedAmmo;
+                float remaining = Mathf.Clamp01((glowFadesAt - Time.time) / .26f);
+                float power = UnlimitedAmmo ? 1f + .38f * (1f - Mathf.SmoothStep(0f, 1f, (Time.time - powerStarted) / .22f)) :
+                    Mathf.SmoothStep(0f, 1f, remaining) * (.8f + .2f * Mathf.Cos(Time.time * 66f));
+                rifleGlow.SetPower(1.45f * power);
+            }
         }
 
         public bool PointerOverUI()
@@ -94,25 +126,33 @@ namespace CargoSquad.Player
         {
             if (!enabled || !selected || !visual || !visual.gameObject.activeInHierarchy ||
                 Time.timeScale <= 0f || health.IsDead || (carrier && carrier.CarriedCargo) ||
+                (rig && rig.Phase != ScoutReconVisual.LoadPhase.Ready) ||
                 waitForRelease || Time.frameCount <= blockedThroughFrame || IsCharging ||
                 CooldownRemaining > 0f || PointerOverUI()) return false;
             if (Kind == SurvivorKind.Medic)
             {
                 stamina.RestoreTo(100f);
+                if (visualEffects) visualEffects.Restore();
                 readyAt = Time.time + medicCooldown;
             }
             else if(Kind==SurvivorKind.Scout || Kind==SurvivorKind.Navy)
             {
                 activeUntil=Time.time+(Kind==SurvivorKind.Scout?scanDuration:overdriveDuration);
                 readyAt=Time.time+CooldownDuration;
-                if(Kind==SurvivorKind.Navy)GetComponent<CargoSquad.Combat.PlayerWeapon>().CancelReload();
+                if (Kind == SurvivorKind.Navy)
+                {
+                    GetComponent<PlayerWeapon>().CancelReload();
+                    powerStarted = Time.time;
+                    if (visualEffects && rig) visualEffects.Ammo(rig.MuzzlePoint, true);
+                }
+                else if (visualEffects) visualEffects.Scan();
             }
             else
             {
                 direction = Vector3.ProjectOnPlane(visual.transform.forward, Vector3.up).normalized;
                 remaining = chargeDistance;
                 readyAt = Time.time + chargeCooldown;
-                if (visual.Animator)
+                if (visual.Animator && !visual.GetComponent<HeavySoldierHandling>())
                 {
                     visual.Animator.SetFloat("BashSpeed", 0.65f / (chargeDistance / chargeSpeed + 0.08f));
                     visual.Animator.SetTrigger("Bash");
@@ -161,6 +201,19 @@ namespace CargoSquad.Player
         }
 
         public void CancelCharge() => remaining = 0f;
-        private void OnDisable() => CancelCharge();
+        private void ClearPresentation()
+        {
+            poweredLastFrame = false;
+            glowFadesAt = 0;
+            if (rifleGlow) rifleGlow.SetPower(0f);
+            if (visualEffects) visualEffects.Clear();
+        }
+
+        private void OnDisable()
+        {
+            CancelCharge();
+            activeUntil = 0;
+            ClearPresentation();
+        }
     }
 }

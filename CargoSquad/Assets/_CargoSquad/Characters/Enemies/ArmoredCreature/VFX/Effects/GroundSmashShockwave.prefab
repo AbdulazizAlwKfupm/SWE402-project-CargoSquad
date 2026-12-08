@@ -155,8 +155,8 @@ MonoBehaviour:
   dust: {fileID: 880415931834242689}
   waveRadius: 2.45
   waveDuration: 0.42
-  dustIntensity: 1
-  debrisCount: 10
+  dustIntensity: 0.75
+  debrisCount: 8
   debrisSize: 0.11
 --- !u!1 &4992604458494059986
 GameObject:

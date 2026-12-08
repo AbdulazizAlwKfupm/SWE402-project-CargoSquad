@@ -24,7 +24,7 @@ namespace CargoSquad.Combat
 
         void OnShot(Transform barrel)
         {
-            if (!barrel) return;
+            if (!barrel || weapon.UsesPixelMuzzle) return;
             if (!effect) effect = Instantiate(effectPrefab, barrel, false);
             if (effect.transform.parent != barrel) effect.transform.SetParent(barrel, false);
             effect.transform.localPosition = muzzleLocalPosition;

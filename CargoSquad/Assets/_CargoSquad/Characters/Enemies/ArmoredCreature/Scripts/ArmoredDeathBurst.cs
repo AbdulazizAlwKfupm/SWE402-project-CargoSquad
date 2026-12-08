@@ -37,9 +37,11 @@ namespace CargoSquad.AI
             color = new Color(.71f, .64f, .56f, .9f)
         };
 
+        [SerializeField] SmashGroundShape collapseRingPrefab;
+        SmashGroundShape collapseRing;
         Animator animator;
         Transform torso;
-        float startedAt, removeAt;
+        float startedAt, removeAt, landedAt;
         bool landed;
 
         public void Begin(Animator deathAnimator, Transform anchor, Vector3 center)
@@ -56,6 +58,7 @@ namespace CargoSquad.AI
             if (landed)
             {
                 if (Time.unscaledTime >= removeAt) Destroy(gameObject);
+                else UpdateCollapseRing();
                 return;
             }
             if (!animator || !animator.isActiveAndEnabled || Time.unscaledTime - startedAt > 8f)
@@ -68,11 +71,29 @@ namespace CargoSquad.AI
             var pose = animator.GetCurrentAnimatorStateInfo(0);
             if (pose.fullPathHash != Death || pose.normalizedTime < groundContactPhase) return;
             landed = true;
+            landedAt = Time.unscaledTime;
             Vector3 ground = transform.position;
             if (torso) ground = new Vector3(torso.position.x, ground.y, torso.position.z);
-            Emit(dustParticles, dust, ground + Vector3.up * .38f);
+            Emit(dustParticles, dust, ground + Vector3.up * .24f);
+            if (collapseRingPrefab)
+            {
+                collapseRing = Instantiate(collapseRingPrefab, ground + Vector3.up * .045f, Quaternion.identity, transform);
+                collapseRing.name = "Collapse pressure ring";
+                collapseRing.Build(180f, .76f);
+                UpdateCollapseRing();
+            }
             removeAt = Mathf.Max(Time.unscaledTime + dust.lifetime,
                 startedAt + Mathf.Max(sparks.lifetime, fragments.lifetime)) + .06f;
+        }
+
+        void UpdateCollapseRing()
+        {
+            if (!collapseRing) return;
+            float progress = Mathf.Clamp01((Time.unscaledTime - landedAt) / .36f);
+            float radius = Mathf.Lerp(.40f, 1.95f, 1f - (1f - progress) * (1f - progress));
+            collapseRing.transform.localScale = new Vector3(radius, 1f, radius);
+            collapseRing.Tint(new Color(.92f, .66f, .37f, .53f * (1f - progress)));
+            if (progress >= 1f) collapseRing.gameObject.SetActive(false);
         }
 
         void Emit(ParticleSystem system, BurstSettings settings, Vector3 origin)

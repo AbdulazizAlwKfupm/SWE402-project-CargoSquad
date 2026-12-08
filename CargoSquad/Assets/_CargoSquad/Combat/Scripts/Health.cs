@@ -17,6 +17,8 @@ namespace CargoSquad.Combat
         public event Action Died;
         public event Action<Vector3?, Vector3> Damaged;
         public event Action<Vector3?, bool> HitReceived;
+        // Presentation-only contact report. Does not participate in HasDamageFeedback.
+        public event Action<Vector3?, Vector3, Vector3?, bool> ImpactResolved;
         public bool HasDamageFeedback => Damaged != null;
         private void Awake() => Current = maximum;
         public void RestoreState(float max,float current)
@@ -60,6 +62,7 @@ namespace CargoSquad.Combat
             {
                 Damaged?.Invoke(point, normal);
                 HitReceived?.Invoke(towardSource, powerful);
+                ImpactResolved?.Invoke(point, normal, towardSource, powerful);
             }
             if (IsDead) Died?.Invoke();
         }

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6036342927408430287}
   - component: {fileID: 1586980399306361675}
   - component: {fileID: 3331280859737026502}
+  - component: {fileID: 8595040622836090034}
   m_Layer: 0
   m_Name: PixelArmoredCreature
   m_TagString: Untagged
@@ -243,3 +244,18 @@ Animator:
   m_CorrespondingSourceObject: {fileID: -6057140222963153312, guid: 8b9e200af8854f098f30967fd496b5fc, type: 3}
   m_PrefabInstance: {fileID: 8420080422729103385}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8595040622836090034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4331579900177842358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a5f8be5c22b461f9f6eca6e43d6f141, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.AI.MonsterAttackEffects
+  slashMaterial: {fileID: 2100000, guid: a1d5d2be84d0b5d40a85d052f929015b, type: 2}
+  dropletMaterial: {fileID: 0}
+  mouth: {fileID: 0}

@@ -4888,29 +4888,30 @@ MonoBehaviour:
   dustParticles: {fileID: 6140640821369989141}
   groundContactPhase: 0.6769231
   intensity: 1
+  collapseRingPrefab: {fileID: 76534214466255070, guid: 9831e63e287c9a64f848f97b1482f0cc, type: 3}
   sparks:
-    count: 16
-    size: 0.15
-    lifetime: 0.35
-    speed: 4.2
+    count: 14
+    size: 0.14
+    lifetime: 0.31
+    speed: 4.25
     lift: 1.2
     radius: 0.68
     color: {r: 1, g: 0.69, b: 0.22, a: 1}
   fragments:
-    count: 9
-    size: 0.18
-    lifetime: 0.59
-    speed: 2.9
+    count: 10
+    size: 0.20
+    lifetime: 0.48
+    speed: 3.5
     lift: 1.5
     radius: 0.59
     color: {r: 0.59, g: 0.6, b: 0.63, a: 1}
   dust:
-    count: 18
-    size: 1.42
-    lifetime: 0.85
-    speed: 2.65
-    lift: 0.25
-    radius: 1.62
+    count: 14
+    size: 1.24
+    lifetime: 0.69
+    speed: 2.14
+    lift: 0.18
+    radius: 1.05
     color: {r: 0.71, g: 0.64, b: 0.56, a: 0.9}
 --- !u!1 &3226856612982648559
 GameObject:

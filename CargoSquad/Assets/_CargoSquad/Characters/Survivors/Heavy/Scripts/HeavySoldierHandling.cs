@@ -15,6 +15,7 @@ namespace CargoSquad.Visuals
         PlayerWeapon weapon;
         CharacterAbility ability;
         TacticalShotgunFlash flash;
+        ReviewMuzzleFlash reviewFlash;
         Vector3 restGrip;
         string gesture;
         bool forwardRecoil;
@@ -23,10 +24,13 @@ namespace CargoSquad.Visuals
         WeaponFeedback reviewFeedback;
         LineRenderer[] pelletLines;
         PlayerStamina stamina;
+        TacticalSurfaceImpact impacts;
 
         void Awake()
         {
             visual = GetComponent<ScoutReconVisual>();
+            impacts = GetComponent<TacticalSurfaceImpact>();
+            reviewFlash = GetComponent<ReviewMuzzleFlash>();
             restGrip = supportGrip.localPosition;
         }
 
@@ -55,6 +59,7 @@ namespace CargoSquad.Visuals
 
         void OnShot(Transform shotgun)
         {
+            if (weapon.UsesPixelMuzzle) return;
             if (forwardRecoil) visual.Shoot();
             sampledAim = weapon.AimDirection;
             shotPending = true;
@@ -65,7 +70,15 @@ namespace CargoSquad.Visuals
             if (!shotPending) return;
             shotPending = false;
             var muzzle = visual.MuzzlePoint;
-            if (reviewFeedback) ResolveReviewPellets(muzzle);
+            if (reviewFeedback)
+            {
+                ResolveReviewPellets(muzzle);
+                if (reviewFlash)
+                {
+                    reviewFlash.Fire();
+                    return;
+                }
+            }
             if (!flash) flash = Instantiate(flashPrefab, muzzle, false);
             flash.Burst(muzzle.forward);
         }
@@ -75,6 +88,7 @@ namespace CargoSquad.Visuals
         void ResolveReviewPellets(Transform muzzle)
         {
             var definition = weapon.Definition;
+            if (impacts) impacts.BeginVolley();
             var toBore = Quaternion.FromToRotation(sampledAim, muzzle.forward);
             foreach (var line in pelletLines)
             {
@@ -100,7 +114,8 @@ namespace CargoSquad.Visuals
                         Mathf.Lerp(1f, definition.endRangeDamageMultiplier, hit.distance / definition.range);
                     if (health) health.ApplyDamage(damage, end, hit.normal);
                     else target?.ApplyDamage(damage);
-                    if (!health || !health.HasDamageFeedback)
+                    bool surfaceHandled = target == null && impacts && impacts.PlaySurfaceHit(hit);
+                    if (!surfaceHandled && (!health || !health.HasDamageFeedback))
                         reviewFeedback.Spark(end, definition.effectColor, target != null ? .18f : .08f);
                 }
                 line.SetPosition(0, origin);

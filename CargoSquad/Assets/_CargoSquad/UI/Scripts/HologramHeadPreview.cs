@@ -25,8 +25,7 @@ namespace CargoSquad.UI
         {
             if (world) Release();
             SourceHeadName = headName; output = image; scan = scanLine; phase = slot * 1.3f;
-            var head = visual.GetComponentsInChildren<Transform>(true).SingleOrDefault(t => t.name == headName);
-            if (!head) throw new InvalidOperationException(visual.name + " must contain its own " + headName + " head.");
+            if (!string.Equals(visual.HeadName, headName, StringComparison.Ordinal)) throw new InvalidOperationException(visual.name + " must contain its own " + headName + " head.");
             // No Animator, SurvivorVisual, physics or ability components are cloned into the preview.
             world = new GameObject("Hologram_" + headName) { hideFlags = HideFlags.DontSave };
             Vector3 anchor = new Vector3(5000 + slot * 20, 5000, 5000);

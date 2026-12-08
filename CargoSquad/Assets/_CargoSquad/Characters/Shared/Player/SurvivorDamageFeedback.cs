@@ -54,6 +54,7 @@ namespace CargoSquad.Player
         void OnHit(Vector3? towardSource, bool powerful)
         {
             if (!selection || !selection.HasStarted) return;
+            if (selection.ActiveVisual.GetComponent<PixelSurvivorDamageFeedback>()) return;
             float now = Time.unscaledTime;
             Flash(selection.ActiveVisual);
             flashEnd = now + flashDuration;

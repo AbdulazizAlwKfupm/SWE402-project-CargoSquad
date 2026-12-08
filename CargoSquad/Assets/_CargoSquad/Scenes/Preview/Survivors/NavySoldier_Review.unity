@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 291748243}
   - component: {fileID: 291748242}
   - component: {fileID: 291748244}
+  - component: {fileID: 291748249}
   m_Layer: 0
   m_Name: Navy review
   m_TagString: Untagged
@@ -166,7 +167,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.NavySoldierReviewInput
   rifle: {fileID: 11400000, guid: 57f31d21db4657845a2fe83e117a6e95, type: 2}
   feedbackMaterial: {fileID: 2100000, guid: a1d5d2be84d0b5d40a85d052f929015b, type: 2}
-  muzzleFlash: {fileID: 6358212976981708394, guid: 2413f049afe20714084ea694d934490a, type: 3}
 --- !u!4 &291748243
 Transform:
   m_ObjectHideFlags: 0
@@ -746,3 +746,15 @@ SceneRoots:
   - {fileID: 5990500301840066397}
   - {fileID: 291748243}
   - {fileID: 1452125760}
+--- !u!114 &291748249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291748241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76ab31b4fa547e1b536ab495a72fa9d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.SurvivorDamageReviewHook

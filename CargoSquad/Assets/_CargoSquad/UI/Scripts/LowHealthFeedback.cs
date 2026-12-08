@@ -40,6 +40,14 @@ namespace CargoSquad.UI
             vignette = profile.Add<Vignette>(false); vignette.color.Override(new Color(.45f,.015f,.025f));
             vignette.intensity.Override(useHalfHealthVignette ? .23f : .38f); vignette.smoothness.Override(.65f);
         }
+        public void BindReviewHealth(Health source)
+        {
+            survivor = source;
+            useHalfHealthVignette = true;
+            if (grading) grading.active = false;
+            if (vignette) vignette.intensity.Override(.23f);
+        }
+
         private void Update()
         {
             float threshold = useHalfHealthVignette && survivor ? survivor.Maximum * .5f : 40f;
@@ -58,6 +66,7 @@ namespace CargoSquad.UI
         private void OnDestroy()
         {
             if (cameraData) { cameraData.renderPostProcessing = previousPost; cameraData.volumeLayerMask = previousMask; }
+            if (effect) Destroy(effect.gameObject);
             if (profile) Destroy(profile);
         }
     }

@@ -87,14 +87,18 @@ namespace CargoSquad.UI
             var stamina = player.GetComponent<PlayerStamina>(); stamina.SetDefinition(definition);
             player.GetComponent<Health>().ResetMaximum(definition.MaxHealth);
             player.GetComponent<CargoInteractor>().SetCarrySocket(ActiveVisual.GetComponentInChildren<CargoCarrySocket>());
-            player.GetComponent<CharacterAbility>().Configure((SurvivorKind)SelectedIndex, ActiveVisual);
-            player.GetComponent<PlayerWeapon>()?.Equip((SurvivorKind)SelectedIndex, ActiveVisual);
+            player.GetComponent<CharacterAbility>().Configure((SurvivorKind)SelectedIndex, ActiveVisual, true);
+            player.GetComponent<PlayerWeapon>()?.Equip((SurvivorKind)SelectedIndex, ActiveVisual, true);
             if(bunker)bunker.Launch(SelectedIndex);
             HasStarted = true;
             if (selectionPanel) selectionPanel.SetActive(false);
             if (basePreview) basePreview.Close();
             player.enabled = true; player.GetComponent<CargoInteractor>().enabled = true;
             if (gameplayOverlay) gameplayOverlay.enabled = true;
+            var pixelFeedback = ActiveVisual.GetComponent<PixelSurvivorDamageFeedback>();
+            if (pixelFeedback)
+                pixelFeedback.Bind(player.GetComponent<Health>(), Camera.main,
+                    gameplayOverlay ? gameplayOverlay.DamageIndicatorRoot : null);
             Time.timeScale = previousTimeScale > 0f ? previousTimeScale : 1f; ownsPause = false;
             EventSystem.current?.SetSelectedGameObject(null);
         }

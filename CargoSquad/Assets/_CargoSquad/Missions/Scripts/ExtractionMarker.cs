@@ -39,7 +39,7 @@ namespace CargoSquad.Visuals
         private float ambientAccumulator;
         private Mesh mesh;
         private MeshRenderer cylinder;
-        private LineRenderer groundRing, topRing, scanRing, leftEdge, rightEdge;
+        private LineRenderer groundRing, topRing, scanRing, leftEdge, rightEdge, successGround, successScan;
         private TMP_Text label;
         private Camera view;
         private BoxCollider zone;
@@ -157,25 +157,55 @@ namespace CargoSquad.Visuals
         {
             Vector2 radial = Random.insideUnitCircle * (success ? .95f : .82f);
             Color color = Color.Lerp(markerColor, Color.white, .3f);
-            color.a = particleOpacity * (success ? 1f : .7f);
+            color.a = Mathf.Clamp01(particleOpacity * (success ? 1.42f : .7f));
             particles.Emit(new ParticleSystem.EmitParams
             {
                 position = transform.TransformPoint(new Vector3(radial.x * markerRadius * footprintAspect.x,
                     .15f, radial.y * markerRadius * footprintAspect.y)),
-                velocity = Vector3.up * Random.Range(.65f, 1.2f) + new Vector3(radial.x, 0f, radial.y) * .35f,
+                velocity = Vector3.up * (success ? Random.Range(1.25f, 2.25f) : Random.Range(.65f, 1.2f)) + new Vector3(radial.x, 0f, radial.y) * .35f,
                 startSize = Random.Range(.10f, success ? .24f : .19f),
                 startLifetime = success ? successPulseDuration : Random.Range(.9f, 1.45f),
                 startColor = color
             }, 1);
         }
 
+        private LineRenderer CreateSuccessRing(string label, float width)
+        {
+            var host = new GameObject(label);
+            host.transform.SetParent(transform, false);
+            host.AddComponent<LineRenderer>();
+            return ConfigureRing(label, width);
+        }
+
         private void OnResult(MissionResult result)
         {
-            if (!particles || successPlayed || result.Outcome != MissionOutcome.CargoRecovered) return;
+            if (successPlayed || result.Outcome != MissionOutcome.CargoRecovered) return;
             successPlayed = true;
             pulseStart = Time.unscaledTime;
+            if (!successGround) successGround = CreateSuccessRing("Delivery expanding ring", .085f);
+            if (!successScan) successScan = CreateSuccessRing("Delivery upward scan", .060f);
+            if (!particles) return;
             particles.Play(false);
-            for (int i = 0; i < successParticleCount; i++) EmitParticle(true);
+            for (int i = 0; i < Mathf.Min(successParticleCount, 12); i++) EmitParticle(true);
+        }
+
+        private void DrawSuccess(float progress)
+        {
+            if (!successGround || !successScan) return;
+            bool active = progress < 1f && successPulseIntensity > 0f;
+            successGround.enabled = successScan.enabled = active;
+            if (!active) return;
+            float ease = Mathf.SmoothStep(0f, 1f, progress);
+            float fade = 1f - Mathf.SmoothStep(0f, 1f, progress);
+            successGround.transform.localPosition = Vector3.up * .075f;
+            successGround.transform.localScale = Vector3.one * Mathf.Lerp(.38f, 1.13f, ease);
+            successScan.transform.localPosition = Vector3.up * Mathf.Lerp(.13f, markerHeight * .92f, ease);
+            successScan.transform.localScale = Vector3.one * Mathf.Lerp(.58f, .93f, ease);
+            Color color = Color.Lerp(markerColor, Color.white, .32f) * 1.25f;
+            color.a = Mathf.Clamp01(fade * successPulseIntensity);
+            successGround.startColor = successGround.endColor = color;
+            color.a *= .74f;
+            successScan.startColor = successScan.endColor = color;
         }
 
         private void LateUpdate()
@@ -204,18 +234,7 @@ namespace CargoSquad.Visuals
             groundRing.transform.localScale = Vector3.one * ringSize * (.985f + .015f * wave);
             topRing.transform.localPosition = Vector3.up * markerHeight;
             scanRing.transform.localPosition = Vector3.up * (.08f + Mathf.Repeat(Time.time * .3f, 1) * (markerHeight - .16f));
-            if (progress < 1f)
-            {
-                scanRing.transform.localPosition = Vector3.up * .09f;
-                scanRing.transform.localScale = Vector3.one * Mathf.Lerp(.12f, ringSize, Mathf.SmoothStep(0f, 1f, progress));
-                scanRing.widthMultiplier = .11f;
-                scanRing.startColor = scanRing.endColor = new Color(edge.r, edge.g, edge.b, Mathf.Clamp01(successBoost * .85f));
-            }
-            else if (successPlayed)
-            {
-                scanRing.transform.localScale = Vector3.one;
-                scanRing.widthMultiplier = .018f;
-            }
+            DrawSuccess(progress);
             MissingCargoPrompt = zone && zone.enabled && survivor && playerCollider && health && !health.IsDead &&
                 !mission.IsComplete && !mission.CargoDestroyed && !mission.IsPrimaryCargo(survivor.CarriedCargo) &&
                 Physics.ComputePenetration(zone, zone.transform.position, zone.transform.rotation,
@@ -247,6 +266,8 @@ namespace CargoSquad.Visuals
         {
             if (mission) mission.ResultFinalized -= OnResult;
             if (particles) particles.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (successGround) successGround.enabled = false;
+            if (successScan) successScan.enabled = false;
             MissingCargoPrompt = false;
         }
         private void OnDestroy() { if (mesh) Destroy(mesh); }

@@ -15,7 +15,7 @@ MonoBehaviour:
   type: 2
   displayName: SMG
   damage: 22
-  range: 8
+  range: 4.5
   coneAngle: 20
   shotsPerSecond: 3
   automatic: 0

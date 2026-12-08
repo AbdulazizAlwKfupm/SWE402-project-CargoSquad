@@ -4888,15 +4888,15 @@ MonoBehaviour:
   infected: {fileID: 3110525064378423655}
   mist: {fileID: 48250705310831415}
   dust: {fileID: 2644340000610624355}
-  crimsonCount: 13
-  infectedCount: 9
-  mistCount: 7
-  dustCount: 6
+  crimsonCount: 14
+  infectedCount: 8
+  mistCount: 6
+  dustCount: 5
   sizeMultiplier: 1
-  spread: 2.35
-  crimsonColor: {r: 0.88, g: 0.075, b: 0.16, a: 1}
-  infectedColor: {r: 0.63, g: 0.17, b: 0.47, a: 1}
-  mistColor: {r: 0.58, g: 0.24, b: 0.32, a: 0.86}
+  spread: 2.52
+  crimsonColor: {r: 1, g: 0.10, b: 0.22, a: 1}
+  infectedColor: {r: 0.42, g: 0.10, b: 0.17, a: 1}
+  mistColor: {r: 0.59, g: 0.14, b: 0.21, a: 0.84}
   dustColor: {r: 0.78, g: 0.67, b: 0.56, a: 0.76}
   groundContactPhase: 0.7058824
 --- !u!1 &6032125532324681023

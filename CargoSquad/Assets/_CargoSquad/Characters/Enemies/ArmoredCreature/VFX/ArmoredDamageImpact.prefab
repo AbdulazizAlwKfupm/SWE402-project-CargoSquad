@@ -4885,22 +4885,22 @@ MonoBehaviour:
   spray: {fileID: 3458908108107361440}
   accent: {fileID: 2892629463522747373}
   effectScale: 1
-  particleCount: 7
+  particleCount: 8
   accentCount: 3
-  particleColor: {r: 1, g: 0.76, b: 0.23, a: 1}
+  particleColor: {r: 1, g: 0.59, b: 0.15, a: 1}
   accentColor: {r: 0.73, g: 0.78, b: 0.84, a: 1}
-  particleLifetime: 0.36
-  burstStrength: 3.45
-  particleSize: 0.09
-  accentSize: 0.075
+  particleLifetime: 0.25
+  burstStrength: 3.85
+  particleSize: 0.075
+  accentSize: 0.071
   sparkFlash: 1
-  sparkFlashSize: 0.29
+  sparkFlashSize: 0.19
   hitFlash:
     shader: {fileID: 4800000, guid: 1653503f3535475da6886f577c766c00, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    intensity: 1
-    duration: 0.12
-    outlineWidth: 0.036
+    intensity: 0.92
+    duration: 0.06
+    outlineWidth: 0.012
 --- !u!1 &6717336682090744674
 GameObject:
   m_ObjectHideFlags: 0

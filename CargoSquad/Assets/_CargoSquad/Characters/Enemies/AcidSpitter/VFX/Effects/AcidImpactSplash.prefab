@@ -9722,7 +9722,7 @@ MonoBehaviour:
   surfaceSplash: {fileID: 359124964209054131}
   dropletCount: 9
   dropletSize: 0.045
-  splashSize: 0.33
+  splashSize: 0.39
   dropletDuration: 0.43
   splashDuration: 0.27
   liquidTint: {r: 0.73, g: 1, b: 0.48, a: 1}
@@ -9734,3 +9734,5 @@ MonoBehaviour:
   survivorSplashDuration: 0.7
   survivorSurfaceOffset: 0.1
   survivorTint: {r: 0.9, g: 1, b: 0.66, a: 1}
+  stainMaterial: {fileID: 2100000, guid: a1d5d2be84d0b5d40a85d052f929015b, type: 2}
+  stainLifetime: 1.35

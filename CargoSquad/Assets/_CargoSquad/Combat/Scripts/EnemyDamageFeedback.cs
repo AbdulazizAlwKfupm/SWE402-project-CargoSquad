@@ -35,7 +35,7 @@ namespace CargoSquad.Combat
             if (!effect) effect = Instantiate(effectPrefab, transform);
             normal = normal.sqrMagnitude > .001f ? normal.normalized : Vector3.up;
             Vector3 origin = point ?? (transform.position + Vector3.up * fallbackHeight);
-            effect.Burst(origin + normal * .13f, normal);
+            effect.Burst(origin + normal * (point.HasValue ? .045f : .13f), normal);
         }
     }
 }

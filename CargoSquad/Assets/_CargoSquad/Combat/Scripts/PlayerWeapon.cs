@@ -28,6 +28,8 @@ namespace CargoSquad.Combat
         private ScoutReconVisual genericVisual;
         private AimingConeIndicator cone;
         private WeaponFeedback feedback;
+        private ReviewMuzzleFlash muzzleFlash;
+        private TacticalSurfaceImpact surfaceImpact;
         private AudioSource audioSource;
         private AudioSource shellReloadSource;
         private bool finishingShellReload;
@@ -39,6 +41,7 @@ namespace CargoSquad.Combat
         private bool lastGamepad;
         private int burstRemaining;
         private bool hasFocus = true;
+        private bool productionPixelWeapon;
         private int equipFrame;
         public WeaponDefinition Definition { get; private set; }
         public int Magazine { get; private set; }
@@ -48,14 +51,18 @@ namespace CargoSquad.Combat
         public bool IsAiming { get; private set; }
         public Transform ActiveWeaponVisual => visual ? visual.Weapon : null;
         public bool ControlsFacing => CanUse && (IsAiming || Time.time < facingUntil);
-        public float EffectiveRange=>stamina && stamina.Definition && stamina.Definition.ShootingRange>0 ? stamina.Definition.ShootingRange : Definition?Definition.range:0;
-        public Vector3 ShotOrigin=>GetComponent<CapsuleCollider>().bounds.center+Vector3.up*(stamina && stamina.Definition?stamina.Definition.ShotHeightOffset:0);
+        public float EffectiveRange => genericVisual && ability.Kind == SurvivorKind.Medic ? 4f :
+            genericVisual && ability.Kind == SurvivorKind.Scout ? 4.5f : stamina && stamina.Definition && stamina.Definition.ShootingRange>0 ? stamina.Definition.ShootingRange : Definition?Definition.range:0;
+        public Vector3 ShotOrigin => genericVisual && genericVisual.MuzzlePoint ? genericVisual.MuzzlePoint.position : GetComponent<CapsuleCollider>().bounds.center+Vector3.up*(stamina && stamina.Definition?stamina.Definition.ShotHeightOffset:0);
+        public bool UsesPixelMuzzle => muzzleFlash;
         public bool ConeVisible => cone && cone.Visible;
         public bool CanUse => isActiveAndEnabled && Definition && visual && visual.gameObject.activeInHierarchy &&
             (!genericVisual || genericVisual.Phase==ScoutReconVisual.LoadPhase.Ready) && movement && movement.enabled && hasFocus && !health.IsDead && Time.timeScale > 0 && !ability.IsCharging &&
             (!mission || !mission.IsComplete) &&
             (!carrier.CarriedCargo || Definition.supportsCarrying);
-        public float EffectiveConeAngle => Definition ? Mathf.Min(160, Definition.coneAngle *
+        public float EffectiveConeAngle => genericVisual && ability.Kind == SurvivorKind.Medic ? 45f :
+            genericVisual && ability.Kind == SurvivorKind.Scout ? 20f :
+            genericVisual && ability.Kind == SurvivorKind.Navy ? 0f : Definition ? Mathf.Min(160, Definition.coneAngle *
             (carrier.CarriedCargo ? Definition.carryingSpreadMultiplier : 1) *
             (((Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed) || (PlayerInputContext.GamepadInUse && Gamepad.current.leftTrigger.ReadValue()>=PlayerInputContext.TriggerThreshold)) &&
              GetComponent<Rigidbody>().linearVelocity.sqrMagnitude > .1f ? Definition.sprintSpreadMultiplier : 1)) : 0;
@@ -91,10 +98,14 @@ namespace CargoSquad.Combat
             RestoringState=true;Magazine=Mathf.Clamp(magazine,0,Definition?Definition.magazineCapacity:0);Reserve=Mathf.Max(0,reserve);Changed?.Invoke();RestoringState=false;
         }
         public void AddReserve(int amount) {if(amount<=0)return;Reserve+=amount;Changed?.Invoke();}
-        public void Equip(SurvivorKind kind, SurvivorVisual activeVisual)
+        public void Equip(SurvivorKind kind, SurvivorVisual activeVisual, bool useApprovedPresentation = false)
         {
             burstRemaining=0;CancelReload();
             Definition = GetDefinition(kind); visual = activeVisual;genericVisual=activeVisual?activeVisual.GetComponent<ScoutReconVisual>():null;
+            productionPixelWeapon = useApprovedPresentation && genericVisual;
+            muzzleFlash = productionPixelWeapon ? activeVisual.GetComponent<ReviewMuzzleFlash>() : null;
+            surfaceImpact = productionPixelWeapon ? activeVisual.GetComponent<TacticalSurfaceImpact>() : null;
+            if (activeVisual) AimDirection = activeVisual.transform.forward;
             Magazine = Definition ? Definition.magazineCapacity : 0; Reserve = Definition ? Definition.reserveAmmunition : 0;
             Reloading = false; nextShot = 0; facingUntil = 0; noticeUntil = 0;
             random = new System.Random(spreadSeed); waitForRelease = true; equipFrame = Time.frameCount;
@@ -108,7 +119,7 @@ namespace CargoSquad.Combat
             var ray = aimCamera.ScreenPointToRay(cursor);
             if (!plane.Raycast(ray, out float distance)) return false;
             Vector3 direction = ray.GetPoint(distance) - transform.position; direction.y = 0;
-            if (direction.sqrMagnitude < .001f) return false;
+            if (direction.sqrMagnitude < .12f * .12f) return true;
             AimDirection = direction.normalized; return true;
         }
         private void Update()
@@ -154,19 +165,24 @@ namespace CargoSquad.Combat
                 if (mouse.leftButton.wasPressedThisFrame && !waitForRelease) aimArmed = true;
                 // Only a gesture that began in the world may fire. Cancelled/UI-held gestures stay cancelled.
                 bool navyAutomatic=ability.Kind==SurvivorKind.Navy && Definition.automatic;
-                if(aimArmed && navyAutomatic && mouse.leftButton.isPressed)RequestFire();
+                if (aimArmed && ((navyAutomatic && mouse.leftButton.isPressed) ||
+                    (productionPixelWeapon && !navyAutomatic && mouse.leftButton.wasPressedThisFrame))) RequestFire();
                 if (aimArmed && mouse.leftButton.wasReleasedThisFrame)
                 {
                     CancelAim(false);
-                    if(!navyAutomatic)RequestFire();
+                    if (!productionPixelWeapon && !navyAutomatic) RequestFire();
                 }
                 IsAiming = (aimArmed && mouse.leftButton.isPressed) || burstRemaining>0;
             }
+        }
+
+        private void LateUpdate()
+        {
             if (cone)
             {
-                // The sector and rays share the body-centered origin and direction. The mesh has no collider.
-                if (IsAiming) cone.Show(new Vector3(ShotOrigin.x, groundHeight + groundOffset, ShotOrigin.z),
-                    AimDirection, EffectiveRange, EffectiveConeAngle);
+                Vector3 origin = ShotOrigin;
+                if (!productionPixelWeapon) origin.y = groundHeight + groundOffset;
+                if (IsAiming && CanUse) cone.Show(origin, AimDirection, EffectiveRange, EffectiveConeAngle);
                 else cone.Hide();
             }
         }
@@ -274,10 +290,12 @@ namespace CargoSquad.Combat
             carrier.EmitNoise(new GameplayNoise(origin, Definition.noiseRadius));
             Color color = Definition.effectColor;
             var stunVisual = Definition.type == WeaponType.Stun ? StunShotResolved : null;
+            if (muzzleFlash) muzzleFlash.Fire();
             if (Definition.type == WeaponType.Shotgun && ShotgunFired != null)
                 ShotgunFired.Invoke(visual.Weapon);
-            else if (stunVisual == null)
+            else if (!muzzleFlash && stunVisual == null)
                 feedback.Spark(origin + AimDirection * .5f, color, .14f);
+            if (surfaceImpact) surfaceImpact.BeginVolley();
             for (int i = 0; i < Definition.pelletCount; i++)
             {
                 float yaw = WeaponDefinition.SampleYaw(i, Definition.pelletCount, EffectiveConeAngle,
@@ -306,14 +324,15 @@ namespace CargoSquad.Combat
                     else target?.ApplyDamage(damage);
                     if (Definition.stunDuration > 0)
                         hit.collider.GetComponentInParent<IStunnable>()?.TryStun(Definition.stunDuration);
-                    if (stunVisual == null && !hasDamageFeedback)
+                    if (stunVisual == null && !hasDamageFeedback &&
+                        (!surfaceImpact || !surfaceImpact.PlaySurfaceHit(hit)))
                         feedback.Spark(end, color, target != null ? .18f : .08f);
                     else if (stunVisual != null && target != null)
                         stunnedTarget = hit.collider.transform;
                 }
                 if (stunVisual != null) stunVisual.Invoke(end, stunnedTarget);
-                else if (Definition.type == WeaponType.Stun) feedback.Electric(origin + direction * .4f, end, color);
-                else feedback.Segment(origin + direction * .4f, end, color);
+                else if (Definition.type == WeaponType.Stun) feedback.Electric(origin, end, color);
+                else feedback.Segment(origin, end, color);
             }
             return true;
         }

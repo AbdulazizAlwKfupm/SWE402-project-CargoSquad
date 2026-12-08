@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 364377890610082470}
   - component: {fileID: 5799645620203366382}
   - component: {fileID: 5088669899393865959}
+  - component: {fileID: 8595040622836090034}
   m_Layer: 0
   m_Name: PixelAcidSpitter
   m_TagString: Untagged
@@ -264,3 +265,18 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 6ee49d6de7d99ff4090a75fa69471c78, type: 3}
   m_PrefabInstance: {fileID: 3501353266214051407}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8595040622836090034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5422516558028691134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a5f8be5c22b461f9f6eca6e43d6f141, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.AI.MonsterAttackEffects
+  slashMaterial: {fileID: 0}
+  dropletMaterial: {fileID: 2100000, guid: 15f729d374407814ea4f61524609d55a, type: 2}
+  mouth: {fileID: 5745323394674348266}

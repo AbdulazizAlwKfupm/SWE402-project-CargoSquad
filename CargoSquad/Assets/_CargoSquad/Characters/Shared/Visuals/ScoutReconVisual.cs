@@ -17,6 +17,7 @@ namespace CargoSquad.Visuals
         public Transform MuzzlePoint => muzzle;
         public CargoCarrySocket CargoSocket => cargoSocket;
         public Animator Animator => animator;
+        public Transform DamageRecoilChest => chest;
         [SerializeField] CharacterDefinition definition;
         public CharacterDefinition Definition => definition;
 
@@ -63,6 +64,8 @@ namespace CargoSquad.Visuals
         float torsoYaw, pivotYaw;
         Quaternion transferGripRotation;
         float transferStarted;
+        CargoItem liftingCargo;
+        Vector3 cargoGroundPosition, cargoCarryPosition;
 
         void Awake()
         {
@@ -83,13 +86,23 @@ namespace CargoSquad.Visuals
         {
             if (driverSocket) ResetPose();
             if (health) { health.HitReceived += HitReceived; health.Died += Die; }
-            if (combat) combat.Fired += Shoot;
+            if (combat)
+            {
+                combat.Fired += Shoot;
+                if (carrier) carrier.CargoPickedUp += BeginCargoLift;
+            }
         }
 
         void OnDisable()
         {
             if (health) { health.HitReceived -= HitReceived; health.Died -= Die; }
-            if (combat) combat.Fired -= Shoot;
+            if (combat)
+            {
+                combat.Fired -= Shoot;
+                if (carrier) carrier.CargoPickedUp -= BeginCargoLift;
+            }
+            if (liftingCargo && liftingCargo.IsCarried) liftingCargo.transform.localPosition = cargoCarryPosition;
+            liftingCargo = null;
         }
 
         public void SetMotion(Vector3 worldVelocity, bool aiming, Vector3 worldAim)
@@ -104,6 +117,40 @@ namespace CargoSquad.Visuals
         {
             cargo = held;
             cargoSize = size;
+        }
+
+        void BeginCargoLift(Bounds originalBounds)
+        {
+            liftingCargo = carrier.CarriedCargo;
+            if (!liftingCargo || liftingCargo.transform.parent != cargoSocket.transform)
+            {
+                liftingCargo = null;
+                return;
+            }
+
+            // The carry socket already owns the physics box. Animate only the held crate,
+            // whose own collider is disabled during the lift.
+            var crate = liftingCargo.transform;
+            cargoCarryPosition = crate.localPosition;
+            cargoGroundPosition = originalBounds.center - crate.TransformVector(liftingCargo.Collider.center);
+            crate.position = cargoGroundPosition;
+        }
+
+        void PresentCargoLift()
+        {
+            if (!liftingCargo || !liftingCargo.IsCarried) { liftingCargo = null; return; }
+            var crate = liftingCargo.transform;
+            if (Phase == LoadPhase.Carry)
+            {
+                crate.localPosition = cargoCarryPosition;
+                liftingCargo = null;
+            }
+            else
+            {
+                float progress = Phase == LoadPhase.Pickup ? LoadProgress : 0f;
+                crate.position = Vector3.Lerp(cargoGroundPosition, cargoSocket.transform.TransformPoint(cargoCarryPosition),
+                    Mathf.SmoothStep(0, 1, progress));
+            }
         }
 
         void Attach(Transform socket)
@@ -273,6 +320,7 @@ namespace CargoSquad.Visuals
         void LateUpdate()
         {
             if (dead) return;
+            if (liftingCargo) PresentCargoLift();
             if (weaponPivot.parent != rightHand) weaponPivot.localRotation = pivotRest;
             if (Time.time < busyUntil) return;
             if (InTransfer)

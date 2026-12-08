@@ -22,7 +22,15 @@ namespace CargoSquad.AI
         [SerializeField, Min(0f)] float survivorSurfaceOffset = .09f;
         [SerializeField] Color survivorTint = new Color(.9f, 1f, .66f);
 
-        float expiresAt;
+        [Header("Visual stain on scenery")]
+        [SerializeField] Material stainMaterial;
+        [SerializeField, Min(.1f)] float stainLifetime = 1.35f;
+
+        float expiresAt, stainStarted;
+        Mesh stainMesh;
+        MeshRenderer stainRenderer;
+        MaterialPropertyBlock stainProperties;
+
 
         public void Burst(Transform survivorSurface = null)
         {
@@ -34,6 +42,7 @@ namespace CargoSquad.AI
             float airborneLife = survivorHit ? survivorDropletDuration : dropletDuration;
             Color tint = survivorHit ? survivorTint : liquidTint;
             expiresAt = Time.unscaledTime + Mathf.Max(airborneLife, surfaceLife) + .05f;
+            if (!survivorHit && stainMaterial) ShowStain();
             surfaceSplash.Play(false);
             surfaceSplash.Emit(new ParticleSystem.EmitParams
             {
@@ -63,9 +72,69 @@ namespace CargoSquad.AI
             }
         }
 
+        void ShowStain()
+        {
+            var host = new GameObject("Temporary acid stain");
+            host.transform.SetParent(transform, false);
+            host.transform.localPosition = Vector3.up * .007f;
+            const int sides = 16;
+            var vertices = new Vector3[1 + sides * 2];
+            var colors = new Color[vertices.Length];
+            var triangles = new int[sides * 9];
+            colors[0] = Color.white;
+            for (int i = 0; i < sides; i++)
+            {
+                float a = i * Mathf.PI * 2f / sides;
+                Vector3 radial = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                float radius = .28f + .05f * Mathf.Sin(i * 2.7f + .4f);
+                int inner = 1 + i * 2;
+                int outer = inner + 1;
+                int next = 1 + (i + 1) % sides * 2;
+                vertices[inner] = radial * (radius * .72f);
+                vertices[outer] = radial * radius;
+                colors[inner] = new Color(1f, 1f, 1f, .77f);
+                colors[outer] = new Color(1f, 1f, 1f, 0f);
+                int first = i * 9;
+                triangles[first] = 0;
+                triangles[first + 1] = next;
+                triangles[first + 2] = inner;
+                triangles[first + 3] = inner;
+                triangles[first + 4] = next;
+                triangles[first + 5] = outer;
+                triangles[first + 6] = outer;
+                triangles[first + 7] = next;
+                triangles[first + 8] = next + 1;
+            }
+
+            stainMesh = new Mesh { name = "Acid stain footprint", vertices = vertices, colors = colors, triangles = triangles };
+            host.AddComponent<MeshFilter>().sharedMesh = stainMesh;
+            stainRenderer = host.AddComponent<MeshRenderer>();
+            stainRenderer.sharedMaterial = stainMaterial;
+            stainRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            stainRenderer.receiveShadows = false;
+            stainProperties = new MaterialPropertyBlock();
+            stainStarted = Time.unscaledTime;
+            expiresAt = Mathf.Max(expiresAt, stainStarted + stainLifetime);
+            FadeStain(0f);
+        }
+
+        void FadeStain(float elapsed)
+        {
+            float fade = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.27f, stainLifetime, elapsed));
+            stainProperties.SetColor("_BaseColor", new Color(.46f, .71f, .17f, .62f * fade));
+            stainRenderer.SetPropertyBlock(stainProperties);
+        }
+
         void Update()
         {
-            if (expiresAt > 0f && Time.unscaledTime >= expiresAt) Destroy(gameObject);
+            float now = Time.unscaledTime;
+            if (expiresAt > 0f && now >= expiresAt) { Destroy(gameObject); return; }
+            if (stainRenderer) FadeStain(now - stainStarted);
+        }
+
+        void OnDestroy()
+        {
+            if (stainMesh) Destroy(stainMesh);
         }
     }
 }

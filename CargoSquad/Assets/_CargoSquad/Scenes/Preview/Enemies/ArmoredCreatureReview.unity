@@ -435,8 +435,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4331579900177842358, guid: 97004e502da2dfa4d834479aea9255c5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 925787012}
   m_SourcePrefab: {fileID: 100100000, guid: 97004e502da2dfa4d834479aea9255c5, type: 3}
+--- !u!1 &925787011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4331579900177842358, guid: 97004e502da2dfa4d834479aea9255c5, type: 3}
+  m_PrefabInstance: {fileID: 925787010}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &925787012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925787011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb33811fcbb6b2e4e86a990a6c993852, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.AI.GroundSmashFeedback
+  warningPrefab: {fileID: 76534214466255070, guid: 9831e63e287c9a64f848f97b1482f0cc, type: 3}
+  impactPrefab: {fileID: 2057808402399083846, guid: eae8a85e0b48f1f4a85194406705cf34, type: 3}
+  warningColor: {r: 1, g: 0.48, b: 0.13, a: 1}
+  warningOpacity: 0.34
+  impactForwardOffset: 0.95
 --- !u!1 &961466406
 GameObject:
   m_ObjectHideFlags: 0

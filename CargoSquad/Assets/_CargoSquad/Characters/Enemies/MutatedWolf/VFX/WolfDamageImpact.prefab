@@ -4885,21 +4885,21 @@ MonoBehaviour:
   spray: {fileID: 1900640386276094193}
   accent: {fileID: 6915292432614698039}
   effectScale: 1
-  particleCount: 8
-  accentCount: 2
-  particleColor: {r: 0.86, g: 0.09, b: 0.13, a: 1}
-  accentColor: {r: 0.72, g: 0.11, b: 0.16, a: 0.69}
-  particleLifetime: 0.36
-  burstStrength: 2.15
+  particleCount: 7
+  accentCount: 3
+  particleColor: {r: 0.94, g: 0.10, b: 0.19, a: 1}
+  accentColor: {r: 0.30, g: 0.095, b: 0.14, a: 0.88}
+  particleLifetime: 0.27
+  burstStrength: 2.42
   particleSize: 0.08
-  accentSize: 0.435
+  accentSize: 0.069
   sparkFlash: 0
   hitFlash:
     shader: {fileID: 4800000, guid: 1653503f3535475da6886f577c766c00, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    intensity: 1
-    duration: 0.12
-    outlineWidth: 0.036
+    intensity: 0.91
+    duration: 0.09
+    outlineWidth: 0.016
 --- !u!1 &8660021708705516752
 GameObject:
   m_ObjectHideFlags: 0
@@ -4912,7 +4912,7 @@ GameObject:
   - component: {fileID: 6915292432614698039}
   - component: {fileID: 3463567993525513824}
   m_Layer: 0
-  m_Name: Impact Mist
+  m_Name: Infected Hit Fragments
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9682,7 +9682,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 84d143ead53b39b408d137fbd193fe56, type: 2}
+  - {fileID: 2100000, guid: 91177bca2d4d48569f7352825fb3bec6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9705,7 +9705,7 @@ ParticleSystemRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_RenderMode: 0
+  m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
@@ -9728,7 +9728,7 @@ ParticleSystemRenderer:
   m_VertexStreams: 00010304
   m_UseCustomTrailVertexStreams: 0
   m_TrailVertexStreams: 00010304
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}

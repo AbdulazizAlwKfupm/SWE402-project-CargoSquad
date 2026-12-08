@@ -18,6 +18,7 @@ namespace CargoSquad.Visuals
         [SerializeField] CargoItem[] cargo;
 
         ScoutReconPreview preview;
+        ReviewAbilityEffects effects;
         Image arc;
         Image[] icons;
         readonly Sprite[] sprites = new Sprite[3];
@@ -31,6 +32,7 @@ namespace CargoSquad.Visuals
         void Awake()
         {
             preview = GetComponent<ScoutReconPreview>();
+            effects = preview.Scout.GetComponent<ReviewAbilityEffects>();
             var canvas = new GameObject("Scout scanner HUD", typeof(RectTransform), typeof(Canvas)).GetComponent<Canvas>();
             canvas.transform.SetParent(transform, false);
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
@@ -69,7 +71,7 @@ namespace CargoSquad.Visuals
         }
 
         // Match the damage indicator's tapered band and directional span.
-        static Sprite MakeHudArc()
+        internal static Sprite MakeHudArc()
         {
             const int size = 128;
             var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
@@ -87,7 +89,7 @@ namespace CargoSquad.Visuals
             return Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * .5f);
         }
 
-        static Sprite MakeIcon(string name, Color32 color, string[] pixels)
+        internal static Sprite MakeIcon(string name, Color32 color, string[] pixels)
         {
             var texture = new Texture2D(8, 8, TextureFormat.RGBA32, false)
             {
@@ -146,11 +148,16 @@ namespace CargoSquad.Visuals
         {
             var keys = Keyboard.current;
             bool enabledForScout = !preview.CaptureMode && !preview.IsDown;
-            if (!enabledForScout || (keys != null && keys.rKey.wasPressedThisFrame)) ends = 0;
+            if (!enabledForScout || (keys != null && keys.rKey.wasPressedThisFrame))
+            {
+                ends = 0;
+                if (effects) effects.Clear();
+            }
             else if (keys != null && keys.qKey.wasPressedThisFrame && !Active && Time.time >= readyAt)
             {
                 ends = Time.time + scanDuration;
                 readyAt = Time.time + cooldown;
+                if (effects) effects.Scan();
                 for (int i = 0; i < cargo.Length; i++)
                     detected[i] = Available(cargo[i]) &&
                         Vector3.Distance(cargo[i].transform.position, preview.Scout.transform.position) <= scanRadius;

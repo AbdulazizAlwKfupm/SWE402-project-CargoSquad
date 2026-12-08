@@ -4887,19 +4887,19 @@ MonoBehaviour:
   effectScale: 1
   particleCount: 8
   accentCount: 2
-  particleColor: {r: 1, g: 1, b: 0.62, a: 1}
-  accentColor: {r: 0.56, g: 0.89, b: 0.16, a: 0.66}
-  particleLifetime: 0.42
-  burstStrength: 2.25
-  particleSize: 0.082
-  accentSize: 0.435
+  particleColor: {r: 0.72, g: 1, b: 0.35, a: 1}
+  accentColor: {r: 0.35, g: 0.82, b: 0.17, a: 0.54}
+  particleLifetime: 0.3
+  burstStrength: 2.45
+  particleSize: 0.077
+  accentSize: 0.27
   sparkFlash: 0
   hitFlash:
     shader: {fileID: 4800000, guid: 1653503f3535475da6886f577c766c00, type: 3}
     color: {r: 1, g: 1, b: 1, a: 1}
-    intensity: 1
-    duration: 0.12
-    outlineWidth: 0.036
+    intensity: 0.62
+    duration: 0.07
+    outlineWidth: 0.014
 --- !u!1 &8020655859041388596
 GameObject:
   m_ObjectHideFlags: 0

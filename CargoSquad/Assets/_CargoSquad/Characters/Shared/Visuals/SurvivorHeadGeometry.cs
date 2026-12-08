@@ -7,15 +7,29 @@ namespace CargoSquad.Visuals
     /// <summary>Extracts actual head geometry from rigid joints or a generic skinned rig without cloning gameplay.</summary>
     public static class SurvivorHeadGeometry
     {
-        public static string FindHead(Transform root)
+        public static string FindHead(Transform root) => ResolveHead(root).name;
+
+        static Transform ResolveHead(Transform root)
         {
-            var all=root.GetComponentsInChildren<Transform>(true);
-            var head=all.FirstOrDefault(t=>t.name=="HV4_J_HEAD" || t.name=="MR1_J_HEAD") ?? all.FirstOrDefault(t=>t.name.Equals("Head",StringComparison.OrdinalIgnoreCase));
-            if(!head)throw new InvalidOperationException("No head joint in "+root.name);return head.name;
+            bool NamedHead(Transform joint) => joint && (joint.name == "HV4_J_HEAD" ||
+                joint.name == "MR1_J_HEAD" || joint.name.Equals("Head", StringComparison.OrdinalIgnoreCase));
+
+            // An imported render mesh can share the name of its head joint.
+            // Prefer a transform the skin actually uses as a bone.
+            foreach (var skin in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var joint = skin.bones.FirstOrDefault(NamedHead);
+                if (joint) return joint;
+            }
+            var head = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(NamedHead);
+            if (!head) throw new InvalidOperationException("No head joint in " + root.name);
+            return head;
         }
+
         public static GameObject Create(SurvivorVisual visual)
         {
-            string name=visual.HeadName;var head=visual.GetComponentsInChildren<Transform>(true).Single(t=>t.name==name);
+            var head = ResolveHead(visual.transform);
+            string name = head.name;
             if(head.GetComponentsInChildren<Renderer>(true).Length>0)
             {
                 var clone=UnityEngine.Object.Instantiate(head.gameObject);clone.SetActive(true);clone.transform.SetPositionAndRotation(head.position,head.rotation);clone.transform.localScale=head.lossyScale;return clone;
@@ -37,7 +51,7 @@ namespace CargoSquad.Visuals
                 var map=new Dictionary<int,int>();var points=new List<Vector3>();var n=new List<Vector3>();var u=new List<Vector2>();var submeshes=new List<int[]>();
                 for(int sub=0;sub<original.subMeshCount;sub++)
                 {
-                    var tris=original.GetTriangles(sub);var kept=new List<int>();
+                    var tris=baked.GetTriangles(sub);var kept=new List<int>();
                     for(int j=0;j<tris.Length;j+=3)
                     {
                         if(!include[tris[j]] || !include[tris[j+1]] || !include[tris[j+2]])continue;

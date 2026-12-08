@@ -19,6 +19,8 @@ namespace CargoSquad.Visuals
         ScoutReconPreview preview;
         AimingConeIndicator cone;
         WeaponFeedback feedback;
+        TacticalSurfaceImpact impacts;
+        ReviewMuzzleFlash reviewFlash;
         AudioSource audioSource;
         Vector3 aim;
         int remaining;
@@ -40,6 +42,8 @@ namespace CargoSquad.Visuals
         void Awake()
         {
             preview = GetComponent<ScoutReconPreview>();
+            impacts = preview.Scout.GetComponent<TacticalSurfaceImpact>();
+            reviewFlash = preview.Scout.GetComponent<ReviewMuzzleFlash>();
             aim = preview.Scout.transform.forward;
             cone = Instantiate(conePrefab, transform);
             cone.Hide();
@@ -138,9 +142,11 @@ namespace CargoSquad.Visuals
                 var target = hit.collider.GetComponentInParent<IDamageable>();
                 if (target is Health health) health.ApplyDamage(ammunition.damage, end, hit.normal);
                 else target?.ApplyDamage(ammunition.damage);
+                if (target == null && impacts) impacts.PlaySurfaceHit(hit);
             }
             feedback.Segment(LastOrigin, end, ammunition.effectColor, .012f);
-            feedback.Spark(LastOrigin + LastDirection * .023f, ammunition.effectColor, .027f);
+            if (reviewFlash) reviewFlash.Fire();
+            else feedback.Spark(LastOrigin + LastDirection * .023f, ammunition.effectColor, .027f);
         }
 
         bool Play(AudioClip clip)

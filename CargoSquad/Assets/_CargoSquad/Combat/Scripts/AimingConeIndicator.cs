@@ -51,7 +51,16 @@ namespace CargoSquad.Combat
                 colors[i + 1] = color; edge[i + 1] = vertices[i + 1];
             }
             mesh.vertices = vertices; mesh.colors = colors; mesh.RecalculateBounds();
-            outline.SetPositions(edge);
+            bool lineOnly = angle <= .01f;
+            GetComponent<MeshRenderer>().enabled = !lineOnly;
+            outline.loop = !lineOnly;
+            outline.positionCount = lineOnly ? 2 : edge.Length;
+            if (lineOnly)
+            {
+                outline.SetPosition(0, Vector3.zero);
+                outline.SetPosition(1, Vector3.forward * range);
+            }
+            else outline.SetPositions(edge);
         }
         public void Hide() => gameObject.SetActive(false);
         private void OnDestroy() { if (mesh) Destroy(mesh); }

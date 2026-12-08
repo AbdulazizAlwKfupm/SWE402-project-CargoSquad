@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 291748243}
   - component: {fileID: 291748242}
   - component: {fileID: 291748244}
+  - component: {fileID: 291748249}
   m_Layer: 0
   m_Name: Field Medic review
   m_TagString: Untagged
@@ -165,6 +166,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.NavySoldierReviewInput
   rifle: {fileID: 11400000, guid: 1db6df6bea1890040ab25a00ebc6a278, type: 2}
+  feedbackMaterial: {fileID: 2100000, guid: ede18e9da5419c944ac9181d894a2366, type: 2}
+  medicConePrefab: {fileID: 4824554347179251215, guid: 60f41dfd8c09d3d4d8dede14da5537da, type: 3}
+  medicConeAngle: 45
+  medicRange: 4
 --- !u!4 &291748243
 Transform:
   m_ObjectHideFlags: 0
@@ -738,3 +743,15 @@ SceneRoots:
   - {fileID: 5990500301840066397}
   - {fileID: 291748243}
   - {fileID: 1452125760}
+--- !u!114 &291748249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291748241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76ab31b4fa547e1b536ab495a72fa9d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.SurvivorDamageReviewHook

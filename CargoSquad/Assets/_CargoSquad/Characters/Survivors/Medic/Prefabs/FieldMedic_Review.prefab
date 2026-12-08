@@ -11,6 +11,13 @@ GameObject:
   - component: {fileID: 3254312744356919533}
   - component: {fileID: 2385871684273563006}
   - component: {fileID: 2385871684273563010}
+  - component: {fileID: 8721546951814627024}
+  - component: {fileID: 8721546951814627025}
+  - component: {fileID: 8721546951814627026}
+  - component: {fileID: 8721546951814627027}
+  - component: {fileID: 8721546951814627028}
+  - component: {fileID: 8721546951814627030}
+  - component: {fileID: 8721546951814627031}
   m_Layer: 0
   m_Name: FieldMedic_Review
   m_TagString: Untagged
@@ -393,3 +400,105 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.FieldMedicReviewDischarge
   arcMaterial: {fileID: 2100000, guid: ede18e9da5419c944ac9181d894a2366, type: 2}
+--- !u!114 &8721546951814627024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d228e3b2c814d2782afa33a90bcfc9c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.TacticalSurfaceImpact
+  style: 3
+  sparkMaterial: {fileID: 2100000, guid: fe12ec55fa12a8c4494c987113597f07, type: 2}
+  dustMaterial: {fileID: 2100000, guid: 515d5c73f32c4ea42a9608d679e3ae97, type: 2}
+--- !u!114 &8721546951814627025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84eef2f4fbb34d08acfa57524afccc01, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.ReviewMuzzleFlash
+  particlePrefab: {fileID: 6358212976981708394, guid: 2413f049afe20714084ea694d934490a, type: 3}
+  style: 3
+--- !u!114 &8721546951814627026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 799b80172d2044b29f7d07809c92fe8e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.ReviewAbilityEffects
+  lineMaterial: {fileID: 2100000, guid: a1d5d2be84d0b5d40a85d052f929015b, type: 2}
+  bashDustMaterial: {fileID: 0}
+--- !u!114 &8721546951814627027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20aaf8d59606acb4ab4faae07cecd678, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Player.PlayerStamina
+  definition: {fileID: 0}
+  resumeFraction: 0.25
+--- !u!114 &8721546951814627028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 142470b76c06444e89a8fe76262671ac, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.MedicReviewSupport
+  cooldown: 12
+--- !u!114 &8721546951814627030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d02343c9f1704c6bbf16d0a057a2a922, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.PixelSurvivorDamageFeedback
+  particleMaterial: {fileID: 2100000, guid: fe12ec55fa12a8c4494c987113597f07, type: 2}
+  flashDuration: 0.18
+  indicatorDuration: 0.48
+--- !u!114 &8721546951814627031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913792812989163714}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b593c1019f09f664aa159dcdcafd7a0c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.Visuals.SurvivorVisual
+  definition: {fileID: 11400000, guid: a9d4df2d2fbc7644c87cd691858e4195, type: 2}
+  animator: {fileID: 960738239122901304}
+  weapon: {fileID: 8868408515552752363}
+  handSocket: {fileID: 0}
+  stowSocket: {fileID: 0}

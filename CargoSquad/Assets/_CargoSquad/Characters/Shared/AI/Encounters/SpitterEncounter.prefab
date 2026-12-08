@@ -1394,6 +1394,7 @@ GameObject:
   - component: {fileID: 6252183288730331881}
   - component: {fileID: 4039272749224514854}
   - component: {fileID: 8070029507503345376}
+  - component: {fileID: 8595040622836090034}
   m_Layer: 0
   m_Name: SpitterEncounter
   m_TagString: Untagged
@@ -1829,3 +1830,18 @@ Transform:
   - {fileID: 6947887490168611233}
   m_Father: {fileID: 2657917698035019994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8595040622836090034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7648916154011519554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a5f8be5c22b461f9f6eca6e43d6f141, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: CargoSquad.Runtime::CargoSquad.AI.MonsterAttackEffects
+  slashMaterial: {fileID: 0}
+  dropletMaterial: {fileID: 2100000, guid: 15f729d374407814ea4f61524609d55a, type: 2}
+  mouth: {fileID: 326471108376146134}

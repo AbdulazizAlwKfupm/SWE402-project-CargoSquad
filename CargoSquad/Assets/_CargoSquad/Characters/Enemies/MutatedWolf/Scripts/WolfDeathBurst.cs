@@ -49,10 +49,10 @@ namespace CargoSquad.AI
             var pose = animator.GetCurrentAnimatorStateInfo(0);
             if (pose.fullPathHash != Death || pose.normalizedTime < groundContactPhase) return;
             landed = true;
-            removeAt = Time.unscaledTime + .88f;
+            removeAt = Time.unscaledTime + .69f;
             Vector3 ground = transform.position;
             if (chest) ground = new Vector3(chest.position.x, ground.y, chest.position.z);
-            Emit(mist, mistCount, ground + Vector3.up * .67f, .89f, .76f, 1.46f, .27f, mistColor);
+            Emit(mist, mistCount, ground + Vector3.up * .47f, .93f, .61f, 1.18f, .23f, mistColor);
             Emit(dust, dustCount, ground + Vector3.up * .19f, .56f, .46f, 1.46f, .21f, dustColor);
         }
 

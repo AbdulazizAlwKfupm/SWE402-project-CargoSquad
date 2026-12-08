@@ -16,6 +16,7 @@ namespace CargoSquad.Visuals
         [SerializeField] Transform parcelMesh;
         ScoutReconVisual visual;
         CharacterAbility ability;
+        ReviewAbilityEffects effects;
         PlayerController movement;
         Rigidbody body;
         CargoInteractor carrier;
@@ -28,6 +29,7 @@ namespace CargoSquad.Visuals
         void Start()
         {
             visual = preview.Scout;
+            effects = visual.GetComponent<ReviewAbilityEffects>();
             body = shotgun.GetComponent<Rigidbody>();
             movement = shotgun.GetComponent<PlayerController>();
             ability = shotgun.GetComponent<CharacterAbility>();
@@ -58,6 +60,7 @@ namespace CargoSquad.Visuals
         void LateUpdate()
         {
             if (!visual) return;
+            if (effects) effects.ObserveBash(ability.IsCharging, ability.isActiveAndEnabled && !health.IsDead);
             var phase = visual.Phase;
             if (phase == ScoutReconVisual.LoadPhase.Holster || phase == ScoutReconVisual.LoadPhase.Unholster)
                 parcelMesh.position = groundParcel;
