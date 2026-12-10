@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+<rect width="1100" height="600" fill="#0c1720"/>
+<g fill="#e8f2f5" font-family="Segoe UI,Arial,sans-serif">
+<text x="36" y="45" font-size="25">Cargo Squad — standalone frame-time evidence</text>
+<text x="36" y="74" font-size="15">Uncapped release build · lower is better · raw CSV and hardware alongside this figure</text>
+<text x="36" y="120" font-size="15">standalone-1 / live_baseline (4620 frames)</text>
+<rect x="36" y="129" width="77.9" height="16" fill="#40c5ae"/>
+<text x="123.9" y="142" font-size="14">mean_ms: 3.25 ms</text>
+<rect x="36" y="150" width="97.6" height="16" fill="#f3b64e"/>
+<text x="143.6" y="163" font-size="14">p95_ms: 4.07 ms</text>
+<text x="36" y="220" font-size="15">standalone-1 / live_combat (2557 frames)</text>
+<rect x="36" y="229" width="84.0" height="16" fill="#40c5ae"/>
+<text x="130.0" y="242" font-size="14">mean_ms: 3.50 ms</text>
+<rect x="36" y="250" width="102.2" height="16" fill="#f3b64e"/>
+<text x="148.2" y="263" font-size="14">p95_ms: 4.26 ms</text>
+<text x="36" y="320" font-size="15">standalone-2 / live_baseline (4847 frames)</text>
+<rect x="36" y="329" width="74.3" height="16" fill="#40c5ae"/>
+<text x="120.3" y="342" font-size="14">mean_ms: 3.10 ms</text>
+<rect x="36" y="350" width="95.3" height="16" fill="#f3b64e"/>
+<text x="141.3" y="363" font-size="14">p95_ms: 3.97 ms</text>
+<text x="36" y="420" font-size="15">standalone-2 / live_combat (1723 frames)</text>
+<rect x="36" y="429" width="85.9" height="16" fill="#40c5ae"/>
+<text x="131.9" y="442" font-size="14">mean_ms: 3.58 ms</text>
+<rect x="36" y="450" width="106.2" height="16" fill="#f3b64e"/>
+<text x="152.2" y="463" font-size="14">p95_ms: 4.42 ms</text>
+<text x="36" y="545" font-size="15">60 FPS budget = 16.67 ms. A mean below budget does not certify stable 60 FPS.</text>
+</g></svg>

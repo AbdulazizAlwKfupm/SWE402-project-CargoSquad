@@ -33,8 +33,17 @@ namespace CargoSquad.Tests
         private sealed class Callbacks : ICallbacks
         {
             public void RunStarted(ITestAdaptor testsToRun) { }
-            public void TestStarted(ITestAdaptor test) { }
-            public void TestFinished(ITestResultAdaptor result) { }
+            public void TestStarted(ITestAdaptor test)
+            {
+                if (test.HasChildren) return;
+                Directory.CreateDirectory("ValidationResults/Phase3");
+                File.AppendAllText("ValidationResults/Phase3/test-progress.txt", "START " + test.FullName + "\n");
+            }
+            public void TestFinished(ITestResultAdaptor result)
+            {
+                if (result.HasChildren) return;
+                File.AppendAllText("ValidationResults/Phase3/test-progress.txt", result.TestStatus + ": " + result.FullName + "\n");
+            }
 
             public void RunFinished(ITestResultAdaptor result)
             {

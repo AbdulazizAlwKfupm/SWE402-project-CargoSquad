@@ -37,6 +37,22 @@ namespace CargoSquad.Tests
    CompletionPresentationTests.Capture(selection.BasePreview.View,"defeated-survivor-choice.png",1280,800);yield return Press(GamepadButton.South);Assert.That(session.RestartChoiceOpen,Is.False);Assert.That(record.health,Is.Zero);Assert.That(record.storage.ammo,Is.EqualTo(77));Assert.That(record.carried.healing,Is.EqualTo(2));Assert.That(selection.HasStarted,Is.False);
   }
   [UnityTest]public IEnumerator HeavyCanResetAndPlayAgain()=>Restart(0);
+  [UnityTest]public IEnumerator ReserveRoomKeepsRequiredRoutesAfterObstacleCarving()
+  {
+   foreach(int seed in new[]{-172967810,-799595095})
+   {
+    yield return Scene(seed);yield return new WaitForSecondsRealtime(.5f);
+    var generator=Object.FindFirstObjectByType<SeededMapGenerator>();var points=generator.Planner.RequiredPoints(generator.Plan);
+    Assert.That(NavMesh.SamplePosition(points[0],out var start,.65f,NavMesh.AllAreas),Is.True);
+    foreach(var point in points.Skip(1))
+    {
+     Assert.That(NavMesh.SamplePosition(point,out var goal,.65f,NavMesh.AllAreas),Is.True);
+     var route=new NavMeshPath();Assert.That(NavMesh.CalculatePath(start.position,goal.position,NavMesh.AllAreas,route),Is.True);
+     var room=Object.FindFirstObjectByType<ReservePackageRoom>();
+     Assert.That(route.status,Is.EqualTo(NavMeshPathStatus.PathComplete),"seed "+seed+" goal "+point+" reserve room "+(room?room.transform.position.ToString():"none"));
+    }
+   }
+  }
   [UnityTest]public IEnumerator MedicCanResetAndPlayAgain()=>Restart(1);
   [UnityTest]public IEnumerator ScoutCanResetAndPlayAgain()=>Restart(2);
   [UnityTest]public IEnumerator NavyCanResetAndPlayAgain()=>Restart(3);

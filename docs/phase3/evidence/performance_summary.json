@@ -1,0 +1,58 @@
+{
+  "standalone-1": {
+    "live_baseline": {
+      "samples": 4620,
+      "sample_seconds": 15.0003914,
+      "mean_ms": 3.2468379653679653,
+      "p50_ms": 3.1574,
+      "p95_ms": 4.0666,
+      "p99_ms": 4.6173,
+      "fps_equivalent": 307.99196346303336,
+      "frames_over_16_67ms_percent": 0.04329004329004329,
+      "main_thread_mean_ms": 3.243148917748918,
+      "render_thread_mean_ms": null,
+      "gc_bytes_mean": null
+    },
+    "live_combat": {
+      "samples": 2557,
+      "sample_seconds": 8.9499835,
+      "mean_ms": 3.500189088775909,
+      "p50_ms": 3.4218,
+      "p95_ms": 4.2598,
+      "p99_ms": 4.7561,
+      "fps_equivalent": 285.6988507297248,
+      "frames_over_16_67ms_percent": 0.03910833007430583,
+      "main_thread_mean_ms": 3.4960640985529916,
+      "render_thread_mean_ms": null,
+      "gc_bytes_mean": null
+    }
+  },
+  "standalone-2": {
+    "live_baseline": {
+      "samples": 4847,
+      "sample_seconds": 15.0021332,
+      "mean_ms": 3.095137858469156,
+      "p50_ms": 3.0216,
+      "p95_ms": 3.97,
+      "p99_ms": 4.3727,
+      "fps_equivalent": 323.0873859992125,
+      "frames_over_16_67ms_percent": 0.0,
+      "main_thread_mean_ms": 3.0919433876624716,
+      "render_thread_mean_ms": null,
+      "gc_bytes_mean": null
+    },
+    "live_combat": {
+      "samples": 1723,
+      "sample_seconds": 6.1701103,
+      "mean_ms": 3.581027452118398,
+      "p50_ms": 3.4836,
+      "p95_ms": 4.425,
+      "p99_ms": 5.4945,
+      "fps_equivalent": 279.2494649568907,
+      "frames_over_16_67ms_percent": 0.0,
+      "main_thread_mean_ms": 3.575491352292513,
+      "render_thread_mean_ms": null,
+      "gc_bytes_mean": null
+    }
+  }
+}

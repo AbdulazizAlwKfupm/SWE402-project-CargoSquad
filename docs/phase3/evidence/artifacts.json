@@ -1,0 +1,26 @@
+{
+  "publication": "Included under docs/phase3/delivery in the repository; no separate GitHub Release required to download.",
+  "capture": "First successful RC capture (12fps), with all four deployments and primary extraction passed. Final RC changes only the opt-in capture/profiling driver, not gameplay/assets. A later random-placement capture failed its QA pickup assertion and is not used.",
+  "files": {
+    "CargoSquad-Phase3-Fallback.mp4": {
+      "bytes": 6464672,
+      "sha256": "5e864bd5d2da6131c9d5328530d989895d588de9a06e7123e232fee8d7a7f501",
+      "repository_path": "docs/phase3/delivery/CargoSquad-Phase3-Fallback.mp4"
+    },
+    "CargoSquad-Phase3-Windows-RC.zip": {
+      "bytes": 58135830,
+      "sha256": "a95346356dab38b9ab265ba7a3494e4864fbbd1a05a1354397734b15bd4f9ce3",
+      "repository_path": "docs/phase3/delivery/CargoSquad-Phase3-Windows-RC.zip"
+    },
+    "Heavy-Gameplay.mp4": {
+      "bytes": 1027429,
+      "sha256": "4d3a161f55c97bd1415a5cd40e21b5a9b0b9950977c521d65928528a36734162",
+      "repository_path": "docs/phase3/delivery/Heavy-Gameplay.mp4"
+    },
+    "SHA256SUMS.txt": {
+      "bytes": 284,
+      "sha256": "ac86a7519c5cd1e7b4ca6610b6f8b7d153b78100c3b8160cecad960bf3a948c1",
+      "repository_path": "docs/phase3/delivery/SHA256SUMS.txt"
+    }
+  }
+}

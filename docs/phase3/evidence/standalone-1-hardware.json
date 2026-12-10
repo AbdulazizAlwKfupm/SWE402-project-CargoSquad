@@ -1,0 +1,13 @@
+{
+    "unity": "6000.3.22f1",
+    "os": "Windows 11  (10.0.26300)",
+    "cpu": "AMD Ryzen 7 3700X 8-Core Processor ",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "graphicsAPI": "Direct3D12",
+    "ramMB": 16290,
+    "vramMB": 8018,
+    "width": 1920,
+    "height": 1080,
+    "development": false,
+    "captureNeedsVFlip": true
+}

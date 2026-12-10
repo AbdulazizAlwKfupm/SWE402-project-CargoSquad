@@ -61,7 +61,8 @@ namespace CargoSquad.Tests
                 var roots=scene.GetRootGameObjects();
                 T[] All<T>() where T:Component=>roots.SelectMany(r=>r.GetComponentsInChildren<T>(true)).ToArray();
                 Assert.That(All<PlayerController>().Length, Is.EqualTo(1));
-                Assert.That(All<CargoItem>().Length, Is.EqualTo(1));
+                Assert.That(All<CargoItem>().Length, Is.EqualTo(2), "Primary mission package plus optional sealed reserve cache.");
+                Assert.That(All<CargoItem>().Count(item => All<CargoExtraction>().Single().IsPrimaryCargo(item)), Is.EqualTo(1));
                 Assert.That(All<CargoExtraction>().Length, Is.EqualTo(1));
                 Assert.That(All<CargoSquad.UI.CharacterSelection>().Length, Is.EqualTo(1));
                 var layout=All<LargePrototypeLayout>().Single();

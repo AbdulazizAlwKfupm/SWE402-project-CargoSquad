@@ -1,0 +1,496 @@
+{
+  "interpretation": "Latest result per unique production case across the named baseline and targeted reruns; not a single all-green full-suite run.",
+  "unique": 122,
+  "passed": 122,
+  "failed": 0,
+  "cases": {
+    "CargoSquad.Tests.AcidCarriedCargoSmokeTests.ConfirmedProductionAcidDamagesOnlyTheCarriedCrate": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.AnimationIntegrationSmokeTests.SurvivorsAndMonstersUseOneDriverEach": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ArmoredDetectionPursuitTests.ArmoredDetectsCloseKeepsPursuitTo9mAndReturnsToGuard": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.AllSupplyFrontsAndCountsFaceTheCameraFromBothSides": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.FallenSurvivorDoesNotFadeIntoBlockedDeployment": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.HeavyContactVanishesAndEntersTheMap": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.LookingAtMedicPreparesOnlyMedicStorageWithoutDeploying": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.MedicContactVanishesAndEntersTheMap": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.NavyContactVanishesAndEntersTheMap": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerContactDeploymentTests.ScoutContactVanishesAndEntersTheMap": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerIntegrationTests.ArmorAndPackedHealingPersistAndAreConsumedOnce": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerIntegrationTests.CollectExtractReturnWithdrawAndHealWithoutDuplicateRewards": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerIntegrationTests.HeavyLoadsItsOwnSavedLoadout": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerIntegrationTests.MedicLoadsItsOwnSavedLoadout": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerIntegrationTests.NavyLoadsItsOwnSavedLoadoutAndOverdrive": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.BunkerIntegrationTests.ScoutLoadsItsOwnSavedLoadoutAndScanner": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CargoHitAnimationSmokeTests.FourSurvivorsKeepCargoAndTransferPosesOnHit": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionControllerTests.BunkerSticksStorageCrossAndCircle": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.CompletionControllerTests.HeldDeploymentButtonsDoNotFireOrActivate": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.CompletionControllerTests.MovementSprintAimAndDeviceReconnect": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.CompletionControllerTests.NavyAutomaticAndL1Overdrive": {
+      "result": "Passed",
+      "run": "navy-final"
+    },
+    "CargoSquad.Tests.CompletionControllerTests.ScoutBurstAndNavyAutomaticReuseTheirWeapons": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.CompletionControllerTests.TriggerThresholdSemiAutomaticAndPauseBlock": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.DeathKeepsStorageAndClearsOnlyTheFallenSurvivorLoadout": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.HeavyActualLegAnimationAndUpright": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.MedicActualLegAnimationAndUpright": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.NavyActualLegAnimationAndUpright": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.NavySquareCarryAndDropUseItsOwnSockets": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.ScoutActualLegAnimationAndUpright": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionLocomotionTests.ScoutSquareCarryAndDropUseItsOwnSockets": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.CompletionPresentationTests.FourHeadsServicesAndAllAbilityDisplaysAreReadable": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.EnclosedRoomTests.AllSurvivorsRevealOnlyOccupiedRoomAndRestoreOnExit": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.EncounterSpawningTests.AllEnemyRolesHaveClearNavigableSpawnsAndEngage": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.EncounterSpawningTests.LimitsDeathReplacementAndRoundCleanup": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.EncounterSpawningTests.OtherGeneratedLayoutsAcceptEveryEnemyRole": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.EncounterSpawningTests.SafeDistanceAndOccupiedMapRejectInvalidPlacement": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.EventPolishTests.AllMapFragmentsAndTypedKeyboardCodeWork": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.CodesChangeAcrossRoundSeedsAndMissingFragmentsCannotBeGuessed": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.CompactHudLeavesThePlayerAndScreenCentreClear": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.CreatorNamesAndCargoLogoAreInTheBunker": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.FieldSuppliesUseAndBankOnceIntoSharedDrawers": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.L1AbilityTriangleReloadAndPerSurvivorRangeAndCentreOffset": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.MarkedEnemyDropsLastFragmentAndOnlyTheCorrectCodeUnlocks": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.NoSpawnableEnemyCannotPermanentlyBlockTheFourthFragment": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.SettingsVolumeControlsAndRealControllerSpritesWork": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.EventPolishTests.SupplyCapPlacementProximityAndRespawnAreSafe": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.AllFourProductionWeaponsAndFootstepsReachAudioOutput": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.AllFourSurvivorsPlayAbilityHurtAndDeathCuesOnce": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.AllLoopsAreIdentifiedSpatialAndSilentAwayAcrossThreeSeeds": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.MixCaptureKeepsAmbienceCleanAndLocalAndMonsterStackBelowClipping": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.NavyReviewKeepsRifleAudioAndAddsAbilityAndSurvivorCues": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.SameDebugSeedPlacesEmittersIdentically": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.ScoutReviewFiringPlaysTheReferencedClipAndSurvivorCues": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.SeededMissionEnemiesUseTheirAudioProfiles": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FinalAudioIntegrationTests.SoundscapeFollowsMissionPhasesAndRebuildsOnceOnRetry": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FullGameResetTests.CancelKeepsProgressConfirmResetsEverythingAndPersists": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.FullGameResetTests.DeadSurvivorRestartResetsTheWholeGameAliveSurvivorsKeepProgress": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.LivingDistrictSmokeTests.SeededEffectsFollowDistrictAndHelicopter": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.LocomotionCarrySmokeTests.FourProductionSurvivorsKeepTheirSpeedsAndCarryGrips": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.MonsterNavigationReliabilityTests.MonstersHandleUnreachableGoalsStuckPathsAndMonsterSightlines": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ProductionRecoilSmokeTests.ConfirmedShotsDriveFourSurvivorsWithoutRapidClipRestarts": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ProductionRenderingSmokeTests.DeployedCameraAndDynamicEncounterEffects": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ProductionSurvivorSmokeTests.Heavy": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ProductionSurvivorSmokeTests.Medic": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ProductionSurvivorSmokeTests.Navy": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ProductionSurvivorSmokeTests.Scout": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SecretCargoPuzzleTests.ControllerSquareCrossNavigationAndCircleWorkWithoutCargoActions": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SecretCargoPuzzleTests.WrongCodeResetsAndOneCacheUnlocksAndExtracts": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.ApprovedSeedsProduceVisiblyDifferentWorldLayoutsWithEvidence": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.CertifiedFallbacksHaveReadyNativeNavigation": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.HeavyCollectsAndExtractsOnThreeLayouts": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.MedicCollectsAndExtractsOnThreeLayouts": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.NavyCollectsAndExtractsOnThreeLayouts": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.NormalDeploymentAndGenerationGuardUseOneSeedAndKeepUnityRandom": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.RetryAfterDeathSelectsOneNewSeedAndVisiblyDifferentLayout": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.RoomWallFadesSmoothlyRestoresAndKeepsCollision": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.SameDebugSeedReproducesIdenticalWorldTransformsAndCargo": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SeededLayoutPlayTests.ScoutCollectsAndExtractsOnThreeLayouts": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.ArmorHasItsOwnLiveBarWithoutGrowingTheHud": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.ExtractedRandomPackageCreditsSharedDrawersAndCanEquipAnotherSurvivor": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.HeavyCanReloadAndShootCollectedAmmo": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.MedicCanReloadAndShootCollectedAmmo": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.NavyCanReloadAndShootCollectedAmmo": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.PackageAndCodeFragmentsHaveLiveLabeledMapMarkers": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.PrimaryPackageLootVariesWithinConfiguredRangesAcrossRounds": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SharedLootAndHudTests.ScoutCanReloadAndShootCollectedAmmo": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.CargoLossEscapeAndDeathNeverPlaySuccess": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.ConfirmedDeliveryPlaysSuccessOnceDuringPausedResultPanel": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.DeathAfterOneShellKeepsThatShellAndStopsAllFurtherReloadAudio": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.DeathBeforeFirstInsertionAndSceneUnloadCancelAllPendingAmmoAndAudio": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.EmptyPartialFullLowReserveAndNoReserveMatchActualShellSoundCounts": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.InterruptionKeepsOnlyCommittedShellsAndNeverFinishesOrResumes": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.ShellReloadAndSuccessAudioTests.OtherWeaponsKeepSingleTimedMagazineReload": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SpitterGroupSupportTests.SpitterPressesOnlyWithGenuineNearbySupport": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SpitterSoloBehaviorTests.LoneSpitterHoldsRangeRetreatsAndNeverChases": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.CompactMapUsesActualObjectivesAndTriangleReloadIsVisible": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.HeavyCanResetAndPlayAgain": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.MedicCanResetAndPlayAgain": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.NavyCanResetAndPlayAgain": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.PackageRoomFitsDifferentGeneratedLayouts": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.PasswordDoorBlocksUntilCorrectCodeThenThePackageIsInside": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.RestartCancelKeepsSavedHealthAndSupplies": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.ScoutCanResetAndPlayAgain": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.TacticalCargoVfxTests.Seed101PickupDropAndDeliveryFeedback": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.CargoAccuracyShotPreservesSocketGripConditionAndExtraction": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.CharacterInspectorDamageStrengthScalesWeaponAndBash": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.EmptyReloadAmmoHudAndDeathCancellation": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.FutureRifleSingleReleaseAndReequipReset": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.GunshotEmitsExistingNoiseAndWolfInvestigates": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.HeavyCursorConeMouseFirePelletsAmmoAndRate": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.HoldTracksCursorAndShortReleaseFiresOnceWithoutRmb": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.IndustrialHeavyVisual": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.IndustrialMedicVisual": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.MedicConeIsNarrowAndQRestoresStaminaWithoutFiring": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.MedicReleaseDamagesStunsAndIndependentWolfBarsUseThresholds": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.MedicStunCancelsBiteRecoversResistsRepeatedStunsAndDies": {
+      "result": "Passed",
+      "run": "release-fixes"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.SelectionPauseUiAndEquipGuardSuppressShooting": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.ShotgunAndBashUpdateActualWolfHealthBarAndDeathHidesIt": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.UiDragPauseFocusReloadAndDeathCancelHeldGesture": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WeaponCombatTests.WallsRangeAndActualRayIntersectionBlockDamage": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.WolfGunshotInvestigationTests.WolfInvestigatesTheGunshotOriginSearchesAndReturns": {
+      "result": "Passed",
+      "run": "production"
+    },
+    "CargoSquad.Tests.SubmissionFixTests.ReserveRoomKeepsRequiredRoutesAfterObstacleCarving": {
+      "result": "Passed",
+      "run": "release-fixes"
+    }
+  }
+}

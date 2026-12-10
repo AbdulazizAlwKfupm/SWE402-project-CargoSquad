@@ -39,7 +39,7 @@ namespace CargoSquad.Tests
    var camera=selection.BasePreview.View;var before=camera.transform.position;
    yield return State(new GamepadState {leftStick=new Vector2(.1f,.1f)});Assert.That(Vector3.Distance(before,camera.transform.position),Is.LessThan(.01f));
    yield return State(new GamepadState {leftStick=Vector2.up});yield return new WaitForSecondsRealtime(.12f);Assert.That(Vector3.Distance(before,camera.transform.position),Is.GreaterThan(.1f));
-   var rotation=camera.transform.rotation;yield return State(new GamepadState{rightStick=Vector2.right});Assert.That(Quaternion.Angle(rotation,camera.transform.rotation),Is.GreaterThan(.1f));
+   var rotation=camera.transform.rotation;yield return State(new GamepadState{rightStick=Vector2.right});yield return new WaitForSecondsRealtime(.12f);Assert.That(Quaternion.Angle(rotation,camera.transform.rotation),Is.GreaterThan(.1f));
    yield return State(new GamepadState());var session=selection.GetComponent<BunkerSession>();session.OpenStorage();yield return null;
    Assert.That(EventSystem.current.currentSelectedGameObject,Is.Not.Null);yield return State(new GamepadState().WithButton(GamepadButton.East));Assert.That(session.MenuOpen,Is.False);
   }
@@ -80,8 +80,11 @@ namespace CargoSquad.Tests
   {
    yield return Deploy(3);var gun=player.GetComponent<PlayerWeapon>();int before=gun.Magazine;yield return State(new GamepadState{rightTrigger=1});yield return new WaitForSeconds(.35f);Assert.That(gun.Magazine,Is.LessThanOrEqualTo(before-2));
    yield return State(new GamepadState());yield return State(new GamepadState().WithButton(GamepadButton.LeftShoulder));Assert.That(player.GetComponent<CharacterAbility>().UnlimitedAmmo,Is.True);int stored=gun.Magazine;
+   var rig=selection.ActiveVisual.GetComponent<CargoSquad.Visuals.ScoutReconVisual>();
+   var cursorField=typeof(CargoSquad.Visuals.ScoutReconVisual).GetField("recoilCursor",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+   int cursor=(int)cursorField.GetValue(rig),shots=0,pulses=0;gun.Fired+=()=>{shots++;int next=(int)cursorField.GetValue(rig);if(next!=cursor)pulses++;cursor=next;};
    yield return State(new GamepadState{rightTrigger=1});yield return new WaitForSeconds(.35f);Assert.That(gun.Magazine,Is.EqualTo(stored));
-   Assert.That(selection.ActiveVisual.Animator.GetCurrentAnimatorStateInfo(1).IsName("Upper body.Shoot"),Is.True,"Overdrive must still animate the real weapon shot when ammunition is unchanged.");
+   Assert.That(shots,Is.GreaterThan(1));Assert.That(pulses,Is.EqualTo(shots),"Every committed shot advances additive recoil, including wraparound of its three-slot buffer.");
   }
  }
 }

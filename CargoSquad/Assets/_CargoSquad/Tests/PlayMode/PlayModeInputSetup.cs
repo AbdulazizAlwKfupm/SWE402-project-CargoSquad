@@ -19,6 +19,7 @@ namespace CargoSquad.Tests
     {
         private InputSettings.EditorInputBehaviorInPlayMode input;
         private InputSettings.BackgroundBehavior background;
+        private readonly System.Collections.Generic.List<InputDevice> nativeDevices = new System.Collections.Generic.List<InputDevice>();
         [OneTimeSetUp]
         public void SetUp()
         {
@@ -27,12 +28,18 @@ namespace CargoSquad.Tests
             background = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            // Native HID reports can steal Gamepad.current from a simulated pad even when neutral.
+            // Mute hardware only inside this Editor run, then restore it; never modify OS devices.
+            foreach (var device in InputSystem.devices)
+                if (device.native && device.enabled) { nativeDevices.Add(device); InputSystem.DisableDevice(device); }
         }
         [OneTimeTearDown]
         public void TearDown()
         {
             InputSystem.settings.editorInputBehaviorInPlayMode = input;
             InputSystem.settings.backgroundBehavior = background;
+            foreach (var device in nativeDevices) if (device.added) InputSystem.EnableDevice(device);
+            nativeDevices.Clear();
         }
     }
 }

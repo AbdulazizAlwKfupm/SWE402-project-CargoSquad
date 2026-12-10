@@ -1,0 +1,27 @@
+e5019ce|Ali-Kfupm|Increase Scout SMG magazine capacity to 16
+8c0c984|Ali-Kfupm|Improve monster detection, group tactics, and navigation reliability
+26926f7|Ali-Kfupm|Add animation, VFX and post-processing review captures and handoff doc
+73a61dc|Ali-Kfupm|Add full game reset and dead-survivor restart flow
+24eaa9a|Ali-Kfupm|Complete survivor and monster animation, combat audio, and VFX work
+7be1d38|Omar Alshehri|Polish industrial rooms and survivor audio
+6c6ebd4|Ali-Kfupm|Integrate pixelated survivors and enhance Cargo Squad VFX
+77b1816|aw99Kfupm|Complete survivor gameplay, shared loot, and compact HUD
+9e97379|Omar Alshehri|Complete seeded industrial map and final audio integration
+4c72362|Ali-Kfupm|Reorganize project assets and fix Play Mode focus
+be503d7|Ali-Kfupm|Add survivor character models, animations, and abilities
+95cb00a|Ali-Kfupm|Integrate enemy movement, combat, and death sound effects
+f0211c0|Ali-Kfupm|Implement Cargo Squad combat, cargo, and extraction VFX
+eda02cb|aw99Kfupm|Add survivor HUD, hologram deployment, health pickups and feedback
+083919e|Ali-Kfupm|Add enemies, gameplay integration, and combat VFX
+a87ecf9|Omar Alshehri|Add approved Cargo Squad audio and shell-by-shell shotgun reloads
+46abafa|Omar Alshehri|Add industrial map prototype with warehouse and extraction
+540e910|Ali-Kfupm|wolf added
+841e6f7|aw99Kfupm|two characters and ui design with the ability of the two characters
+d178336|Ali Kamal Aloryd - University tasks/HWs account|Merge pull request #1 from AbdulazizAlwKfupm/codex/phase-2-checkpoint
+b638397|Ali-Kfupm|Checkpoint Phase 2 Unity and character art progress
+fad5726|Ali-Kfupm|Checkpoint Phase 2 gameplay and character art
+57bbafc|Ali-Kfupm|Initialize Cargo Squad Unity 6 URP project
+b7c3878|Ali Kamal Aloryd - University tasks/HWs account|Revise proposal document with updated details
+14b5dc5|AbdulazizAlwKfupm|Add files via upload
+2cfc455|AbdulazizAlwKfupm|Delete README.md
+2a45e37|AbdulazizAlwKfupm|Initial commit

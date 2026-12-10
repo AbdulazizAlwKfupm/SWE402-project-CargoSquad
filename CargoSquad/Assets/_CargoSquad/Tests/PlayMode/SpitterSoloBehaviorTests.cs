@@ -36,6 +36,7 @@ namespace CargoSquad.Tests
         {
             string previousSave = BunkerRepository.FilePathOverride;
             int previousRate = Time.captureFramerate;
+            var cornerWalls = new List<GameObject>();
             try
             {
                 Time.captureFramerate = 60;
@@ -297,7 +298,16 @@ namespace CargoSquad.Tests
                     }
                     survivorFor = sh.position + Vector3.up * .05f; return true;
                 }
-                Vector3 corner = FindArea(Trapped, 37); Vector3 survivorCorner = survivorFor;
+                // Build a deterministic U-shaped QA pocket; random seeded geometry need not contain a trapped corner.
+                yield return Settle(open);
+                foreach(var wall in new[]{(new Vector3(0,1.5f,-1.1f),new Vector3(2.6f,3,.3f)),(new Vector3(-1.3f,1.5f,2.1f),new Vector3(.3f,3,6.4f)),(new Vector3(1.3f,1.5f,2.1f),new Vector3(.3f,3,6.4f))})
+                {
+                    var blocker=GameObject.CreatePrimitive(PrimitiveType.Cube);blocker.name="Spitter QA corner";blocker.transform.position=open+wall.Item1;blocker.transform.localScale=wall.Item2;
+                    var obstacle=blocker.AddComponent<NavMeshObstacle>();obstacle.shape=NavMeshObstacleShape.Box;obstacle.size=Vector3.one;obstacle.carving=true;obstacle.carvingTimeToStationary=0;
+                    cornerWalls.Add(blocker);
+                }
+                yield return new WaitForSeconds(1f);
+                Vector3 corner=open;Assert.That(Trapped(corner),Is.True,"Authored QA pocket blocks every safe retreat probe.");Vector3 survivorCorner=survivorFor;
                 yield return Settle(corner);
                 agent.Warp(corner); Physics.SyncTransforms(); lastPos = go.transform.position; // setup: stand exactly on the analysed corner
                 blockedBefore = spitter.RetreatsBlocked; int swipesBefore = swipes;
@@ -316,7 +326,7 @@ namespace CargoSquad.Tests
                 Assert.That(hits.Any(h => Mathf.Abs(h - 14f) < .01f), Is.True, "an acid glob hit for 14");
                 Assert.That(wallCrossings, Is.EqualTo(0), "never crosses a navmesh boundary");
             }
-            finally { Time.captureFramerate = previousRate; BunkerRepository.FilePathOverride = previousSave; }
+            finally { foreach(var wall in cornerWalls) if(wall) Object.Destroy(wall); Time.captureFramerate = previousRate; BunkerRepository.FilePathOverride = previousSave; }
         }
     }
 }

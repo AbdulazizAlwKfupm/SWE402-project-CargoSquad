@@ -198,7 +198,7 @@ namespace CargoSquad.Tests
             Vector3 location = wolf.transform.position;
             yield return new WaitForSeconds(.6f);
             Assert.That(wolf.transform.position, Is.EqualTo(location)); Assert.That(weapon.GetComponent<Health>().Current, Is.EqualTo(hp));
-            yield return new WaitForSeconds(.7f);
+            yield return new WaitForSeconds(Mathf.Max(0f, weapon.Definition.stunDuration - .6f) + .1f);
             Assert.That(wolf.State, Is.Not.EqualTo(WolfState.Stunned)); Assert.That(wolf.TryStun(1), Is.False);
             wolf.GetComponent<Health>().ApplyDamage(999);
             Assert.That(wolf.State, Is.EqualTo(WolfState.Death)); Assert.That(wolf.TryStun(1), Is.False);
@@ -213,7 +213,9 @@ namespace CargoSquad.Tests
             int count = 0; GameplayNoise heard = default; carrier.NoiseEmitted += noise => { count++; heard = noise; };
             Aim(Vector3.back); Assert.That(weapon.TryFire(), Is.True);
             Assert.That(count, Is.EqualTo(1)); Assert.That(heard.Radius, Is.EqualTo(20));
-            Assert.That(wolf.State, Is.EqualTo(WolfState.Investigate)); Assert.That(Vector3.Distance(wolf.LastKnownPosition, body.position), Is.LessThan(.01f));
+            Assert.That(wolf.State, Is.EqualTo(WolfState.Investigate));
+            Assert.That(Vector3.ProjectOnPlane(wolf.LastKnownPosition - body.position, Vector3.up).magnitude, Is.LessThan(.01f),
+                "Investigation stores the ground-projected noise origin, not the capsule's vertical centre.");
         }
         [UnityTest]
         public IEnumerator CargoAccuracyShotPreservesSocketGripConditionAndExtraction()

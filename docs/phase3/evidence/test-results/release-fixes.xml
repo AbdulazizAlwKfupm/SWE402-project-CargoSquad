@@ -1,0 +1,444 @@
+<?xml version='1.0' encoding='utf-8'?>
+<test-run id="2" testcasecount="39" result="Failed(Child)" total="39" passed="38" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:40:28Z" duration="96.1573668">
+  <test-suite type="TestSuite" id="1340" name="CargoSquad" fullname="CargoSquad" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:40:28Z" duration="96.157367" total="39" passed="38" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message>One or more child tests had errors</message>
+    </failure>
+    <test-suite type="Assembly" id="1334" name="CargoSquad.PlayModeTests.dll" fullname="&lt;UNITY_PROJECT&gt;/Library/ScriptAssemblies/CargoSquad.PlayModeTests.dll" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:40:28Z" duration="96.139541" total="39" passed="38" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25044" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message>One or more child tests had errors</message>
+      </failure>
+      <test-suite type="TestSuite" id="1335" name="CargoSquad" fullname="CargoSquad" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:40:28Z" duration="96.130165" total="39" passed="38" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message>One or more child tests had errors</message>
+        </failure>
+        <test-suite type="SetUpFixture" id="1201" name="Tests" fullname="CargoSquad.Tests.PlayModeInputSetup" classname="CargoSquad.Tests.PlayModeInputSetup" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:40:28Z" duration="96.120509" total="39" passed="38" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message>One or more child tests had errors</message>
+          </failure>
+          <test-suite type="TestFixture" id="1070" name="CompletionControllerTests" fullname="CargoSquad.Tests.CompletionControllerTests" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:39:01Z" duration="8.828684" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message>One or more child tests had errors</message>
+            </failure>
+            <test-case id="1071" name="BunkerSticksStorageCrossAndCircle" fullname="CargoSquad.Tests.CompletionControllerTests.BunkerSticksStorageCrossAndCircle" methodname="BunkerSticksStorageCrossAndCircle" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="2062296171" result="Passed" start-time="2026-12-10 18:38:52Z" end-time="2026-12-10 18:38:54Z" duration="2.300588" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=1 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation: DualShock4GamepadHID:/DualShock4GamepadHID
+</output>
+            </test-case>
+            <test-case id="1074" name="HeldDeploymentButtonsDoNotFireOrActivate" fullname="CargoSquad.Tests.CompletionControllerTests.HeldDeploymentButtonsDoNotFireOrActivate" methodname="HeldDeploymentButtonsDoNotFireOrActivate" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="708248991" result="Passed" start-time="2026-12-10 18:38:54Z" end-time="2026-12-10 18:38:55Z" duration="0.922682" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=2 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation: DualShock4GamepadHID:/DualShock4GamepadHID
+</output>
+            </test-case>
+            <test-case id="1072" name="MovementSprintAimAndDeviceReconnect" fullname="CargoSquad.Tests.CompletionControllerTests.MovementSprintAimAndDeviceReconnect" methodname="MovementSprintAimAndDeviceReconnect" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="1689153114" result="Passed" start-time="2026-12-10 18:38:55Z" end-time="2026-12-10 18:38:56Z" duration="0.933131" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=3 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation: DualShock4GamepadHID:/DualShock4GamepadHID
+</output>
+            </test-case>
+            <test-case id="1076" name="NavyAutomaticAndL1Overdrive" fullname="CargoSquad.Tests.CompletionControllerTests.NavyAutomaticAndL1Overdrive" methodname="NavyAutomaticAndL1Overdrive" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="2108769343" result="Failed" start-time="2026-12-10 18:38:56Z" end-time="2026-12-10 18:38:58Z" duration="1.567612" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message>  Actual shots must drive the production additive recoil even with unchanged ammunition.
+  Expected: not equal to 0
+  But was:  0
+</message>
+                <stack-trace>at CargoSquad.Tests.CompletionControllerTests+&lt;NavyAutomaticAndL1Overdrive&gt;d__13.MoveNext () [0x00279] in &lt;UNITY_PROJECT&gt;\Assets\_CargoSquad\Tests\PlayMode\CompletionControllerTests.cs:87
+at UnityEngine.TestTools.TestEnumerator+&lt;Execute&gt;d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+</stack-trace>
+              </failure>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=4 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation: DualShock4GamepadHID:/DualShock4GamepadHID
+</output>
+            </test-case>
+            <test-case id="1075" name="ScoutBurstAndNavyAutomaticReuseTheirWeapons" fullname="CargoSquad.Tests.CompletionControllerTests.ScoutBurstAndNavyAutomaticReuseTheirWeapons" methodname="ScoutBurstAndNavyAutomaticReuseTheirWeapons" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="1132568402" result="Passed" start-time="2026-12-10 18:38:58Z" end-time="2026-12-10 18:38:59Z" duration="1.125812" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=5 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation: DualShock4GamepadHID:/DualShock4GamepadHID
+</output>
+            </test-case>
+            <test-case id="1073" name="TriggerThresholdSemiAutomaticAndPauseBlock" fullname="CargoSquad.Tests.CompletionControllerTests.TriggerThresholdSemiAutomaticAndPauseBlock" methodname="TriggerThresholdSemiAutomaticAndPauseBlock" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="1272069564" result="Passed" start-time="2026-12-10 18:38:59Z" end-time="2026-12-10 18:39:01Z" duration="1.950293" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=6 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation: DualShock4GamepadHID:/DualShock4GamepadHID
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1100" name="EventPolishTests" fullname="CargoSquad.Tests.EventPolishTests" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-10 18:39:01Z" end-time="2026-12-10 18:39:12Z" duration="10.871836" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1107" name="AllMapFragmentsAndTypedKeyboardCodeWork" fullname="CargoSquad.Tests.EventPolishTests.AllMapFragmentsAndTypedKeyboardCodeWork" methodname="AllMapFragmentsAndTypedKeyboardCodeWork" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="205592820" result="Passed" start-time="2026-12-10 18:39:01Z" end-time="2026-12-10 18:39:03Z" duration="1.605109" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=7 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=8 seed=405 replay=True version=cargo-layout-v4-final-polish signature=8d1c5b7fa220b20c0504d9aaa13838869a489f736f9add635599930eac72498c fallback=False attempts=2 cargo=warehouse-01@(7.6,0.225,-16.5) | warehouse-01=(9,-16.5) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(-17,0.4) yaw 180 | west-container-corner=(-18,14) yaw 180 | security-office=(14.5,14.8) yaw 180 | power-room=(-15,-17.5) yaw 0 | south-machinery=(-3.5,-17) yaw 90 | main-yard-alley=(15,0) yaw 0 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-26.5,14) yaw 90 | east-freight-tower=(-11.2,-12.5) yaw 270 | west-route-cover=(4,3.2) yaw 180 | service-cable-spools=(27,9.5) yaw 0 | north-storage-freight=(17,-12.5) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(-4,-3) yaw 90
+</output>
+            </test-case>
+            <test-case id="1106" name="CodesChangeAcrossRoundSeedsAndMissingFragmentsCannotBeGuessed" fullname="CargoSquad.Tests.EventPolishTests.CodesChangeAcrossRoundSeedsAndMissingFragmentsCannotBeGuessed" methodname="CodesChangeAcrossRoundSeedsAndMissingFragmentsCannotBeGuessed" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="1226471360" result="Passed" start-time="2026-12-10 18:39:03Z" end-time="2026-12-10 18:39:04Z" duration="1.449251" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=9 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=10 seed=303 replay=True version=cargo-layout-v4-final-polish signature=422a60ed058ad686b0a834afd51a4d4c54d20f9ccd7a5d58a8666393132838af fallback=False attempts=17 cargo=warehouse-02@(0,0.225,13.4) | warehouse-01=(-17,0.4) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 90 | security-office=(-15,-17.5) yaw 180 | power-room=(15,0) yaw 270 | south-machinery=(14.5,14.8) yaw 270 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-19.5,21.6) yaw 270 | storage-loading-dock=(-26.5,-1) yaw 270 | east-freight-tower=(27,9.5) yaw 180 | west-route-cover=(-26.3,5) yaw 270 | service-cable-spools=(4,3.2) yaw 90 | north-storage-freight=(-4,3.2) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(17,-12.5) yaw 180
+</output>
+            </test-case>
+            <test-case id="1109" name="CompactHudLeavesThePlayerAndScreenCentreClear" fullname="CargoSquad.Tests.EventPolishTests.CompactHudLeavesThePlayerAndScreenCentreClear" methodname="CompactHudLeavesThePlayerAndScreenCentreClear" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="1004157495" result="Passed" start-time="2026-12-10 18:39:04Z" end-time="2026-12-10 18:39:05Z" duration="0.972332" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=11 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1110" name="CreatorNamesAndCargoLogoAreInTheBunker" fullname="CargoSquad.Tests.EventPolishTests.CreatorNamesAndCargoLogoAreInTheBunker" methodname="CreatorNamesAndCargoLogoAreInTheBunker" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="1913316337" result="Passed" start-time="2026-12-10 18:39:05Z" end-time="2026-12-10 18:39:06Z" duration="0.604838" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=12 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1101" name="FieldSuppliesUseAndBankOnceIntoSharedDrawers" fullname="CargoSquad.Tests.EventPolishTests.FieldSuppliesUseAndBankOnceIntoSharedDrawers" methodname="FieldSuppliesUseAndBankOnceIntoSharedDrawers" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="942935220" result="Passed" start-time="2026-12-10 18:39:06Z" end-time="2026-12-10 18:39:06Z" duration="0.856574" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=13 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1104" name="L1AbilityTriangleReloadAndPerSurvivorRangeAndCentreOffset" fullname="CargoSquad.Tests.EventPolishTests.L1AbilityTriangleReloadAndPerSurvivorRangeAndCentreOffset" methodname="L1AbilityTriangleReloadAndPerSurvivorRangeAndCentreOffset" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="1650640863" result="Passed" start-time="2026-12-10 18:39:06Z" end-time="2026-12-10 18:39:07Z" duration="0.951536" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=14 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1105" name="MarkedEnemyDropsLastFragmentAndOnlyTheCorrectCodeUnlocks" fullname="CargoSquad.Tests.EventPolishTests.MarkedEnemyDropsLastFragmentAndOnlyTheCorrectCodeUnlocks" methodname="MarkedEnemyDropsLastFragmentAndOnlyTheCorrectCodeUnlocks" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="396247285" result="Passed" start-time="2026-12-10 18:39:07Z" end-time="2026-12-10 18:39:08Z" duration="1.102523" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=15 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1108" name="NoSpawnableEnemyCannotPermanentlyBlockTheFourthFragment" fullname="CargoSquad.Tests.EventPolishTests.NoSpawnableEnemyCannotPermanentlyBlockTheFourthFragment" methodname="NoSpawnableEnemyCannotPermanentlyBlockTheFourthFragment" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="1417641126" result="Passed" start-time="2026-12-10 18:39:08Z" end-time="2026-12-10 18:39:10Z" duration="1.151563" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=16 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1103" name="SettingsVolumeControlsAndRealControllerSpritesWork" fullname="CargoSquad.Tests.EventPolishTests.SettingsVolumeControlsAndRealControllerSpritesWork" methodname="SettingsVolumeControlsAndRealControllerSpritesWork" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="1152579860" result="Passed" start-time="2026-12-10 18:39:10Z" end-time="2026-12-10 18:39:10Z" duration="0.685918" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=17 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1102" name="SupplyCapPlacementProximityAndRespawnAreSafe" fullname="CargoSquad.Tests.EventPolishTests.SupplyCapPlacementProximityAndRespawnAreSafe" methodname="SupplyCapPlacementProximityAndRespawnAreSafe" classname="CargoSquad.Tests.EventPolishTests" runstate="Runnable" seed="595774389" result="Passed" start-time="2026-12-10 18:39:10Z" end-time="2026-12-10 18:39:12Z" duration="1.470602" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=18 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1225" name="SecretCargoPuzzleTests" fullname="CargoSquad.Tests.SecretCargoPuzzleTests" classname="CargoSquad.Tests.SecretCargoPuzzleTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 18:39:12Z" end-time="2026-12-10 18:39:14Z" duration="1.762512" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1227" name="ControllerSquareCrossNavigationAndCircleWorkWithoutCargoActions" fullname="CargoSquad.Tests.SecretCargoPuzzleTests.ControllerSquareCrossNavigationAndCircleWorkWithoutCargoActions" methodname="ControllerSquareCrossNavigationAndCircleWorkWithoutCargoActions" classname="CargoSquad.Tests.SecretCargoPuzzleTests" runstate="Runnable" seed="294368134" result="Passed" start-time="2026-12-10 18:39:12Z" end-time="2026-12-10 18:39:13Z" duration="0.756063" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=19 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1226" name="WrongCodeResetsAndOneCacheUnlocksAndExtracts" fullname="CargoSquad.Tests.SecretCargoPuzzleTests.WrongCodeResetsAndOneCacheUnlocksAndExtracts" methodname="WrongCodeResetsAndOneCacheUnlocksAndExtracts" classname="CargoSquad.Tests.SecretCargoPuzzleTests" runstate="Runnable" seed="578362507" result="Passed" start-time="2026-12-10 18:39:13Z" end-time="2026-12-10 18:39:14Z" duration="0.995131" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=20 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1228" name="SeededLayoutPlayTests" fullname="CargoSquad.Tests.SeededLayoutPlayTests" classname="CargoSquad.Tests.SeededLayoutPlayTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-10 18:39:14Z" end-time="2026-12-10 18:39:15Z" duration="1.747745" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1236" name="RetryAfterDeathSelectsOneNewSeedAndVisiblyDifferentLayout" fullname="CargoSquad.Tests.SeededLayoutPlayTests.RetryAfterDeathSelectsOneNewSeedAndVisiblyDifferentLayout" methodname="RetryAfterDeathSelectsOneNewSeedAndVisiblyDifferentLayout" classname="CargoSquad.Tests.SeededLayoutPlayTests" runstate="Runnable" seed="1255132450" result="Passed" start-time="2026-12-10 18:39:14Z" end-time="2026-12-10 18:39:15Z" duration="1.733446" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=1 seed=-2116683146 replay=False version=cargo-layout-v4-final-polish signature=b60587acfd34cb5cc3204fd66ff7b3b9872f9346e3a9e4e72e6c8732e3f075bd fallback=False attempts=9 cargo=warehouse-01@(10.4,0.225,-16.5) | warehouse-01=(9,-16.5) yaw 90 | warehouse-02=(-18,14) yaw 0 | bulk-storage-shed=(0,12) yaw 180 | west-container-corner=(-17,0) yaw 90 | security-office=(14.5,14.8) yaw 0 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 180 | storage-loading-dock=(-26.5,14) yaw 270 | east-freight-tower=(26.5,21.3) yaw 0 | west-route-cover=(-11.2,-12.5) yaw 270 | service-cable-spools=(27,9.5) yaw 270 | north-storage-freight=(-4,-3) yaw 0 | west-encounter-cover=(-26.3,5) yaw 90 | water-tower=(17,-12.5) yaw 90
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=2 seed=-954852275 replay=False version=cargo-layout-v4-final-polish signature=1ce6659b276cf49d67abd69cf8b0223fc1c250f015382292786e1f8a275883dd fallback=False attempts=1 cargo=bulk-storage-shed@(0,0.27,11.2) | warehouse-01=(-17,0.4) yaw 0 | warehouse-02=(-18,14) yaw 0 | bulk-storage-shed=(0,12) yaw 180 | west-container-corner=(9,-16.5) yaw 270 | security-office=(-3.5,-17) yaw 90 | power-room=(15,0) yaw 180 | south-machinery=(-15,-17.5) yaw 90 | main-yard-alley=(14.5,14.8) yaw 0 | west-freight-row=(-19.5,21.6) yaw 90 | storage-loading-dock=(-26.5,-1) yaw 90 | east-freight-tower=(26.5,21.3) yaw 90 | west-route-cover=(27,9.5) yaw 90 | service-cable-spools=(4,3.2) yaw 270 | north-storage-freight=(4,-2.5) yaw 180 | west-encounter-cover=(-4,-3) yaw 180 | water-tower=(17,-12.5) yaw 90
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1239" name="SharedLootAndHudTests" fullname="CargoSquad.Tests.SharedLootAndHudTests" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-10 18:39:15Z" end-time="2026-12-10 18:39:35Z" duration="19.370120" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1240" name="ArmorHasItsOwnLiveBarWithoutGrowingTheHud" fullname="CargoSquad.Tests.SharedLootAndHudTests.ArmorHasItsOwnLiveBarWithoutGrowingTheHud" methodname="ArmorHasItsOwnLiveBarWithoutGrowingTheHud" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="1326864839" result="Passed" start-time="2026-12-10 18:39:15Z" end-time="2026-12-10 18:39:16Z" duration="1.165561" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=3 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1245" name="ExtractedRandomPackageCreditsSharedDrawersAndCanEquipAnotherSurvivor" fullname="CargoSquad.Tests.SharedLootAndHudTests.ExtractedRandomPackageCreditsSharedDrawersAndCanEquipAnotherSurvivor" methodname="ExtractedRandomPackageCreditsSharedDrawersAndCanEquipAnotherSurvivor" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="1323917382" result="Passed" start-time="2026-12-10 18:39:16Z" end-time="2026-12-10 18:39:18Z" duration="1.858102" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=4 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=5 seed=303 replay=True version=cargo-layout-v4-final-polish signature=422a60ed058ad686b0a834afd51a4d4c54d20f9ccd7a5d58a8666393132838af fallback=False attempts=17 cargo=warehouse-02@(0,0.225,13.4) | warehouse-01=(-17,0.4) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 90 | security-office=(-15,-17.5) yaw 180 | power-room=(15,0) yaw 270 | south-machinery=(14.5,14.8) yaw 270 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-19.5,21.6) yaw 270 | storage-loading-dock=(-26.5,-1) yaw 270 | east-freight-tower=(27,9.5) yaw 180 | west-route-cover=(-26.3,5) yaw 270 | service-cable-spools=(4,3.2) yaw 90 | north-storage-freight=(-4,3.2) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(17,-12.5) yaw 180
+</output>
+            </test-case>
+            <test-case id="1241" name="HeavyCanReloadAndShootCollectedAmmo" fullname="CargoSquad.Tests.SharedLootAndHudTests.HeavyCanReloadAndShootCollectedAmmo" methodname="HeavyCanReloadAndShootCollectedAmmo" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="1592859373" result="Passed" start-time="2026-12-10 18:39:18Z" end-time="2026-12-10 18:39:24Z" duration="5.291723" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=6 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1242" name="MedicCanReloadAndShootCollectedAmmo" fullname="CargoSquad.Tests.SharedLootAndHudTests.MedicCanReloadAndShootCollectedAmmo" methodname="MedicCanReloadAndShootCollectedAmmo" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="1184457458" result="Passed" start-time="2026-12-10 18:39:24Z" end-time="2026-12-10 18:39:26Z" duration="2.156098" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=7 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1244" name="NavyCanReloadAndShootCollectedAmmo" fullname="CargoSquad.Tests.SharedLootAndHudTests.NavyCanReloadAndShootCollectedAmmo" methodname="NavyCanReloadAndShootCollectedAmmo" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="1464572899" result="Passed" start-time="2026-12-10 18:39:26Z" end-time="2026-12-10 18:39:28Z" duration="2.650317" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=8 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1246" name="PackageAndCodeFragmentsHaveLiveLabeledMapMarkers" fullname="CargoSquad.Tests.SharedLootAndHudTests.PackageAndCodeFragmentsHaveLiveLabeledMapMarkers" methodname="PackageAndCodeFragmentsHaveLiveLabeledMapMarkers" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="567501466" result="Passed" start-time="2026-12-10 18:39:28Z" end-time="2026-12-10 18:39:30Z" duration="1.288701" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=9 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+            <test-case id="1247" name="PrimaryPackageLootVariesWithinConfiguredRangesAcrossRounds" fullname="CargoSquad.Tests.SharedLootAndHudTests.PrimaryPackageLootVariesWithinConfiguredRangesAcrossRounds" methodname="PrimaryPackageLootVariesWithinConfiguredRangesAcrossRounds" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="1988980576" result="Passed" start-time="2026-12-10 18:39:30Z" end-time="2026-12-10 18:39:33Z" duration="2.782168" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=10 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=11 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=12 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=13 seed=303 replay=True version=cargo-layout-v4-final-polish signature=422a60ed058ad686b0a834afd51a4d4c54d20f9ccd7a5d58a8666393132838af fallback=False attempts=17 cargo=warehouse-02@(0,0.225,13.4) | warehouse-01=(-17,0.4) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 90 | security-office=(-15,-17.5) yaw 180 | power-room=(15,0) yaw 270 | south-machinery=(14.5,14.8) yaw 270 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-19.5,21.6) yaw 270 | storage-loading-dock=(-26.5,-1) yaw 270 | east-freight-tower=(27,9.5) yaw 180 | west-route-cover=(-26.3,5) yaw 270 | service-cable-spools=(4,3.2) yaw 90 | north-storage-freight=(-4,3.2) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(17,-12.5) yaw 180
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=14 seed=405 replay=True version=cargo-layout-v4-final-polish signature=8d1c5b7fa220b20c0504d9aaa13838869a489f736f9add635599930eac72498c fallback=False attempts=2 cargo=warehouse-01@(7.6,0.225,-16.5) | warehouse-01=(9,-16.5) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(-17,0.4) yaw 180 | west-container-corner=(-18,14) yaw 180 | security-office=(14.5,14.8) yaw 180 | power-room=(-15,-17.5) yaw 0 | south-machinery=(-3.5,-17) yaw 90 | main-yard-alley=(15,0) yaw 0 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-26.5,14) yaw 90 | east-freight-tower=(-11.2,-12.5) yaw 270 | west-route-cover=(4,3.2) yaw 180 | service-cable-spools=(27,9.5) yaw 0 | north-storage-freight=(17,-12.5) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(-4,-3) yaw 90
+</output>
+            </test-case>
+            <test-case id="1243" name="ScoutCanReloadAndShootCollectedAmmo" fullname="CargoSquad.Tests.SharedLootAndHudTests.ScoutCanReloadAndShootCollectedAmmo" methodname="ScoutCanReloadAndShootCollectedAmmo" classname="CargoSquad.Tests.SharedLootAndHudTests" runstate="Runnable" seed="320656364" result="Passed" start-time="2026-12-10 18:39:33Z" end-time="2026-12-10 18:39:35Z" duration="2.159715" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=15 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1260" name="SpitterSoloBehaviorTests" fullname="CargoSquad.Tests.SpitterSoloBehaviorTests" classname="CargoSquad.Tests.SpitterSoloBehaviorTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 18:39:35Z" end-time="2026-12-10 18:40:13Z" duration="37.987778" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1261" name="LoneSpitterHoldsRangeRetreatsAndNeverChases" fullname="CargoSquad.Tests.SpitterSoloBehaviorTests.LoneSpitterHoldsRangeRetreatsAndNeverChases" methodname="LoneSpitterHoldsRangeRetreatsAndNeverChases" classname="CargoSquad.Tests.SpitterSoloBehaviorTests" runstate="Runnable" seed="1510325229" result="Passed" start-time="2026-12-10 18:39:35Z" end-time="2026-12-10 18:40:13Z" duration="37.978862" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=1 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+[SpitterSolo] ranged: spits 2 blocked 0 blocker Long Cover @(3.00, 0.60, -2.50) mouth (-4.58, 1.20, -3.26) target (-5.52, 1.00, 5.90)
+[SpitterSolo] retreats=2 closest=3.19 gap after=5.83
+[SpitterSolo] wall retreat angle 75 deg
+[SpitterSolo] corner diag: state=MeleeSwipe gap=1.30 sees=True started=5 blocked=1 moved=0.00 spits=7
+[SpitterSolo] cornered: swipes=1 blockedSearches=1 run=0.00s
+[SpitterSolo] hits: 14.0,14.0,14.0,14.0,14.0,11.0
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1264" name="SubmissionFixTests" fullname="CargoSquad.Tests.SubmissionFixTests" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-10 18:40:13Z" end-time="2026-12-10 18:40:24Z" duration="11.281003" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1273" name="CompactMapUsesActualObjectivesAndTriangleReloadIsVisible" fullname="CargoSquad.Tests.SubmissionFixTests.CompactMapUsesActualObjectivesAndTriangleReloadIsVisible" methodname="CompactMapUsesActualObjectivesAndTriangleReloadIsVisible" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="2095342560" result="Passed" start-time="2026-12-10 18:40:13Z" end-time="2026-12-10 18:40:13Z" duration="0.795983" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=2 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+            <test-case id="1266" name="HeavyCanResetAndPlayAgain" fullname="CargoSquad.Tests.SubmissionFixTests.HeavyCanResetAndPlayAgain" methodname="HeavyCanResetAndPlayAgain" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="336573249" result="Passed" start-time="2026-12-10 18:40:13Z" end-time="2026-12-10 18:40:14Z" duration="0.773694" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=3 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+            <test-case id="1268" name="MedicCanResetAndPlayAgain" fullname="CargoSquad.Tests.SubmissionFixTests.MedicCanResetAndPlayAgain" methodname="MedicCanResetAndPlayAgain" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="906187941" result="Passed" start-time="2026-12-10 18:40:14Z" end-time="2026-12-10 18:40:15Z" duration="0.756486" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=4 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+            <test-case id="1270" name="NavyCanResetAndPlayAgain" fullname="CargoSquad.Tests.SubmissionFixTests.NavyCanResetAndPlayAgain" methodname="NavyCanResetAndPlayAgain" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="1965567583" result="Passed" start-time="2026-12-10 18:40:15Z" end-time="2026-12-10 18:40:16Z" duration="0.773314" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=5 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+            <test-case id="1272" name="PackageRoomFitsDifferentGeneratedLayouts" fullname="CargoSquad.Tests.SubmissionFixTests.PackageRoomFitsDifferentGeneratedLayouts" methodname="PackageRoomFitsDifferentGeneratedLayouts" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="1842431520" result="Passed" start-time="2026-12-10 18:40:16Z" end-time="2026-12-10 18:40:18Z" duration="2.444575" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=6 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=7 seed=202 replay=True version=cargo-layout-v4-final-polish signature=cabb721589cf2ec3fc4ef15fdd62046706f614db3a8b963898d133c03244184e fallback=False attempts=4 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(-18,14) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-17,0) yaw 0 | security-office=(15,0) yaw 180 | power-room=(-15,-17.5) yaw 270 | south-machinery=(14.5,14.8) yaw 0 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-26.5,14) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(11.8,21.2) yaw 180 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(17,-12.5) yaw 180 | west-encounter-cover=(16,21) yaw 90 | water-tower=(-4,3.2) yaw 270
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=8 seed=303 replay=True version=cargo-layout-v4-final-polish signature=422a60ed058ad686b0a834afd51a4d4c54d20f9ccd7a5d58a8666393132838af fallback=False attempts=17 cargo=warehouse-02@(0,0.225,13.4) | warehouse-01=(-17,0.4) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 90 | security-office=(-15,-17.5) yaw 180 | power-room=(15,0) yaw 270 | south-machinery=(14.5,14.8) yaw 270 | main-yard-alley=(-3.5,-17) yaw 0 | west-freight-row=(-19.5,21.6) yaw 270 | storage-loading-dock=(-26.5,-1) yaw 270 | east-freight-tower=(27,9.5) yaw 180 | west-route-cover=(-26.3,5) yaw 270 | service-cable-spools=(4,3.2) yaw 90 | north-storage-freight=(-4,3.2) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(17,-12.5) yaw 180
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=9 seed=405 replay=True version=cargo-layout-v4-final-polish signature=8d1c5b7fa220b20c0504d9aaa13838869a489f736f9add635599930eac72498c fallback=False attempts=2 cargo=warehouse-01@(7.6,0.225,-16.5) | warehouse-01=(9,-16.5) yaw 270 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(-17,0.4) yaw 180 | west-container-corner=(-18,14) yaw 180 | security-office=(14.5,14.8) yaw 180 | power-room=(-15,-17.5) yaw 0 | south-machinery=(-3.5,-17) yaw 90 | main-yard-alley=(15,0) yaw 0 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-26.5,14) yaw 90 | east-freight-tower=(-11.2,-12.5) yaw 270 | west-route-cover=(4,3.2) yaw 180 | service-cable-spools=(27,9.5) yaw 0 | north-storage-freight=(17,-12.5) yaw 90 | west-encounter-cover=(16,21) yaw 180 | water-tower=(-4,-3) yaw 90
+</output>
+            </test-case>
+            <test-case id="1271" name="PasswordDoorBlocksUntilCorrectCodeThenThePackageIsInside" fullname="CargoSquad.Tests.SubmissionFixTests.PasswordDoorBlocksUntilCorrectCodeThenThePackageIsInside" methodname="PasswordDoorBlocksUntilCorrectCodeThenThePackageIsInside" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="1568181724" result="Passed" start-time="2026-12-10 18:40:18Z" end-time="2026-12-10 18:40:20Z" duration="1.592243" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=10 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+            <test-case id="1267" name="ReserveRoomKeepsRequiredRoutesAfterObstacleCarving" fullname="CargoSquad.Tests.SubmissionFixTests.ReserveRoomKeepsRequiredRoutesAfterObstacleCarving" methodname="ReserveRoomKeepsRequiredRoutesAfterObstacleCarving" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="1071754743" result="Passed" start-time="2026-12-10 18:40:20Z" end-time="2026-12-10 18:40:23Z" duration="2.697020" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=11 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=12 seed=-172967810 replay=True version=cargo-layout-v4-final-polish signature=1b794329bf87bf6ba74f2995489a9320dc01edaddd213e6352dda4fe2ba517c1 fallback=False attempts=1 cargo=warehouse-02@(0,0.225,13.4) | warehouse-01=(-18,14) yaw 0 | warehouse-02=(0,12) yaw 0 | bulk-storage-shed=(-17,0.4) yaw 90 | west-container-corner=(9,-16.5) yaw 180 | security-office=(15,0) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 180 | main-yard-alley=(14.5,14.8) yaw 180 | west-freight-row=(-19.5,21.6) yaw 90 | storage-loading-dock=(-26.5,-1) yaw 270 | east-freight-tower=(26.5,21.3) yaw 270 | west-route-cover=(-4,3.2) yaw 0 | service-cable-spools=(4,-2.5) yaw 180 | north-storage-freight=(-4,-3) yaw 180 | west-encounter-cover=(11.8,21.2) yaw 270 | water-tower=(17,-12.5) yaw 0
+[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=13 seed=-799595095 replay=True version=cargo-layout-v4-final-polish signature=443bfd0648a0391383c8c03186cfd08546fdda89bf7368ff0a7a20b9b061ac83 fallback=False attempts=1 cargo=bulk-storage-shed@(9,0.27,-16.2) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 270 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(-3.5,-17) yaw 0 | power-room=(15,0) yaw 0 | south-machinery=(-15,-17.5) yaw 90 | main-yard-alley=(14.5,14.8) yaw 0 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 0 | east-freight-tower=(-11.2,-12.5) yaw 0 | west-route-cover=(-26.3,5) yaw 180 | service-cable-spools=(-4,3.2) yaw 180 | north-storage-freight=(-26.5,21.3) yaw 180 | west-encounter-cover=(17,-12.5) yaw 270 | water-tower=(4,-2.5) yaw 270
+</output>
+            </test-case>
+            <test-case id="1265" name="RestartCancelKeepsSavedHealthAndSupplies" fullname="CargoSquad.Tests.SubmissionFixTests.RestartCancelKeepsSavedHealthAndSupplies" methodname="RestartCancelKeepsSavedHealthAndSupplies" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="152118318" result="Passed" start-time="2026-12-10 18:40:23Z" end-time="2026-12-10 18:40:23Z" duration="0.674498" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=14 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+            <test-case id="1269" name="ScoutCanResetAndPlayAgain" fullname="CargoSquad.Tests.SubmissionFixTests.ScoutCanResetAndPlayAgain" methodname="ScoutCanResetAndPlayAgain" classname="CargoSquad.Tests.SubmissionFixTests" runstate="Runnable" seed="1606200000" result="Passed" start-time="2026-12-10 18:40:23Z" end-time="2026-12-10 18:40:24Z" duration="0.749986" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=15 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+</output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1298" name="WeaponCombatTests" fullname="CargoSquad.Tests.WeaponCombatTests" classname="CargoSquad.Tests.WeaponCombatTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-10 18:40:24Z" end-time="2026-12-10 18:40:28Z" duration="4.208962" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1305" name="GunshotEmitsExistingNoiseAndWolfInvestigates" fullname="CargoSquad.Tests.WeaponCombatTests.GunshotEmitsExistingNoiseAndWolfInvestigates" methodname="GunshotEmitsExistingNoiseAndWolfInvestigates" classname="CargoSquad.Tests.WeaponCombatTests" runstate="Runnable" seed="963734380" result="Passed" start-time="2026-12-10 18:40:24Z" end-time="2026-12-10 18:40:25Z" duration="0.568010" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1304" name="MedicStunCancelsBiteRecoversResistsRepeatedStunsAndDies" fullname="CargoSquad.Tests.WeaponCombatTests.MedicStunCancelsBiteRecoversResistsRepeatedStunsAndDies" methodname="MedicStunCancelsBiteRecoversResistsRepeatedStunsAndDies" classname="CargoSquad.Tests.WeaponCombatTests" runstate="Runnable" seed="1161358481" result="Passed" start-time="2026-12-10 18:40:25Z" end-time="2026-12-10 18:40:28Z" duration="3.626772" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>Saving results to: C:/Users/azooo/AppData/LocalLow/DefaultCompany/CargoSquad\TestResults.xml
+</output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

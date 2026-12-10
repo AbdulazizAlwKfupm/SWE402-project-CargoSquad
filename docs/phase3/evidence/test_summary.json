@@ -1,0 +1,181 @@
+{
+  "edit-baseline": {
+    "total": "57",
+    "passed": "52",
+    "failed": "5",
+    "skipped": "0",
+    "duration": "22.610973",
+    "result": "Failed(Child)",
+    "failures": [
+      {
+        "test": "CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(\"Wolf\")",
+        "message": "  Expected: 0.119999997f +/- 0.00100000005f\n  But was:  0.0900000036f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(\"Armored\")",
+        "message": "  Expected: 0.119999997f +/- 0.00100000005f\n  But was:  0.0599999987f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(\"Spitter\")",
+        "message": "  Expected: 0.119999997f +/- 0.00100000005f\n  But was:  0.0700000003f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponReferencesAreUnchangedAndScoutReviewMatchesItsData",
+        "message": "  range stays identical to the data the review used before\n  Expected: 8.0f\n  But was:  4.5f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.LargePrototypeAssetTests.FixedSceneKeepsOneGameplayAuthorityAndReservedRoutes",
+        "message": "  Expected: 1\n  But was:  2\n"
+      }
+    ]
+  },
+  "edit-final": {
+    "total": "57",
+    "passed": "57",
+    "failed": "0",
+    "skipped": "0",
+    "duration": "20.2221266",
+    "result": "Passed",
+    "failures": []
+  },
+  "edit-release": {
+    "total": "57",
+    "passed": "57",
+    "failed": "0",
+    "skipped": "0",
+    "duration": "20.8057941",
+    "result": "Passed",
+    "failures": []
+  },
+  "input-route-rerun": {
+    "total": "29",
+    "passed": "25",
+    "failed": "4",
+    "skipped": "0",
+    "duration": "44.3858478",
+    "result": "Failed(Child)",
+    "failures": [
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.BunkerSticksStorageCrossAndCircle",
+        "message": "  Expected: greater than 0.100000001f\n  But was:  0.0f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.NavyAutomaticAndL1Overdrive",
+        "message": "  Overdrive must still animate the real weapon shot when ammunition is unchanged.\n  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.EventPolishTests.L1AbilityTriangleReloadAndPerSurvivorRangeAndCentreOffset",
+        "message": "  Expected: 13\n  But was:  4.0f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SubmissionFixTests.ReserveRoomKeepsRequiredRoutesAfterObstacleCarving",
+        "message": "  seed -799595095 goal (16.00, 0.00, 8.00) reserve room (15.00, 0.00, 8.00)\n  Expected: PathComplete\n  But was:  PathPartial\n"
+      }
+    ]
+  },
+  "navy-final": {
+    "total": "1",
+    "passed": "1",
+    "failed": "0",
+    "skipped": "0",
+    "duration": "2.9621524",
+    "result": "Passed",
+    "failures": []
+  },
+  "production": {
+    "total": "121",
+    "passed": "103",
+    "failed": "18",
+    "skipped": "0",
+    "duration": "854.6707083",
+    "result": "Failed(Child)",
+    "failures": [
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.BunkerSticksStorageCrossAndCircle",
+        "message": "  Expected: greater than 0.100000001f\n  But was:  0.0f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.HeldDeploymentButtonsDoNotFireOrActivate",
+        "message": "  Expected: greater than 0\n  But was:  0.0f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.MovementSprintAimAndDeviceReconnect",
+        "message": "  Expected: 4.0f +/- 0.25f\n  But was:  0.0f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.NavyAutomaticAndL1Overdrive",
+        "message": "  Expected: less than or equal to 22\n  But was:  24\n"
+      },
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.ScoutBurstAndNavyAutomaticReuseTheirWeapons",
+        "message": "  Expected: 13\n  But was:  16\n"
+      },
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.TriggerThresholdSemiAutomaticAndPauseBlock",
+        "message": "  Expected: 3\n  But was:  4\n"
+      },
+      {
+        "test": "CargoSquad.Tests.EventPolishTests.L1AbilityTriangleReloadAndPerSurvivorRangeAndCentreOffset",
+        "message": "  canUse=True mag=1 reserve=10 pad=False scale=1\n  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.EventPolishTests.SettingsVolumeControlsAndRealControllerSpritesWork",
+        "message": "  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SecretCargoPuzzleTests.ControllerSquareCrossNavigationAndCircleWorkWithoutCargoActions",
+        "message": "  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SeededLayoutPlayTests.RetryAfterDeathSelectsOneNewSeedAndVisiblyDifferentLayout",
+        "message": "  (-24.00, 0.00, -17.00) -> (16.00, 0.00, 8.00)\n  Expected: PathComplete\n  But was:  PathPartial\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SharedLootAndHudTests.HeavyCanReloadAndShootCollectedAmmo",
+        "message": "  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SharedLootAndHudTests.MedicCanReloadAndShootCollectedAmmo",
+        "message": "  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SharedLootAndHudTests.NavyCanReloadAndShootCollectedAmmo",
+        "message": "  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SharedLootAndHudTests.ScoutCanReloadAndShootCollectedAmmo",
+        "message": "  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.SpitterSoloBehaviorTests.LoneSpitterHoldsRangeRetreatsAndNeverChases",
+        "message": "no suitable review area"
+      },
+      {
+        "test": "CargoSquad.Tests.SubmissionFixTests.CompactMapUsesActualObjectivesAndTriangleReloadIsVisible",
+        "message": "  canUse=True, mag=1, reserve=20, scale=1, pad=False\n  Expected: True\n  But was:  False\n"
+      },
+      {
+        "test": "CargoSquad.Tests.WeaponCombatTests.GunshotEmitsExistingNoiseAndWolfInvestigates",
+        "message": "  Expected: less than 0.00999999978f\n  But was:  0.950000048f\n"
+      },
+      {
+        "test": "CargoSquad.Tests.WeaponCombatTests.MedicStunCancelsBiteRecoversResistsRepeatedStunsAndDies",
+        "message": "  Expected: not equal to Stunned\n  But was:  Stunned\n"
+      }
+    ]
+  },
+  "release-fixes": {
+    "total": "39",
+    "passed": "38",
+    "failed": "1",
+    "skipped": "0",
+    "duration": "96.1573668",
+    "result": "Failed(Child)",
+    "failures": [
+      {
+        "test": "CargoSquad.Tests.CompletionControllerTests.NavyAutomaticAndL1Overdrive",
+        "message": "  Actual shots must drive the production additive recoil even with unchanged ammunition.\n  Expected: not equal to 0\n  But was:  0\n"
+      }
+    ]
+  }
+}

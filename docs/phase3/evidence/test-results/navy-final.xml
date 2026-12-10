@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.9621524">
+  <test-suite type="TestSuite" id="1340" name="CargoSquad" fullname="CargoSquad" runstate="Runnable" testcasecount="254" result="Passed" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.962152" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1334" name="CargoSquad.PlayModeTests.dll" fullname="&lt;UNITY_PROJECT&gt;/Library/ScriptAssemblies/CargoSquad.PlayModeTests.dll" runstate="Runnable" testcasecount="254" result="Passed" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.951762" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24876" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1335" name="CargoSquad" fullname="CargoSquad" runstate="Runnable" testcasecount="254" result="Passed" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.948819" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="SetUpFixture" id="1201" name="Tests" fullname="CargoSquad.Tests.PlayModeInputSetup" classname="CargoSquad.Tests.PlayModeInputSetup" runstate="Runnable" testcasecount="254" result="Passed" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.945883" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1070" name="CompletionControllerTests" fullname="CargoSquad.Tests.CompletionControllerTests" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.936424" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1076" name="NavyAutomaticAndL1Overdrive" fullname="CargoSquad.Tests.CompletionControllerTests.NavyAutomaticAndL1Overdrive" methodname="NavyAutomaticAndL1Overdrive" classname="CargoSquad.Tests.CompletionControllerTests" runstate="Runnable" seed="1401479962" result="Passed" start-time="2026-12-10 18:41:14Z" end-time="2026-12-10 18:41:17Z" duration="2.923510" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>[SeededMap] scene=Assets/_CargoSquad/Scenes/Main/IndustrialExpansionLargePrototype.unity deployment=1 seed=101 replay=True version=cargo-layout-v4-final-polish signature=5f7a77af074e7bbe9d455e9e31e9d1768606aff41c15a60aa4967ae5f4c84df5 fallback=False attempts=5 cargo=warehouse-01@(0,0.225,13.4) | warehouse-01=(0,12) yaw 0 | warehouse-02=(-17,0.4) yaw 0 | bulk-storage-shed=(9,-17) yaw 0 | west-container-corner=(-18,14) yaw 0 | security-office=(14.5,14.8) yaw 180 | power-room=(-3.5,-17) yaw 0 | south-machinery=(-15,-17.5) yaw 0 | main-yard-alley=(15,0) yaw 180 | west-freight-row=(-26.5,-1) yaw 0 | storage-loading-dock=(-19.5,21.6) yaw 180 | east-freight-tower=(-26.3,5) yaw 270 | west-route-cover=(16,21) yaw 270 | service-cable-spools=(-26.5,21.3) yaw 90 | north-storage-freight=(-11.2,-12.5) yaw 270 | west-encounter-cover=(4,-2.5) yaw 270 | water-tower=(4,3.2) yaw 180
+Native gamepads before simulation:
+Saving results to: C:/Users/azooo/AppData/LocalLow/DefaultCompany/CargoSquad\TestResults.xml
+</output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

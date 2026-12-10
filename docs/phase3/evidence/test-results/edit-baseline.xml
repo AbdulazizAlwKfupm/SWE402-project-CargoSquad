@@ -1,0 +1,482 @@
+<?xml version='1.0' encoding='utf-8'?>
+<test-run id="2" testcasecount="57" result="Failed(Child)" total="57" passed="52" failed="5" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:36Z" duration="22.610973">
+  <test-suite type="TestSuite" id="1000" name="CargoSquad" fullname="CargoSquad" runstate="Runnable" testcasecount="57" result="Failed" site="Child" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:36Z" duration="22.610973" total="57" passed="52" failed="5" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message>One or more child tests had errors</message>
+    </failure>
+    <test-suite type="Assembly" id="1076" name="CargoSquad.Tests.dll" fullname="&lt;UNITY_PROJECT&gt;/Library/ScriptAssemblies/CargoSquad.Tests.dll" runstate="Runnable" testcasecount="57" result="Failed" site="Child" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:36Z" duration="22.603511" total="57" passed="52" failed="5" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27196" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message>One or more child tests had errors</message>
+      </failure>
+      <test-suite type="TestSuite" id="1077" name="CargoSquad" fullname="CargoSquad" runstate="Runnable" testcasecount="57" result="Failed" site="Child" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:36Z" duration="22.602516" total="57" passed="52" failed="5" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message>One or more child tests had errors</message>
+        </failure>
+        <test-suite type="TestSuite" id="1078" name="Tests" fullname="CargoSquad.Tests" runstate="Runnable" testcasecount="57" result="Failed" site="Child" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:36Z" duration="22.601532" total="57" passed="52" failed="5" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message>One or more child tests had errors</message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="ArmoredDeathAssetTests" fullname="CargoSquad.Tests.ArmoredDeathAssetTests" classname="CargoSquad.Tests.ArmoredDeathAssetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:14Z" duration="0.772673" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="ExpansionArmorHasIndependentDeathAndGroundSmashPrefabs" fullname="CargoSquad.Tests.ArmoredDeathAssetTests.ExpansionArmorHasIndependentDeathAndGroundSmashPrefabs" methodname="ExpansionArmorHasIndependentDeathAndGroundSmashPrefabs" classname="CargoSquad.Tests.ArmoredDeathAssetTests" runstate="Runnable" seed="694114623" result="Passed" start-time="2026-12-10 18:01:13Z" end-time="2026-12-10 18:01:14Z" duration="0.759679" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="BunkerRepositoryTests" fullname="CargoSquad.Tests.BunkerRepositoryTests" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.182377" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1009" name="CorruptLatestSaveUsesLastCompleteBackup" fullname="CargoSquad.Tests.BunkerRepositoryTests.CorruptLatestSaveUsesLastCompleteBackup" methodname="CorruptLatestSaveUsesLastCompleteBackup" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" seed="362298135" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.021591" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>Bunker save unavailable: JSON parse error: Invalid value.
+</output>
+            </test-case>
+            <test-case id="1005" name="ExtractionRewardsCannotDuplicateAndServicesConsumeOnlySelectedStock" fullname="CargoSquad.Tests.BunkerRepositoryTests.ExtractionRewardsCannotDuplicateAndServicesConsumeOnlySelectedStock" methodname="ExtractionRewardsCannotDuplicateAndServicesConsumeOnlySelectedStock" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" seed="342935568" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.048594" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="OldPrivateStoresMigrateOnceIntoSharedDrawersWithoutLoss" fullname="CargoSquad.Tests.BunkerRepositoryTests.OldPrivateStoresMigrateOnceIntoSharedDrawersWithoutLoss" methodname="OldPrivateStoresMigrateOnceIntoSharedDrawersWithoutLoss" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" seed="69764393" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.014145" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="ResetRestoresOnlyOneProfileAndKeepsRewardLedger" fullname="CargoSquad.Tests.BunkerRepositoryTests.ResetRestoresOnlyOneProfileAndKeepsRewardLedger" methodname="ResetRestoresOnlyOneProfileAndKeepsRewardLedger" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" seed="520679880" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.009788" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="SharedLootCanEquipDifferentSurvivorsWithoutDuplicatingOrResettingTheBank" fullname="CargoSquad.Tests.BunkerRepositoryTests.SharedLootCanEquipDifferentSurvivorsWithoutDuplicatingOrResettingTheBank" methodname="SharedLootCanEquipDifferentSurvivorsWithoutDuplicatingOrResettingTheBank" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" seed="293092080" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.049034" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="SurvivorStocksDamageAndAmmunitionSurviveReloadIndependently" fullname="CargoSquad.Tests.BunkerRepositoryTests.SurvivorStocksDamageAndAmmunitionSurviveReloadIndependently" methodname="SurvivorStocksDamageAndAmmunitionSurviveReloadIndependently" classname="CargoSquad.Tests.BunkerRepositoryTests" runstate="Runnable" seed="1153965875" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.025488" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="CargoGameplayTests" fullname="CargoSquad.Tests.CargoGameplayTests" classname="CargoSquad.Tests.CargoGameplayTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.011349" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1011" name="CharacterAssetsDifferentiateMovementAndStamina" fullname="CargoSquad.Tests.CargoGameplayTests.CharacterAssetsDifferentiateMovementAndStamina" methodname="CharacterAssetsDifferentiateMovementAndStamina" classname="CargoSquad.Tests.CargoGameplayTests" runstate="Runnable" seed="890339937" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.008005" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="WeightAndStrengthScaleAllCarryPenalties" fullname="CargoSquad.Tests.CargoGameplayTests.WeightAndStrengthScaleAllCarryPenalties" methodname="WeightAndStrengthScaleAllCarryPenalties" classname="CargoSquad.Tests.CargoGameplayTests" runstate="Runnable" seed="1589721618" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.002465" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1013" name="EnemyHitFlashAssetTests" fullname="CargoSquad.Tests.EnemyHitFlashAssetTests" classname="CargoSquad.Tests.EnemyHitFlashAssetTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.007972" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message>One or more child tests had errors</message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="1017" name="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems" fullname="CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems" classname="CargoSquad.Tests.EnemyHitFlashAssetTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.007462" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message>One or more child tests had errors</message>
+              </failure>
+              <test-case id="1014" name="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(&quot;Wolf&quot;)" fullname="CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(&quot;Wolf&quot;)" methodname="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems" classname="CargoSquad.Tests.EnemyHitFlashAssetTests" runstate="Runnable" seed="1407808198" result="Failed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.005851" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message>  Expected: 0.119999997f +/- 0.00100000005f
+  But was:  0.0900000036f
+</message>
+                  <stack-trace>at CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems (System.String enemy) [0x000b5] in &lt;UNITY_PROJECT&gt;\Assets\_CargoSquad\Tests\EditMode\EnemyHitFlashAssetTests.cs:21
+</stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1015" name="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(&quot;Armored&quot;)" fullname="CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(&quot;Armored&quot;)" methodname="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems" classname="CargoSquad.Tests.EnemyHitFlashAssetTests" runstate="Runnable" seed="895205229" result="Failed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.000559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message>  Expected: 0.119999997f +/- 0.00100000005f
+  But was:  0.0599999987f
+</message>
+                  <stack-trace>at CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems (System.String enemy) [0x000b5] in &lt;UNITY_PROJECT&gt;\Assets\_CargoSquad\Tests\EditMode\EnemyHitFlashAssetTests.cs:21
+</stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1016" name="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(&quot;Spitter&quot;)" fullname="CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems(&quot;Spitter&quot;)" methodname="ImpactPrefabHasSupportedFlashAndOriginalParticleSystems" classname="CargoSquad.Tests.EnemyHitFlashAssetTests" runstate="Runnable" seed="815411411" result="Failed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.000326" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message>  Expected: 0.119999997f +/- 0.00100000005f
+  But was:  0.0700000003f
+</message>
+                  <stack-trace>at CargoSquad.Tests.EnemyHitFlashAssetTests.ImpactPrefabHasSupportedFlashAndOriginalParticleSystems (System.String enemy) [0x000b5] in &lt;UNITY_PROJECT&gt;\Assets\_CargoSquad\Tests\EditMode\EnemyHitFlashAssetTests.cs:21
+</stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="ExtractionAssetTests" fullname="CargoSquad.Tests.ExtractionAssetTests" classname="CargoSquad.Tests.ExtractionAssetTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.032224" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1019" name="BeaconPrefabIsDecorativeAndUsesAssignedUrpMaterial" fullname="CargoSquad.Tests.ExtractionAssetTests.BeaconPrefabIsDecorativeAndUsesAssignedUrpMaterial" methodname="BeaconPrefabIsDecorativeAndUsesAssignedUrpMaterial" classname="CargoSquad.Tests.ExtractionAssetTests" runstate="Runnable" seed="366375148" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.001597" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="ResultPrefabHasOnlyPresentationAndNoDuplicateMissionController" fullname="CargoSquad.Tests.ExtractionAssetTests.ResultPrefabHasOnlyPresentationAndNoDuplicateMissionController" methodname="ResultPrefabHasOnlyPresentationAndNoDuplicateMissionController" classname="CargoSquad.Tests.ExtractionAssetTests" runstate="Runnable" seed="1265397537" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.000354" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ReusableBrownCrateContainsNoGameplayAndHasItsOwnMatteTexture" fullname="CargoSquad.Tests.ExtractionAssetTests.ReusableBrownCrateContainsNoGameplayAndHasItsOwnMatteTexture" methodname="ReusableBrownCrateContainsNoGameplayAndHasItsOwnMatteTexture" classname="CargoSquad.Tests.ExtractionAssetTests" runstate="Runnable" seed="540575863" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.029423" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1022" name="FinalMissionAssetTests" fullname="CargoSquad.Tests.FinalMissionAssetTests" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" testcasecount="16" result="Failed" site="Child" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:15Z" duration="0.771921" total="16" passed="15" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message>One or more child tests had errors</message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="1033" name="ApprovedWeaponAudioIsByteIdentical" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.053475" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1024" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Medic/Audio/StunFire.wav&quot;,&quot;f23087286b5aa79d8c1cf5646798a2f75ad0a17313eddd3143a5967943a4b850&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Medic/Audio/StunFire.wav&quot;,&quot;f23087286b5aa79d8c1cf5646798a2f75ad0a17313eddd3143a5967943a4b850&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="560844387" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.008433" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Medic/Audio/StunReload.wav&quot;,&quot;105e3c9ca72be61be81b7dd33636cb2577e204700a6d7e42015d8c8aa483fe29&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Medic/Audio/StunReload.wav&quot;,&quot;105e3c9ca72be61be81b7dd33636cb2577e204700a6d7e42015d8c8aa483fe29&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="911663557" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.006132" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Heavy/Audio/ShotgunFire.wav&quot;,&quot;db0e7e28d1e726b760792f0a85b56cace6994eba320f16d75db52b55fbbb4f9e&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Heavy/Audio/ShotgunFire.wav&quot;,&quot;db0e7e28d1e726b760792f0a85b56cace6994eba320f16d75db52b55fbbb4f9e&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="1497700778" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.005398" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Heavy/Audio/ShotgunShellInsert.wav&quot;,&quot;b5f191a6d3a0dc44875036f4d3a2c0f73ed0a584d37cacb46d6ca2aa2234cb04&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Heavy/Audio/ShotgunShellInsert.wav&quot;,&quot;b5f191a6d3a0dc44875036f4d3a2c0f73ed0a584d37cacb46d6ca2aa2234cb04&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="447719204" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.004861" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1028" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Heavy/Audio/ShotgunRack.wav&quot;,&quot;2f68ec3b139f8c93dfb9169ec6d249eab687fb4579fe43457b67a3e0434700a7&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Heavy/Audio/ShotgunRack.wav&quot;,&quot;2f68ec3b139f8c93dfb9169ec6d249eab687fb4579fe43457b67a3e0434700a7&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="577221943" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.005768" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/NavySoldier/Audio/RifleFire.wav&quot;,&quot;0428783f587bb17269fae66dd294402890fd65d2c894e55b4dd3e7a20b9734db&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/NavySoldier/Audio/RifleFire.wav&quot;,&quot;0428783f587bb17269fae66dd294402890fd65d2c894e55b4dd3e7a20b9734db&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="1902809688" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.005414" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/NavySoldier/Audio/RifleReload.wav&quot;,&quot;eded597daaa313be8b9e076b5a7d812644fb698101c5f5cb9e273a58d4c4ab68&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/NavySoldier/Audio/RifleReload.wav&quot;,&quot;eded597daaa313be8b9e076b5a7d812644fb698101c5f5cb9e273a58d4c4ab68&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="1306713847" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.005745" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Scout/Audio/PistolFire.wav&quot;,&quot;f7c591f74380f1e5f59fd4f87d4546b0fb328a776691f68578d31c56ff3fa5b1&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Characters/Survivors/Scout/Audio/PistolFire.wav&quot;,&quot;f7c591f74380f1e5f59fd4f87d4546b0fb328a776691f68578d31c56ff3fa5b1&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="1416555161" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.004924" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="ApprovedWeaponAudioIsByteIdentical(&quot;Audio/Clips/DryFire.wav&quot;,&quot;145aef64dd15249568b959e09a410e3204df6c0e1fd0e1a03df90c770bad5b44&quot;)" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponAudioIsByteIdentical(&quot;Audio/Clips/DryFire.wav&quot;,&quot;145aef64dd15249568b959e09a410e3204df6c0e1fd0e1a03df90c770bad5b44&quot;)" methodname="ApprovedWeaponAudioIsByteIdentical" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="499582163" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.004998" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1034" name="ApprovedWeaponReferencesAreUnchangedAndScoutReviewMatchesItsData" fullname="CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponReferencesAreUnchangedAndScoutReviewMatchesItsData" methodname="ApprovedWeaponReferencesAreUnchangedAndScoutReviewMatchesItsData" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="1050212623" result="Failed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.056644" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message>  range stays identical to the data the review used before
+  Expected: 8.0f
+  But was:  4.5f
+</message>
+                <stack-trace>at CargoSquad.Tests.FinalMissionAssetTests.ApprovedWeaponReferencesAreUnchangedAndScoutReviewMatchesItsData () [0x00244] in &lt;UNITY_PROJECT&gt;\Assets\_CargoSquad\Tests\EditMode\FinalMissionAssetTests.cs:78
+</stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1036" name="EverySelectedClipHasASourceRecord" fullname="CargoSquad.Tests.FinalMissionAssetTests.EverySelectedClipHasASourceRecord" methodname="EverySelectedClipHasASourceRecord" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="141854108" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.007185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="GlobalBedIsRemovedAndEnvironmentalLoopsHaveShortRangesAndCleanSeams" fullname="CargoSquad.Tests.FinalMissionAssetTests.GlobalBedIsRemovedAndEnvironmentalLoopsHaveShortRangesAndCleanSeams" methodname="GlobalBedIsRemovedAndEnvironmentalLoopsHaveShortRangesAndCleanSeams" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="2119190303" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.073279" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="MonsterCuesAreRebalancedBelowWeaponsWithoutChangingTimingOrAttenuation" fullname="CargoSquad.Tests.FinalMissionAssetTests.MonsterCuesAreRebalancedBelowWeaponsWithoutChangingTimingOrAttenuation" methodname="MonsterCuesAreRebalancedBelowWeaponsWithoutChangingTimingOrAttenuation" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="1867296810" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:14Z" duration="0.174406" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="NewSurvivorAndEnvironmentClipsAreAssignedAndTechnicallySound" fullname="CargoSquad.Tests.FinalMissionAssetTests.NewSurvivorAndEnvironmentClipsAreAssignedAndTechnicallySound" methodname="NewSurvivorAndEnvironmentClipsAreAssignedAndTechnicallySound" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="621718813" result="Passed" start-time="2026-12-10 18:01:14Z" end-time="2026-12-10 18:01:15Z" duration="0.392224" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="SeededMissionHasExactlyOneSoundscape" fullname="CargoSquad.Tests.FinalMissionAssetTests.SeededMissionHasExactlyOneSoundscape" methodname="SeededMissionHasExactlyOneSoundscape" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="69971462" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.010817" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="SeededMissionIsTheStartupBuildSceneAndOriginalScenesArePreserved" fullname="CargoSquad.Tests.FinalMissionAssetTests.SeededMissionIsTheStartupBuildSceneAndOriginalScenesArePreserved" methodname="SeededMissionIsTheStartupBuildSceneAndOriginalScenesArePreserved" classname="CargoSquad.Tests.FinalMissionAssetTests" runstate="Runnable" seed="466226243" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.001607" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1040" name="ImpactValueTests" fullname="CargoSquad.Tests.ImpactValueTests" classname="CargoSquad.Tests.ImpactValueTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.004416" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1042" name="GripImpactClampsAndKeepsSlipPendingUntilNextCarry" fullname="CargoSquad.Tests.ImpactValueTests.GripImpactClampsAndKeepsSlipPendingUntilNextCarry" methodname="GripImpactClampsAndKeepsSlipPendingUntilNextCarry" classname="CargoSquad.Tests.ImpactValueTests" runstate="Runnable" seed="1136901411" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.001521" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="HealthPublishesClampedChangesAndOneDeath" fullname="CargoSquad.Tests.ImpactValueTests.HealthPublishesClampedChangesAndOneDeath" methodname="HealthPublishesClampedChangesAndOneDeath" classname="CargoSquad.Tests.ImpactValueTests" runstate="Runnable" seed="1847308249" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.001165" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1043" name="LargePrototypeAssetTests" fullname="CargoSquad.Tests.LargePrototypeAssetTests" classname="CargoSquad.Tests.LargePrototypeAssetTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.610944" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message>One or more child tests had errors</message>
+            </failure>
+            <test-case id="1045" name="FixedSceneKeepsOneGameplayAuthorityAndReservedRoutes" fullname="CargoSquad.Tests.LargePrototypeAssetTests.FixedSceneKeepsOneGameplayAuthorityAndReservedRoutes" methodname="FixedSceneKeepsOneGameplayAuthorityAndReservedRoutes" classname="CargoSquad.Tests.LargePrototypeAssetTests" runstate="Runnable" seed="1074016667" result="Failed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.216672" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message>  Expected: 1
+  But was:  2
+</message>
+                <stack-trace>at CargoSquad.Tests.LargePrototypeAssetTests.FixedSceneKeepsOneGameplayAuthorityAndReservedRoutes () [0x00037] in &lt;UNITY_PROJECT&gt;\Assets\_CargoSquad\Tests\EditMode\LargePrototypeAssetTests.cs:64
+</stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1047" name="FloorDetailsAreRaisedAndWideEnoughAndLandingMarksDoNotCross" fullname="CargoSquad.Tests.LargePrototypeAssetTests.FloorDetailsAreRaisedAndWideEnoughAndLandingMarksDoNotCross" methodname="FloorDetailsAreRaisedAndWideEnoughAndLandingMarksDoNotCross" classname="CargoSquad.Tests.LargePrototypeAssetTests" runstate="Runnable" seed="342409241" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.008737" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="ModulePlacementsHaveNoSolidPenetrationsOrUndeclaredFootprintOverlaps" fullname="CargoSquad.Tests.LargePrototypeAssetTests.ModulePlacementsHaveNoSolidPenetrationsOrUndeclaredFootprintOverlaps" methodname="ModulePlacementsHaveNoSolidPenetrationsOrUndeclaredFootprintOverlaps" classname="CargoSquad.Tests.LargePrototypeAssetTests" runstate="Runnable" seed="1547104364" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.090911" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="ModulesHaveUniqueContractsValidReferencesAndCompatibleCollision" fullname="CargoSquad.Tests.LargePrototypeAssetTests.ModulesHaveUniqueContractsValidReferencesAndCompatibleCollision" methodname="ModulesHaveUniqueContractsValidReferencesAndCompatibleCollision" classname="CargoSquad.Tests.LargePrototypeAssetTests" runstate="Runnable" seed="614227704" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:15Z" duration="0.292943" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1048" name="MedicPresentationTests" fullname="CargoSquad.Tests.MedicPresentationTests" classname="CargoSquad.Tests.MedicPresentationTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:16Z" duration="0.238443" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1049" name="EveryMedicSlotRemapsToItsOwnNamedMaterial" fullname="CargoSquad.Tests.MedicPresentationTests.EveryMedicSlotRemapsToItsOwnNamedMaterial" methodname="EveryMedicSlotRemapsToItsOwnNamedMaterial" classname="CargoSquad.Tests.MedicPresentationTests" runstate="Runnable" seed="1543095994" result="Passed" start-time="2026-12-10 18:01:15Z" end-time="2026-12-10 18:01:16Z" duration="0.138070" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="HeavyMaterialsRemainValidAfterMedicReimport" fullname="CargoSquad.Tests.MedicPresentationTests.HeavyMaterialsRemainValidAfterMedicReimport" methodname="HeavyMaterialsRemainValidAfterMedicReimport" classname="CargoSquad.Tests.MedicPresentationTests" runstate="Runnable" seed="832761260" result="Passed" start-time="2026-12-10 18:01:16Z" end-time="2026-12-10 18:01:16Z" duration="0.096288" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="HighResolutionSdfFontIsIncluded" fullname="CargoSquad.Tests.MedicPresentationTests.HighResolutionSdfFontIsIncluded" methodname="HighResolutionSdfFontIsIncluded" classname="CargoSquad.Tests.MedicPresentationTests" runstate="Runnable" seed="2116316345" result="Passed" start-time="2026-12-10 18:01:16Z" end-time="2026-12-10 18:01:16Z" duration="0.000940" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1052" name="ProjectLayoutTests" fullname="CargoSquad.Tests.ProjectLayoutTests" classname="CargoSquad.Tests.ProjectLayoutTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 18:01:16Z" end-time="2026-12-10 18:01:17Z" duration="1.573217" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1053" name="BuildAndPreviewScenesAndCharacterPrefabsResolve" fullname="CargoSquad.Tests.ProjectLayoutTests.BuildAndPreviewScenesAndCharacterPrefabsResolve" methodname="BuildAndPreviewScenesAndCharacterPrefabsResolve" classname="CargoSquad.Tests.ProjectLayoutTests" runstate="Runnable" seed="1336650259" result="Passed" start-time="2026-12-10 18:01:16Z" end-time="2026-12-10 18:01:17Z" duration="1.572536" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1054" name="SeededLayoutTests" fullname="CargoSquad.Tests.SeededLayoutTests" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-10 18:01:17Z" end-time="2026-12-10 18:01:35Z" duration="18.156426" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1056" name="ApprovedSeedsProduceVisiblyDifferentWorldTransformsAndCargoSockets" fullname="CargoSquad.Tests.SeededLayoutTests.ApprovedSeedsProduceVisiblyDifferentWorldTransformsAndCargoSockets" methodname="ApprovedSeedsProduceVisiblyDifferentWorldTransformsAndCargoSockets" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="888231258" result="Passed" start-time="2026-12-10 18:01:17Z" end-time="2026-12-10 18:01:18Z" duration="0.400600" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="CargoOnlySpawnsInsideApprovedFloorMarkedIndoorBays" fullname="CargoSquad.Tests.SeededLayoutTests.CargoOnlySpawnsInsideApprovedFloorMarkedIndoorBays" methodname="CargoOnlySpawnsInsideApprovedFloorMarkedIndoorBays" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="1793921300" result="Passed" start-time="2026-12-10 18:01:18Z" end-time="2026-12-10 18:01:19Z" duration="1.394612" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="CertifiedFallbacksAreDeterministicValidAndVisiblyDifferent" fullname="CargoSquad.Tests.SeededLayoutTests.CertifiedFallbacksAreDeterministicValidAndVisiblyDifferent" methodname="CertifiedFallbacksAreDeterministicValidAndVisiblyDifferent" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="1176639800" result="Passed" start-time="2026-12-10 18:01:19Z" end-time="2026-12-10 18:01:19Z" duration="0.098740" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="ConsecutiveNormalDeploymentsAreAlwaysVisiblyDifferent" fullname="CargoSquad.Tests.SeededLayoutTests.ConsecutiveNormalDeploymentsAreAlwaysVisiblyDifferent" methodname="ConsecutiveNormalDeploymentsAreAlwaysVisiblyDifferent" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="1722372838" result="Passed" start-time="2026-12-10 18:01:19Z" end-time="2026-12-10 18:01:31Z" duration="12.122080" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1064" name="ExplicitDebugReplayIntentionallyReproducesKnownSeedThenNormalDeploymentChangesIt" fullname="CargoSquad.Tests.SeededLayoutTests.ExplicitDebugReplayIntentionallyReproducesKnownSeedThenNormalDeploymentChangesIt" methodname="ExplicitDebugReplayIntentionallyReproducesKnownSeedThenNormalDeploymentChangesIt" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="372608189" result="Passed" start-time="2026-12-10 18:01:31Z" end-time="2026-12-10 18:01:32Z" duration="0.222027" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="InvalidBoundsRotationsOverlapsAndReservationsAreRejected" fullname="CargoSquad.Tests.SeededLayoutTests.InvalidBoundsRotationsOverlapsAndReservationsAreRejected" methodname="InvalidBoundsRotationsOverlapsAndReservationsAreRejected" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="2135131775" result="Passed" start-time="2026-12-10 18:01:32Z" end-time="2026-12-10 18:01:32Z" duration="0.084734" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="PlannerDoesNotConsumeOrResetUnityRandomAndOrderingPrecedesNavigation" fullname="CargoSquad.Tests.SeededLayoutTests.PlannerDoesNotConsumeOrResetUnityRandomAndOrderingPrecedesNavigation" methodname="PlannerDoesNotConsumeOrResetUnityRandomAndOrderingPrecedesNavigation" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="120056748" result="Passed" start-time="2026-12-10 18:01:32Z" end-time="2026-12-10 18:01:32Z" duration="0.151425" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="ReturnedPosesCannotMutateAnAcceptedPlan" fullname="CargoSquad.Tests.SeededLayoutTests.ReturnedPosesCannotMutateAnAcceptedPlan" methodname="ReturnedPosesCannotMutateAnAcceptedPlan" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="1214048092" result="Passed" start-time="2026-12-10 18:01:32Z" end-time="2026-12-10 18:01:32Z" duration="0.163916" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="SameSeedReproducesEveryPoseCargoAndSignatureAcrossCallsAndCulture" fullname="CargoSquad.Tests.SeededLayoutTests.SameSeedReproducesEveryPoseCargoAndSignatureAcrossCallsAndCulture" methodname="SameSeedReproducesEveryPoseCargoAndSignatureAcrossCallsAndCulture" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="1620961577" result="Passed" start-time="2026-12-10 18:01:32Z" end-time="2026-12-10 18:01:32Z" duration="0.219539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="VariedSeedsStayValidMoveEveryMajorFamilyAndUseEveryCargoSocket" fullname="CargoSquad.Tests.SeededLayoutTests.VariedSeedsStayValidMoveEveryMajorFamilyAndUseEveryCargoSocket" methodname="VariedSeedsStayValidMoveEveryMajorFamilyAndUseEveryCargoSocket" classname="CargoSquad.Tests.SeededLayoutTests" runstate="Runnable" seed="805856398" result="Passed" start-time="2026-12-10 18:01:32Z" end-time="2026-12-10 18:01:35Z" duration="3.293338" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1065" name="SpitterDeathAssetTests" fullname="CargoSquad.Tests.SpitterDeathAssetTests" classname="CargoSquad.Tests.SpitterDeathAssetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 18:01:35Z" end-time="2026-12-10 18:01:36Z" duration="0.080462" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1066" name="ExpansionSpitterHasDeathAndAttackVfxAssigned" fullname="CargoSquad.Tests.SpitterDeathAssetTests.ExpansionSpitterHasDeathAndAttackVfxAssigned" methodname="ExpansionSpitterHasDeathAndAttackVfxAssigned" classname="CargoSquad.Tests.SpitterDeathAssetTests" runstate="Runnable" seed="368343440" result="Passed" start-time="2026-12-10 18:01:35Z" end-time="2026-12-10 18:01:36Z" duration="0.074543" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1067" name="SurvivorDamageFeedbackAssetTests" fullname="CargoSquad.Tests.SurvivorDamageFeedbackAssetTests" classname="CargoSquad.Tests.SurvivorDamageFeedbackAssetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.076046" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1068" name="ExpansionBindsBothSurvivorsToOneExistingHudAndCamera" fullname="CargoSquad.Tests.SurvivorDamageFeedbackAssetTests.ExpansionBindsBothSurvivorsToOneExistingHudAndCamera" methodname="ExpansionBindsBothSurvivorsToOneExistingHudAndCamera" classname="CargoSquad.Tests.SurvivorDamageFeedbackAssetTests" runstate="Runnable" seed="219896384" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.074632" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1069" name="WeaponSpreadTests" fullname="CargoSquad.Tests.WeaponSpreadTests" classname="CargoSquad.Tests.WeaponSpreadTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.004787" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1073" name="EverySampleStaysInsideConeAndOwnStratum" fullname="CargoSquad.Tests.WeaponSpreadTests.EverySampleStaysInsideConeAndOwnStratum" classname="CargoSquad.Tests.WeaponSpreadTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.003336" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1070" name="EverySampleStaysInsideConeAndOwnStratum(60,7)" fullname="CargoSquad.Tests.WeaponSpreadTests.EverySampleStaysInsideConeAndOwnStratum(60,7)" methodname="EverySampleStaysInsideConeAndOwnStratum" classname="CargoSquad.Tests.WeaponSpreadTests" runstate="Runnable" seed="949629614" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.001629" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="EverySampleStaysInsideConeAndOwnStratum(20,1)" fullname="CargoSquad.Tests.WeaponSpreadTests.EverySampleStaysInsideConeAndOwnStratum(20,1)" methodname="EverySampleStaysInsideConeAndOwnStratum" classname="CargoSquad.Tests.WeaponSpreadTests" runstate="Runnable" seed="279353504" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.000157" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="EverySampleStaysInsideConeAndOwnStratum(90,7)" fullname="CargoSquad.Tests.WeaponSpreadTests.EverySampleStaysInsideConeAndOwnStratum(90,7)" methodname="EverySampleStaysInsideConeAndOwnStratum" classname="CargoSquad.Tests.WeaponSpreadTests" runstate="Runnable" seed="471121626" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.001080" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1074" name="WolfDeathAssetTests" fullname="CargoSquad.Tests.WolfDeathAssetTests" classname="CargoSquad.Tests.WolfDeathAssetTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.075227" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1075" name="ExpansionSpawnerReferencesTheWolfAndBothEffects" fullname="CargoSquad.Tests.WolfDeathAssetTests.ExpansionSpawnerReferencesTheWolfAndBothEffects" methodname="ExpansionSpawnerReferencesTheWolfAndBothEffects" classname="CargoSquad.Tests.WolfDeathAssetTests" runstate="Runnable" seed="880386763" result="Passed" start-time="2026-12-10 18:01:36Z" end-time="2026-12-10 18:01:36Z" duration="0.074616" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output>Saving results to: C:/Users/azooo/AppData/LocalLow/DefaultCompany/CargoSquad\TestResults.xml
+</output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,5 @@
+PASS Four selectable survivors
+PASS Navigation ready
+PASS Deploy 3
+INFO Stationary combat ended with survivor dead; sample stops at death, no invulnerability
+PASS Live performance frames recorded

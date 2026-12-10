@@ -22,6 +22,13 @@ namespace CargoSquad.Missions
             var module=generator.Bindings.First(b=>b.placementId=="power-room").module.transform;
             var offsets=new[]{new Vector3(0,0,8),new Vector3(0,0,-8),new Vector3(8,0,0),new Vector3(-8,0,0)};
             var random=new System.Random(generator.Plan.Seed^0x27A3);bool placed=false;var bounds=ground.bounds;var path=new NavMeshPath();NavMesh.SamplePosition(player,out var origin,3,NavMesh.AllAreas);
+            // Protect every required objective connector, not only the painted floor routes.
+            // A closed, carved room must never enclose a required navigation point after Start's readiness check.
+            var protectedRoutes=new List<Vector3[]>();
+            if(generator.FloorRoutes){protectedRoutes.Add(generator.FloorRoutes.Main);protectedRoutes.AddRange(generator.FloorRoutes.Branches);}
+            foreach(var point in generator.Planner.RequiredPoints(generator.Plan).Concat(new[]{generator.ExtractionGroup.position}))
+                if(NavMesh.SamplePosition(point,out var goal,.65f,NavMesh.AllAreas) && NavMesh.CalculatePath(origin.position,goal.position,NavMesh.AllAreas,path) && path.status==NavMeshPathStatus.PathComplete)
+                    protectedRoutes.Add(path.corners);
             for(int pass=0;pass<2 && !placed;pass++)for(int attempt=0;attempt<260 && !placed;attempt++)
             {
                 Vector3 candidate=attempt<offsets.Length?module.TransformPoint(offsets[attempt]):new Vector3(Mathf.Lerp(bounds.min.x+4,bounds.max.x-4,(float)random.NextDouble()),bounds.max.y,Mathf.Lerp(bounds.min.z+4,bounds.max.z-4,(float)random.NextDouble()));candidate.y=bounds.max.y;
@@ -29,12 +36,8 @@ namespace CargoSquad.Missions
                 if(Vector3.Distance(candidate,player)<7 || Vector3.Distance(candidate,generator.Plan.CargoPosition)<6 || Vector3.Distance(candidate,generator.ExtractionGroup.position)<7)continue;
                 bool blocked=false;foreach(var hit in Physics.OverlapBox(centre,new Vector3(2.3f,1.2f,1.95f),rotation,~0,QueryTriggerInteraction.Ignore))if(hit!=ground){blocked=true;break;}
                 if(blocked || !bounds.Contains(new Vector3(centre.x+2.5f,bounds.center.y,centre.z+2.5f)) || !bounds.Contains(new Vector3(centre.x-2.5f,bounds.center.y,centre.z-2.5f)))continue;
-                if(generator.FloorRoutes)
-                {
-                    var routes=new List<Vector3[]> {generator.FloorRoutes.Main};routes.AddRange(generator.FloorRoutes.Branches);
-                    foreach(var route in routes)for(int i=1;i<route.Length;i++)if(DistanceToSegment(centre,route[i-1],route[i])<3.3f)blocked=true;
-                    if(blocked)continue;
-                }
+                foreach(var route in protectedRoutes)for(int i=1;i<route.Length;i++)if(DistanceToSegment(centre,route[i-1],route[i])<3.5f)blocked=true;
+                if(blocked)continue;
                 Vector3 front=candidate+rotation*Vector3.forward*1.7f;Vector3 inside=candidate-rotation*Vector3.forward*1.8f;
                 if(!NavMesh.SamplePosition(front,out var nav,1,NavMesh.AllAreas) || !NavMesh.SamplePosition(inside,out _,.6f,NavMesh.AllAreas) || !NavMesh.CalculatePath(origin.position,nav.position,NavMesh.AllAreas,path) || path.status!=NavMeshPathStatus.PathComplete)continue;
                 transform.SetPositionAndRotation(candidate,rotation);placed=true;

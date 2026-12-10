@@ -71,12 +71,17 @@ namespace CargoSquad.Tests
             Assert.That(pistol.displayName, Is.EqualTo("PISTOL"));
             Assert.That(pistol.coneAngle, Is.EqualTo(18f), "Production pistol data is unchanged.");
             foreach (var (a, b, label) in new[] {
-                (review.damage, pistol.damage, "damage"), (review.range, pistol.range, "range"),
+                (review.damage, pistol.damage, "damage"),
                 (review.reloadDuration, pistol.reloadDuration, "reload"), (review.volume, pistol.volume, "volume"),
                 ((float)review.magazineCapacity, (float)pistol.magazineCapacity, "magazine"),
                 ((float)review.reserveAmmunition, (float)pistol.reserveAmmunition, "reserve") })
                 Assert.That(a, Is.EqualTo(b), label + " stays identical to the data the review used before");
             Assert.That(review.fireClip, Is.SameAs(pistol.fireClip));
+            Assert.That(review.range, Is.EqualTo(4.5f), "Approved SMG review range; legacy pistol remains 8m.");
+            Assert.That(pistol.range, Is.EqualTo(8f));
+            var gameplay = Load("Characters/Survivors/Scout/Weapons/ScoutGameplaySMG.asset");
+            Assert.That(gameplay.magazineCapacity, Is.EqualTo(16), "Latest teammate magazine-capacity update.");
+            Assert.That(gameplay.burstCount, Is.EqualTo(3));
             Assert.That(review.reloadClip, Is.SameAs(pistol.reloadClip));
             Assert.That(review.emptyClip, Is.SameAs(pistol.emptyClip));
             string scene = File.ReadAllText(Root + "Scenes/Preview/Survivors/Scout_Recon_Review.unity");

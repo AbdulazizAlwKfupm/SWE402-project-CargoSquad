@@ -84,7 +84,7 @@ namespace CargoSquad.Tests
   {
    yield return Deploy(1);var gun=player.GetComponent<PlayerWeapon>();gun.RestoreAmmo(1,10);yield return Press(GamepadButton.North);Assert.That(gun.Reloading,Is.True,$"canUse={gun.CanUse} mag={gun.Magazine} reserve={gun.Reserve} pad={PlayerInputContext.GamepadInUse} scale={Time.timeScale}");Assert.That(player.GetComponent<CharacterAbility>().CooldownRemaining,Is.Zero);yield return Press(GamepadButton.LeftShoulder);Assert.That(player.GetComponent<CharacterAbility>().CooldownRemaining,Is.GreaterThan(0));
    var copy=Object.Instantiate(selection.ActiveVisual.Definition);var data=new SerializedObject(copy);data.FindProperty("shootingRange").floatValue=13;data.FindProperty("shotHeightOffset").floatValue=.2f;data.ApplyModifiedPropertiesWithoutUndo();player.GetComponent<PlayerStamina>().SetDefinition(copy);
-   Assert.That(gun.EffectiveRange,Is.EqualTo(13));Assert.That(gun.ShotOrigin,Is.EqualTo(player.GetComponent<CapsuleCollider>().bounds.center+Vector3.up*.2f));player.GetComponent<PlayerStamina>().SetDefinition(selection.ActiveVisual.Definition);Object.Destroy(copy);
+   Assert.That(gun.EffectiveRange,Is.EqualTo(4f),"Approved pixel Medic retains its 4m electrical reach.");Assert.That(gun.ShotOrigin,Is.EqualTo(selection.ActiveVisual.GetComponent<CargoSquad.Visuals.ScoutReconVisual>().MuzzlePoint.position),"The production shot originates at the actual model's muzzle.");player.GetComponent<PlayerStamina>().SetDefinition(selection.ActiveVisual.Definition);Object.Destroy(copy);
    yield return null;CompletionPresentationTests.Capture(Camera.main,"controller-hud-icons.png",1280,800);
   }
   [UnityTest]public IEnumerator MarkedEnemyDropsLastFragmentAndOnlyTheCorrectCodeUnlocks()
